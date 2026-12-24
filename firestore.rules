@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 내 구글 계정으로 로그인했을 때만, 내 칸(users/내 번호)만 읽고 쓸 수 있다
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == uid
+                         && request.auth.token.email == '여기에_내_지메일@gmail.com';
+    }
+  }
+}
