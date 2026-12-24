@@ -749,7 +749,9 @@ function assetPath(rate,start,grow){const A=S.asset,s=A.set,years=Object.entries
     const house=yr>=mv?s['분양가']*(1+grow)**(yr-win):yr>win?s['계약금']:0,loan=yr<mv||k>=N?0:s['주택대출 금액']*(1+i)**k-pay*((1+i)**k-1)/i;
     out.push({yr,net,short,rest:I+G+U,all:net+house-loan-short,loan,house})}return{out,left}}
 {
-const pct=v=>+(v*100).toFixed(2)+'%',RATE=k=>S.asset.set['수익률 '+k],isPct=k=>/율|수익률|금리/.test(k)&&!/연도/.test(k),cnt=k=>/연도|학기 수|시나리오|기간/.test(k);
+const pct=v=>+(v*100).toFixed(2)+'%',RATE=k=>S.asset.set['수익률 '+k],isPct=k=>/[율률]|금리/.test(k)&&!/연도/.test(k),cnt=k=>/연도|학기 수|시나리오|기간/.test(k);
+/* 가정한 값을 묶음으로. 적힌 순서대로 보이고, 여기 없는 이름은 '그 밖'으로 간다 */
+const SETG=[['청약',['청약 잔액','청약 목표 잔액','청약 이자율','청약 당첨 연도']],['ISA',['ISA 연 한도','ISA 비과세 한도','ISA 초과 세율']],['연금저축',['연금저축 납입 1~3년차','연금저축 납입 4년차부터','세액공제율 낮은 연봉','세액공제율 높은 연봉']],['투자 수익률',['수익률 1','수익률 2','수익률 3']],['집 사기',['입주 연도','분양가','계약금','입주 때 필요한 돈','주택대출 금액','주택대출 금리','주택대출 기간(년)','집값 상승률 낮게','집값 상승률 보통','집값 상승률 높게']],['대학원 학비',['입학금','학기당 등록금','등록금 감면율']],['그 밖',['비상금']]];
 const HIDE=['연봉 시나리오','연봉 인상률','추가 공제율','석사 후 첫해 연봉','등록 학기 수','감면 학기 수','감면 학기 수 (첫 학기만)','성과급 비율 4년차부터','성과급 세후 비율','입주 후 한 달 지출','생활비 물가상승률','석사 후 한 달 생활비'];
 views.push(()=>{if($('asset').hidden)return;const only=$('wk2').checked,L=savings(null,only),L2=savings(null,!only),fo=(S.work?.periods||[]).find(p=>p.type==='교외');if(L==null||!S.asset){$('a1').textContent='–';return}
   $('wkh').textContent=only?'(교내만)':'(교내 + 교외)';$('wkr').textContent=!fo?'교외 근로 기간이 없어서 둘이 같아요.':only?`교외까지 하면 ${won(L2)}이에요. ${won(L2-L)} 더 많아요.`:`교내만 하면 ${won(L2)}이에요. ${won(L-L2)} 적어요. ${lab(ym(fo.start))}부터 교외 시급으로 계산하고 있어요.`;
@@ -761,7 +763,8 @@ views.push(()=>{if($('asset').hidden)return;const only=$('wk2').checked,L=saving
   const w=num($('aw').value),yrs=mv-S.asset.endMonth.slice(0,4);const cut=w*(1+RATE(k))**yrs,rest=m&&!(m.short>0)?m.rest:0;$('awr').textContent=w?`지금 ${won(w)}을 쓰면 집 `+(!rest?`살 때 ${won(cut)}이 더 모자라요.`:cut<=rest?`사고 남는 돈이 ${won(cut)} 줄어서 ${won(rest-cut)}이 돼요.`:`살 때 ${won(cut-rest)}이 모자라게 돼요.`):'금액을 적으면 바로 계산해요.';
   const oy=pickOne('al',out.map(x=>[x.yr+'',x.yr+'년']),out.find(x=>x.yr>=+today().slice(0,4))?.yr+'','해');
   $('al').innerHTML=`<tr><th>2월 기준</th><th>계좌 순자산</th><th>집까지 넣으면</th></tr>`+out.filter(x=>oy(x.yr+'')).map(x=>`<tr><td>${x.yr}년</td><td class="num">${won(x.net)}</td><td class="num">${won(x.all)}</td></tr>`).join('');
-  $('as').innerHTML=Object.entries(S.asset.set).filter(x=>!HIDE.includes(x[0])).map(([n,v])=>`<li><div>${esc(n)}</div><span class="num">${isPct(n)?pct(v):cnt(n)?v:won(v)}</span><button class="t" data-a="${esc(n)}" aria-label="${esc(n)} 고치기">고치기</button></li>`).join('')+`<li><div>29년 3월 뒤에 갚을 대출 합계<span class="s">순자산에서 빼요. 그 전에 갚을 돈은 돈 탭에 적어요</span></div><span class="num">${won(S.asset.later||0)}</span><button class="t" data-ed="later:" aria-label="29년 3월 뒤에 갚을 대출 합계 고치기">고치기</button></li>`;
+  const known=SETG.flatMap(g=>g[1]),SG=SETG.map(([g,L],i)=>[g,[...L.filter(n=>S.asset.set[n]!=null),...(i===SETG.length-1?Object.keys(S.asset.set).filter(n=>!known.includes(n)&&S.asset.set[n]!=null).sort():[])].filter(n=>!HIDE.includes(n))]),og=pickOne('as',SG.map(([g])=>[g,g]),SETG[0][0],'묶음'),etc=og(SETG.at(-1)[0]);
+  $('as').innerHTML=SG.filter(([g])=>og(g)).flatMap(x=>x[1]).map(n=>[n,S.asset.set[n]]).map(([n,v])=>`<li><div>${esc(n)}</div><span class="num">${isPct(n)?pct(v):cnt(n)?v:won(v)}</span><button class="t" data-a="${esc(n)}" aria-label="${esc(n)} 고치기">고치기</button></li>`).join('')+(!etc?'':`<li><div>29년 3월 뒤에 갚을 대출 합계<span class="s">순자산에서 빼요. 그 전에 갚을 돈은 돈 탭에 적어요</span></div><span class="num">${won(S.asset.later||0)}</span><button class="t" data-ed="later:" aria-label="29년 3월 뒤에 갚을 대출 합계 고치기">고치기</button></li>`);
   const ys=Object.entries(S.asset.years).filter(x=>x[1]).sort((a,b)=>a[0]-b[0]);
   const oa=pickOne('ay',ys.map(([n,y])=>[n+'',y.l]),ys[0]?.[0]+'','해');
   $('ay').innerHTML=ys.filter(([n])=>oa(n+'')).map(([n,y])=>`<li><div>${esc(y.l)}<span class="s">세후 수입 ${won(y.i)} · 생활비 ${won(costOf(S.asset,+n))}</span></div>${ys.length>1&&n===ys.at(-1)[0]?act('yr',n,y.l):`<button class="t" data-ed="yr:${n}" aria-label="${esc(y.l)} 고치기">고치기</button>`}</li>`).join('');
@@ -845,7 +848,7 @@ const dls=L=>{const h=L.filter(x=>x[1]).map(([t,v])=>`<dt>${t}</dt><dd>${/^https
 const draw=(id,h)=>{if(shown[id]===h)return;shown[id]=h;$(id).innerHTML=h;$(id).querySelectorAll('details').forEach(d=>d.open=opened.has(d.dataset.k))};
 $('proj').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
 const opts=(id,L)=>{const h=L.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');if(shown[id]===h)return;const v=$(id).value;shown[id]=h;$(id).innerHTML=h;if(L.some(x=>x[0]===v))$(id).value=v};
-/* 클로드가 써 둔 초안은 (초안)으로 시작한다. 내 말로 바꾸기 전에는 안 적은 것으로 센다 */
+/* AI가 써 둔 초안은 (초안)으로 시작한다. 내 말로 바꾸기 전에는 안 적은 것으로 센다 */
 const mine=v=>!!v&&!/^\(초안\)/.test(v),nag=(v,t)=>mine(v)?'':`<p class="am">${v?'초안이에요. 고치기를 눌러 내 말로 바꾸고 (초안)을 지워 주세요.':t}</p>`;
 const WF=[['a','이번 주 한 일'],['m','내가 맡은 일'],['b','막힌 것과 해결'],['n','다음 주 할 일'],['t','발표 때 할 말'],['f','자료 이름']];
 let first=true;
@@ -882,7 +885,7 @@ $('pjf').onsubmit=async e=>{e.preventDefault();const id=$('pjp').value,w=val1('p
   try{if(wkOn){const o=wk(id,n),j=(a,c)=>[a,c].filter(Boolean).join('\n');await pp({w:{[id]:{[n]:{a:j(o.a,w),...(b?{b:j(o.b,b)}:{})}}}});$('pwc').value=id;$('pjs').textContent=`${x.n} ${n}주차에 적었어요.`}
     else{const k=newId();await pp({r:{[k]:{no:nextNo(),d:today(),p:id,w,y:'',b,f:'',l:'',fl:'',s:'N'}}});opened.add('r-'+k);$('prc').value='';$('pjs').textContent='기록에 적었어요. 이유와 배운 것은 아래 기록에서 이어 적어요.'}
     $('pjw').value=$('pjb').value='';redraw()}catch{$('pjs').textContent='저장하지 못했어요. 적은 내용은 그대로 있으니 다시 눌러 주세요.'}go.disabled=false};
-/* 클로드가 "칸 이름: 내용"으로 준 글을 붙여 넣으면 칸마다 나눠 넣는다 */
+/* AI가 "칸 이름: 내용"으로 준 글을 붙여 넣으면 칸마다 나눠 넣는다 */
 const paste=()=>`<details><summary style="padding:4px 0">AI가 정리한 글 붙여 넣기</summary><textarea id="zz" aria-label="정리한 글" placeholder="이번 주 한 일: ..."></textarea></details>`;
 const onPaste=F=>{$('zz').oninput=()=>{let cur='';const got={};for(const l of $('zz').value.split('\n')){const s=l.replace(/^[\s\-*•]+/,'').replace(/\*\*/g,''),h=F.find(([,t])=>s.startsWith(t)&&/^\s*[:：]/.test(s.slice(t.length)));if(h){cur=h[0];got[cur]=s.slice(h[1].length).replace(/^\s*[:：]\s*/,'')}else if(cur&&s.trim())got[cur]+='\n'+s}for(const k in got)$(k).value=got[k].trim()}};
 RM.pj=id=>drop(name(id),['proj',{p:{[id]:null}}]);
