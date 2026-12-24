@@ -33,6 +33,10 @@ function clean(patch, now) {
   return out;
 }
 
+// Firestore는 묶음 안의 순서를 지켜 주지 않는다. 볼 때마다 순서가 바뀌지 않게 이름순으로 맞춘다
+const tidy = v => Array.isArray(v) ? v.map(tidy)
+  : isMap(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, tidy(v[k])])) : v;
+
 function makeDb(fs, uid) {
   const path = `users/${uid}/store`;
   const latest = {};                                     // 서버에 있는 최신 내용
@@ -45,7 +49,7 @@ function makeDb(fs, uid) {
           gate("처음 왔어요. 지금까지 적은 기록 파일(첫프로젝트_보내기_….json)을 넣어 주세요.", "파일 고르기", () => $("bkf").click());
           $("lgs").hidden = false;
         } else if (!s.empty) $("lg").hidden = true;
-        next({ docs: s.docs, metadata: s.metadata });
+        next({ docs: s.docs.map(d => ({ id: d.id, data: () => tidy(d.data()) })), metadata: s.metadata });
       }, e => {
         gate(e.code === "permission-denied"
           ? "이 구글 계정으로는 볼 수 없어요. 내 계정으로 다시 로그인하거나, Firestore 규칙에 적은 지메일을 확인해 주세요."
