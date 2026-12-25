@@ -152,7 +152,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
     <h2 id="ct">근무</h2><p class="s" id="cs"></p>
     <div id="cal"></div>
     <p class="s">근무하는 날을 누르면 결근, 쉬는 날을 누르면 추가 근무가 돼요. 다시 누르면 돌아와요.</p>
-    <div class="hd" style="margin-top:26px"><h2>근무 기간과 시급</h2><button data-ed="per:">+ 추가</button></div><ul id="pl" class="lim" tabindex="0" aria-label="근무 기간 목록"></ul><p id="pli" style="margin-top:10px;font-size:14px" hidden></p>
+    <div class="hd" style="margin-top:26px"><h2>근무 기간과 시급</h2><button data-ed="per:">+ 추가</button></div><fieldset class="kind" id="wmk" style="margin:10px 0" aria-label="근로 유형" hidden><label><input type="radio" name="wm" value="" id="wm1" data-keep>교내 + 교외</label><label><input type="radio" name="wm" value="1" id="wm2" data-keep>교내만</label></fieldset><ul id="pl" class="lim" tabindex="0" aria-label="근무 기간 목록"></ul><p id="pli" style="margin-top:10px;font-size:14px" hidden></p>
     <div class="hd" style="margin-top:26px"><h2>공휴일</h2><button data-ed="hol:">+ 추가</button></div><ul id="hl"></ul>
   </div>
   <div>
@@ -398,7 +398,9 @@ const guess=n=>RULES.find(r=>r[1].some(w=>n.includes(w)))?.[0]||'기타';
 const period=d=>{const P=S.work?.periods||[];return P.find(p=>p.start<=d&&d<=p.end)||P.filter(p=>p.start<=d).at(-1)||P[0]};
 /* 교내만 : 교외 구간도 교내 시급(엑셀 구간 설정 N열)으로 계산한다 */
 const INW={2026:10320,2027:10700,2028:11094,2029:11503},inWage=y=>INW[y]??INW[Math.max(...Object.keys(INW).map(Number).filter(k=>k<=y))]??10320;
-function work(m,only){let n=0,x=0,pay=0,h=0;for(const[dd,s]of Object.entries(S.shifts?.i?.[m]||{})){if(s==='X')x++;if(s==='O'||s==='P'){const p=period(m+'-'+dd);if(!p)continue;n++;h+=p.hours;pay+=Math.round(p.hours*(only&&p.type==='교외'?inWage(+m.slice(0,4)):p.wage))}}return{n,x,h,pay}}
+/* 화면에서 고른 것. true면 교내만 */
+const inOnly=()=>$('wk2').checked;
+function work(m,only=inOnly()){let n=0,x=0,pay=0,h=0;for(const[dd,s]of Object.entries(S.shifts?.i?.[m]||{})){if(s==='X')x++;if(s==='O'||s==='P'){const p=period(m+'-'+dd);if(!p)continue;n++;h+=p.hours;pay+=Math.round(p.hours*(only&&p.type==='교외'?inWage(+m.slice(0,4)):p.wage))}}return{n,x,h,pay}}
 /* 매달 나가는 돈이 그 달에 빠지는 날들. w가 있으면 d0부터 w일마다(매주 7, 2주마다 14), 없으면 every달마다 한 번 */
 const outDays=(f,m)=>{if(!f.w){const g=gap(f.start,m);return g>=0&&(!f.end||m<=f.end)&&g%f.every===0?[m+'-'+p2(Math.min(f.day||1,last(m)))]:[]}
   const a=dayGap(f.d0,m+'-01'),z=m+'-'+last(m),o=[];if(f.end&&m>f.end)return o;for(let d=a>0?addD(f.d0,Math.ceil(a/f.w)*f.w):f.d0;d<=z;d=addD(d,f.w))o.push(d);return o};
@@ -406,7 +408,7 @@ const runs=(f,m)=>outDays(f,m).length>0,outSum=(f,m,after='')=>outDays(f,m).filt
 const snapOf=()=>{const b=items('balances').sort((a,b)=>a.id<b.id?-1:1).at(-1);return b?{...b,date:b.id}:null};
 /* 갚을 돈 : 갚는 달(m)이 있으면 그 달에 빠지고, 없으면 마지막에 한 번에 뺀다. */
 const debtsOf=A=>A?.debts?Object.entries(A.debts).filter(x=>x[1]).map(([id,x])=>({...x,id})):A?.before?[{id:'b',n:'갚을 돈',a:A.before,m:''}]:[];
-function forecast(only){const s=snapOf();if(!s)return[];const fx=items('fixed'),a=ym(s.date),flow={};let E=S.asset?.endMonth||addM(a,24);const paid=s.paid||[],late=s.wait||[];
+function forecast(only=inOnly()){const s=snapOf();if(!s)return[];const fx=items('fixed'),a=ym(s.date),flow={};let E=S.asset?.endMonth||addM(a,24);const paid=s.paid||[],late=s.wait||[];
   const put1=(d,v,k)=>{if(d>s.date){const m=ym(d);(flow[m]??={in:0,out:0})[k]+=v}},ex=items('expenses');
   ex.forEach(x=>{if(x.date<=s.date&&late.includes(x.id))(flow[a]??={in:0,out:0}).out+=x.amount;else put1(x.date,x.amount,'out');if(ym(x.date)>E)E=ym(x.date)});items('incomes').forEach(x=>{if(x.date<=s.date&&late.includes(x.id))(flow[a]??={in:0,out:0}).in+=x.amount;else put1(x.date,x.amount,'in')});
   Object.keys(S.shifts?.i||{}).forEach(m=>put1(addM(m,1)+'-15',work(m,only).pay,'in'));
@@ -419,17 +421,17 @@ function live(d=today()){const s=snapOf();if(!s)return null;const L=[...moves(d)
 /* 이자율(r)을 적은 갚을 돈 : 통장에 있는 돈을 그 대출 통장에 넣어 두어서, (빌린 돈 - 통장 잔액)에만 하루하루 이자가 붙는다. 이자 내는 날(d)마다 한 번에 빠지고, 다 갚으면 끝난다 */
 let intMemo={};
 function autoInt(){if(intMemo.S===S)return intMemo.L;const s=snapOf(),out=[];if(s)for(const D of debtsOf(S.asset).filter(x=>x.r>0)){const m1=D.m||S.asset.endMonth,z=m1+'-'+last(m1),day=D.d||26,pay=m=>m+'-'+p2(Math.min(day,last(m)));if(z<=s.date)continue;
-    const by={};moves(z).forEach(x=>by[x.date]=(by[x.date]||0)+x.v);let b=s.amount+(by[s.date]||0),acc=0;const q=pay(ym(s.date)),p0=q<=s.date?q:pay(addM(ym(s.date),-1));acc+=dayGap(p0,s.date)*Math.max(0,D.a-s.amount)*D.r/365;
+    const by={};moves(z,false).forEach(x=>by[x.date]=(by[x.date]||0)+x.v);let b=s.amount+(by[s.date]||0),acc=0;const q=pay(ym(s.date)),p0=q<=s.date?q:pay(addM(ym(s.date),-1));acc+=dayGap(p0,s.date)*Math.max(0,D.a-s.amount)*D.r/365;
     for(let t=addD(s.date,1);t<=z;t=addD(t,1)){if(t!==z)b+=by[t]||0;acc+=Math.max(0,D.a-b)*D.r/365;if(t===pay(ym(t))||t===z){const v=Math.round(acc);acc=0;if(v&&(!D.from||ym(t)>=D.from)){out.push({date:t,n:`${D.n} 이자`,v:-v});b-=v}}}}
   intMemo={S,L:out};return out}
-function moves(d){const s=snapOf();if(!s)return[];const a=ym(s.date),L=[],paid=s.paid||[],late=s.wait||[],end=S.asset?.endMonth||'9999',add=(date,n,v,f,buy)=>{if(date>=s.date&&date<=d&&v)L.push({date,n,v,f,buy})};
+function moves(d,only=inOnly()){const s=snapOf();if(!s)return[];const a=ym(s.date),L=[],paid=s.paid||[],late=s.wait||[],end=S.asset?.endMonth||'9999',add=(date,n,v,f,buy)=>{if(date>=s.date&&date<=d&&v)L.push({date,n,v,f,buy})};
   items('expenses').forEach(x=>{if(x.date>s.date)add(x.date,x.item,-x.amount,0,/^\d+\/\d+ 결제/.exec(x.memo||'')?.[0]);else if(late.includes(x.id))add(s.date,x.item,-x.amount)});items('incomes').forEach(x=>{if(x.date>s.date)add(x.date,x.item,x.amount);else if(late.includes(x.id))add(s.date,x.item,x.amount)});
-  Object.keys(S.shifts?.i||{}).forEach(m=>{const p=addM(m,1)+'-15';if(p>s.date)add(p,`월급 (${+m.slice(5)}월에 일한 돈)`,work(m).pay)});
+  Object.keys(S.shifts?.i||{}).forEach(m=>{const p=addM(m,1)+'-15';if(p>s.date)add(p,`월급 (${+m.slice(5)}월에 일한 돈)`,work(m,only).pay)});
   const fx=items('fixed');for(let m=a;m<=ym(d);m=addM(m,1))if(m+'-'+last(m)>s.date)fx.forEach(x=>{if(x.w)outDays(x,m).forEach(q=>{if(q>s.date)add(q,x.name,-x.amount,1)});else if(runs(x,m)&&!(m===a&&paid.includes(x.id))){const q=m+'-'+p2(Math.min(x.day||1,last(m)));add(q<s.date?s.date:q,x.name,-x.amount,1)}});
   debtsOf(S.asset).forEach(x=>{if(x.m&&x.m>=a&&x.m<=end&&!paid.includes('debt:'+x.id))add(x.m+'-'+last(x.m),x.n+' 갚기',-x.a)});
   return L}
 /* 29년 2월까지 모아 둘 돈 = 그달 잔액 + 다음 달에 들어올 월급 - 그 전에 갚을 돈. 장기 탭이 이 값에서 시작한다 */
-function savings(F,only){F??=forecast(only);const A=S.asset,e=A&&F.find(x=>x.m===A.endMonth);return e?e.bal+work(A.endMonth,only).pay-debtsOf(A).filter(x=>!x.m||x.m>A.endMonth).reduce((t,x)=>t+x.a,0):null}
+function savings(F,only=inOnly()){F??=forecast(only);const A=S.asset,e=A&&F.find(x=>x.m===A.endMonth);return e?e.bal+work(A.endMonth,only).pay-debtsOf(A).filter(x=>!x.m||x.m>A.endMonth).reduce((t,x)=>t+x.a,0):null}
 {
 let M=ym(today()),before=null,edit=null,UK='my-manage-note:until-';
 /* 어느 달까지 볼지 : 고른 달을 이 기기에 기억한다. 지난 달이 되면 처음 값으로 돌아간다 */
@@ -442,14 +444,14 @@ views.push(()=>{if($('money').hidden)return;
   else{$('endL').textContent=`${+c.m.slice(5)}월 말 예상 잔액`;$('end').textContent=won(c.bal)}
   const bad=F.find(x=>x.m>=cur&&x.bal<0),z=F.at(-1);
   $('cht').textContent=!z?'앞으로의 잔액':bad?`${lab(bad.m)}에 잔액이 0원 아래로 내려가요`:`${lab(z.m)} 말에는 ${won(z.bal)}`;
-  /* 교외로 적은 기간까지 모두 교내 시급으로 일했을 때. 다른 달만 함께 보여 준다 */
-  const Fi=forecast(true),Li=savings(Fi,true),FI=Object.fromEntries(Fi.map(x=>[x.m,x.bal])),inn=(m,v)=>FI[m]!=null&&FI[m]!==v;
-  $('chs').textContent=L==null?'':`갚을 돈을 모두 빼고 모아 둔 돈은 ${won(L)}이 돼요. ${$('wk2').checked?'교내 + 교외 기준이에요. 장기 탭은 지금 "교내만"으로 보고 있어요.':'장기 탭이 이 금액에서 시작해요.'}${Li!==L?` 교내만 하면 ${won(Li)}이에요.`:''}`;
+  /* 고르지 않은 쪽(교내만 또는 교내 + 교외)으로 계산한 금액. 다른 달만 함께 보여 준다 */
+  const O=inOnly(),alt=O?'교외까지 하면':'교내만 하면',Fi=forecast(!O),Li=savings(Fi,!O),FI=Object.fromEntries(Fi.map(x=>[x.m,x.bal])),inn=(m,v)=>FI[m]!=null&&FI[m]!==v;
+  $('chs').textContent=L==null?'':`갚을 돈을 모두 빼고 모아 둔 돈은 ${won(L)}이 돼요. ${O?'교내만 기준이에요. ':''}장기 탭이 이 금액에서 시작해요.${Li!==L?` ${alt} ${won(Li)}이에요.`:''}`;
   chart('ch',F.map(x=>x.bal),F.map(x=>lab(x.m)),before);
   {/* 달 고르기 : 기록이 있는 첫 달부터 계획의 마지막 달까지 해마다 묶는다 */
   const all=[...Object.keys(S.shifts?.i||{}),...items('expenses').map(x=>ym(x.date)),...items('incomes').map(x=>ym(x.date)),cur,M],a=all.reduce((p,q)=>q<p?q:p),z=[S.asset?.endMonth||addM(cur,24),cur,M].reduce((p,q)=>q>p?q:p),e=$('mt'),key=a+z;
   if(e.dataset.v!==key){e.dataset.v=key;let h='',y='';for(let m=a;m<=z;m=addM(m,1)){if(m.slice(0,4)!==y){h+=(y?'</optgroup>':'')+`<optgroup label="${m.slice(0,4)}년">`;y=m.slice(0,4)}h+=`<option value="${m}">${lab(m)}${m===cur?' (이번 달)':''}</option>`}e.innerHTML=h+'</optgroup>'}e.value=M}const f=F.find(x=>x.m===M);
-  $('ms').textContent=f?`들어올 돈 ${won(f.in)} · 나갈 돈 ${won(f.out)} · 월말 잔액 ${won(f.bal)}${inn(M,f.bal)?` (교내만 하면 ${won(FI[M])})`:''}${M===ym(s.date)?` (${md(s.date)} 잔액 뒤로 오가는 돈만)`:''}`:'통장 잔액을 맞춘 날보다 앞이거나 계획이 없는 달이에요.';
+  $('ms').textContent=f?`들어올 돈 ${won(f.in)} · 나갈 돈 ${won(f.out)} · 월말 잔액 ${won(f.bal)}${inn(M,f.bal)?` (${alt} ${won(FI[M])})`:''}${M===ym(s.date)?` (${md(s.date)} 잔액 뒤로 오가는 돈만)`:''}`:'통장 잔액을 맞춘 날보다 앞이거나 계획이 없는 달이에요.';
   const rows=[...items('expenses').map(x=>({...x,k:'expenses'})),...items('incomes').map(x=>({...x,k:'incomes'}))].filter(x=>ym(x.date)===M),pm=addM(M,-1),pw=work(pm);
   if(pw.pay)rows.push({date:M+'-15',item:`월급 (${+pm.slice(5)}월에 ${pw.n}일 일한 돈)`,amount:pw.pay,k:'pay'});
   debtsOf(S.asset).filter(x=>x.m===M).forEach(x=>rows.push({date:M+'-'+last(M),item:x.n+' 갚기',amount:x.a,k:'debt',id:x.id}));
@@ -458,7 +460,7 @@ views.push(()=>{if($('money').hidden)return;
   {const g=k=>rows.reduce((t,x)=>t+((x.k==='incomes'||x.k==='pay')===k?x.amount:0),0);$('lit').textContent=`나간 돈 ${won(g(false))}`;$('liu').textContent=`들어온 돈 ${won(g(true))} · 모두 ${rows.length}개`}
   const late=s?.wait||[];$('li').innerHTML=rows.map(x=>{const q=x.k!=='incomes'&&x.k!=='pay';return `<li><div>${esc(x.item)}<span class="s">${x.k==='debt'?'이 달에 갚아요':+x.date.slice(8)+'일'}${x.k==='expenses'?' · '+esc(x.cat||'기타')+(late.includes(x.id)&&x.date<=s.date?' · 통장 잔액에서 뺐어요':''):''}${x.k==='int'?' · 통장 잔액에 따라 저절로 계산':''}${x.memo?' · '+esc(x.memo):''}</span></div><span class="num">${q?'':'+'}${won(x.amount)}</span>${x.k==='pay'||x.k==='int'?'':x.k==='debt'?act('debt',x.id,x.item):act('mv',x.doc+'/'+x.id,x.item)}</li>`}).join('')||'<li class="s">이 달에 적은 것이 없어요.</li>';
   const w=work(M),days=S.shifts?.i?.[M]||{},H=S.work?.holidays||{},[Y,A]=M.split('-').map(Number);
-  $('ct').textContent=`근무 ${w.n}일${w.x?`, 결근 ${w.x}일`:''}`;$('cs').textContent=w.n?`${w.h}시간, ${won(w.pay)} · ${+addM(M,1).slice(5)}월 15일에 들어와요 (세금 떼기 전)${work(M,true).pay!==w.pay?`. 교내면 ${won(work(M,true).pay)}이에요`:''}`:'이 달에는 근무가 없어요.';
+  $('ct').textContent=`근무 ${w.n}일${w.x?`, 결근 ${w.x}일`:''}`;$('cs').textContent=w.n?`${w.h}시간, ${won(w.pay)} · ${+addM(M,1).slice(5)}월 15일에 들어와요 (세금 떼기 전)${work(M,!O).pay!==w.pay?`. ${O?'교외':'교내'}면 ${won(work(M,!O).pay)}이에요`:''}`:'이 달에는 근무가 없어요.';
   let h=[...'일월화수목금토'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(new Date(Y,A-1,1).getDay());
   for(let d=1;d<=last(M);d++){const k=M+'-'+p2(d),v=days[p2(d)]||'',o=v==='O'||v==='P';h+=`<button data-s="${p2(d)}" class="${o?'on ':v==='X'?'x ':''}${H[k]?'h ':''}${k===today()?'now1':''}" aria-pressed="${o}" title="${esc(H[k]||'')}" aria-label="${d}일 ${o?'근무':v==='X'?'결근':'쉼'} ${esc(H[k]||'')}">${d}${v==='X'?'<small>결근</small>':v==='P'?'<small>추가</small>':''}</button>`}
   const foc=document.activeElement?.dataset?.s;$('cal').innerHTML=h;if(foc)$('cal').querySelector(`[data-s="${foc}"]`)?.focus();
@@ -476,9 +478,10 @@ views.push(()=>{if($('money').hidden)return;
   $('dbzd').hidden=!later.length;$('dbzt').textContent=`나중에 갚을 돈 ${later.length}개`;$('dbzu').textContent=won(ls);
   const dr=x=>`<li><div>${esc(x.n)}<span class="s">${x.m===M?'이 달에 갚아요':x.f1&&x.rest?`매달 ${won(x.f1.amount)}씩 줄고, ${lab(x.m)}에 남은 ${won(x.a)}을 한 번에 갚아요`:x.m?lab(x.m)+'에 갚아요':`갚는 달을 안 정했어요${E?`. ${lab(E)}에 한 번에 빼요`:''}`}${x.r?`<br>이자 연 ${+(x.r*100).toFixed(3)}% · 매달 ${x.d||26}일 · 통장에 있는 돈만큼 빼고 계산해요`:''}</span></div><span class="num">${won(x.m===M?x.a:x.left)}</span>${act('debt',x.id,x.n)}</li>`;$('dbl').innerHTML=near.map(dr).join('')||(D.length?`<li class="s">${M===cur?'이번 달과 다음 달':+M.slice(5)+'월과 '+ +addM(M,1).slice(5)+'월'}에는 갚을 돈이 없어요.</li>`:'');$('dbz').innerHTML=later.map(dr).join('');
   $('bl').innerHTML=items('balances').sort((a,b)=>a.id<b.id?1:-1).slice(0,6).map(b=>`<li><div>${b.id.slice(2,4)}년 ${md(b.id)}</div><span class="num">${won(b.amount)}</span>${act('bal',b.id,md(b.id)+' 잔액')}</li>`).join('');
-  {const N=F.filter(x=>x.m>=(M>cur?M:cur)),U=upTo('u2',N.map(x=>x.m),2),L=N.filter(x=>x.m<=U);$('bf').innerHTML=L.map((x,i)=>`<li${x.m===cur?' style="font-weight:700"':''}><div>${lab(x.m)} 말${x.m===cur?' (이번 달)':''}<span class="s" style="font-weight:400">들어올 돈 ${won(x.in)} · 나갈 돈 ${won(x.out)}${inn(x.m,x.bal)?`<br>교내만 하면 <b>${won(FI[x.m])}</b>`:''}</span></div><span class="num"${x.bal<0?' style="color:var(--red)"':''}>${won(x.bal)}</span></li>`).join('')||'<li class="s">통장 잔액을 맞추면 나와요.</li>';}
-  $('pl').innerHTML=(S.work?.periods||[]).map((p,i)=>({...p,i})).filter(p=>p.end>=M+'-01'&&p.start<=M+'-'+last(M)).sort((a,b)=>a.start<b.start?-1:1).map(p=>`<li><div>${esc(p.name)}<span class="s">${lab(p.start)} ${+p.start.slice(8)}일 ~ ${lab(p.end)} ${+p.end.slice(8)}일 · 하루 ${p.hours}시간 · ${esc(p.type||'교내')}${p.type==='교외'?`<br>교내면 시급 <b>${won(inWage(+M.slice(0,4)))}</b>`:''}</span></div><span class="num">${won(p.wage)}</span>${act('per',p.i,p.name)}</li>`).join('')||'<li class="s">이 달에는 근무 기간이 없어요.</li>';
-  {const p=(S.work?.periods||[]).some(p=>p.type==='교외'&&p.end>=M+'-01'&&p.start<=M+'-'+last(M)),E=S.asset?.endMonth;$('pli').hidden=!p||L==null;if(p&&L!=null)$('pli').innerHTML=`<b>${lab(ym((S.work?.periods||[]).filter(p=>p.type==='교외').map(p=>p.start).sort()[0]))}부터 계속 교내로 일하면</b>${f&&inn(M,f.bal)?` ${+M.slice(5)}월 말 잔액은 <b>${won(FI[M])}</b> (교외면 ${won(f.bal)}),`:''} ${lab(E)}까지 모아 둘 돈은 <b>${won(Li)}</b>이에요. 교외보다 ${won(L-Li)} 적어요.`}
+  {const N=F.filter(x=>x.m>=(M>cur?M:cur)),U=upTo('u2',N.map(x=>x.m),2),L=N.filter(x=>x.m<=U);$('bf').innerHTML=L.map((x,i)=>`<li${x.m===cur?' style="font-weight:700"':''}><div>${lab(x.m)} 말${x.m===cur?' (이번 달)':''}<span class="s" style="font-weight:400">들어올 돈 ${won(x.in)} · 나갈 돈 ${won(x.out)}${inn(x.m,x.bal)?`<br>${alt} <b>${won(FI[x.m])}</b>`:''}</span></div><span class="num"${x.bal<0?' style="color:var(--red)"':''}>${won(x.bal)}</span></li>`).join('')||'<li class="s">통장 잔액을 맞추면 나와요.</li>';}
+  $('pl').innerHTML=(S.work?.periods||[]).map((p,i)=>({...p,i})).filter(p=>p.end>=M+'-01'&&p.start<=M+'-'+last(M)).sort((a,b)=>a.start<b.start?-1:1).map(p=>`<li><div>${esc(p.name)}<span class="s">${lab(p.start)} ${+p.start.slice(8)}일 ~ ${lab(p.end)} ${+p.end.slice(8)}일 · 하루 ${p.hours}시간 · ${O?'교내':esc(p.type||'교내')}${p.type==='교외'?`<br>${O?'교외':'교내'}면 시급 <b>${won(O?p.wage:inWage(+M.slice(0,4)))}</b>`:''}</span></div><span class="num">${won(O&&p.type==='교외'?inWage(+M.slice(0,4)):p.wage)}</span>${act('per',p.i,p.name)}</li>`).join('')||'<li class="s">이 달에는 근무 기간이 없어요.</li>';
+  {const fo=(S.work?.periods||[]).filter(p=>p.type==='교외').map(p=>p.start).sort()[0],E=S.asset?.endMonth;$('wmk').hidden=!fo;$('wm'+(O?2:1)).checked=true;$('pli').hidden=!fo||L==null;
+    if(fo&&L!=null)$('pli').innerHTML=`<b>${O?`${lab(ym(fo))}부터 계속 교내로 일하면`:`${lab(ym(fo))}부터 교외로 일하면`}</b>${f&&inn(M,f.bal)?` ${+M.slice(5)}월 말 잔액은 <b>${won(f.bal)}</b>,`:''} ${lab(E)}까지 모아 둘 돈은 <b>${won(L)}</b>이에요. ${O?'교외까지 할 때보다':'교내만 할 때보다'} ${won(Math.abs(L-Li))} ${L<Li?'적어요':'많아요'}.`}
   $('hl').innerHTML=Object.keys(H).filter(d=>H[d]&&ym(d)===M).sort().map(d=>`<li><div>${md(d)} ${esc(H[d])}</div>${act('hol',d,H[d])}</li>`).join('')||'<li class="s">이 달에는 없어요.</li>';
   /* 통장 잔액과 내역 : 위에서 고른 달(M)을 따라간다. 이번 달이면 지금 잔액, 다른 달이면 그 달 말 잔액 */
   {const N=live(),T=today(),now1=M===cur,a=s&&ym(s.date),ok=N&&M>=a&&(f||now1),mn=+M.slice(5),e1=ok?live(M+'-'+last(M)):null;
@@ -832,7 +835,8 @@ views.push(()=>{if($('asset').hidden)return;const only=$('wk2').checked,L=saving
   $('a3').textContent=left<0?`첫 등록금과 청약을 내면 ${won(-left)}이 모자라요.`:`첫 등록금과 청약을 내고 투자를 시작할 돈은 ${won(left)}이에요.`;
   const bd=S.asset.birth,ageOf=y=>bd?`${y-bd}살`:'';$('at').textContent=z?`${z.yr}년 2월${bd?` (${ageOf(z.yr)} 되는 해)`:''} 순자산 ${won(z.all)}`:'';/* 물가가 해마다 2%씩 오른다고 보고 올해 돈으로 바꾼다 */const nowY=+today().slice(0,4),real=(v,y)=>v/1.02**(y-nowY);$('atr').textContent=z?`지금 돈 가치로는 약 ${won(Math.round(real(z.all,z.yr)/1e4)*1e4)}이에요. (물가가 해마다 2%씩 오른다고 볼 때)`:'';chart('ach',out.map(x=>x.all),out.map(x=>x.yr+'년'));
   const av=aid(),two=['a','b'].map(x=>assetPath(RATE(k),L,g,x).out),zd=two[0].at(-1)?.all-two[1].at(-1)?.all,sum=x=>firstFee(S.asset.set,x)+Object.keys(S.asset.years).filter(n=>S.asset.years[n]).reduce((t,n)=>t+tuitionOf(S.asset,+n,x),0),fee=[sum('a'),sum('b')];
-  $('aidr').textContent=!z||fee[1]===fee[0]?'두 경우의 등록금이 같아요.':av==='a'?`첫 학기만 감면이면 대학원 등록금을 ${won(fee[1]-fee[0])} 더 내고, ${z.yr}년 2월 순자산은 ${won(zd)} 적어요.`:`매 학기 감면이면 대학원 등록금을 ${won(fee[1]-fee[0])} 덜 내고, ${z.yr}년 2월 순자산은 ${won(zd)} 많아요.`;
+  /* 고른 쪽의 금액을 크게, 다른 쪽은 아래에 */
+  {const c=av==='b'?1:0,d=1-c,nm=['매 학기 감면','첫 학기만 감면'],e=x=>two[x].at(-1)?.all;$('aidr').innerHTML=!z||fee[1]===fee[0]?'두 경우의 등록금이 같아요.':`<b>${nm[c]}이면</b> 대학원 등록금은 모두 <b>${won(fee[c])}</b>, ${z.yr}년 2월 순자산은 <b>${won(e(c))}</b>이에요.<span class="s" style="display:block;margin-top:4px">${nm[d]}이면 등록금 ${won(fee[d])}, 순자산 ${won(e(d))}</span>`}
   const w=num($('aw').value),yrs=mv-S.asset.endMonth.slice(0,4);const cut=w*(1+RATE(k))**yrs,rest=m&&!(m.short>0)?m.rest:0;$('awr').textContent=w?`지금 ${won(w)}을 쓰면 집 `+(!rest?`살 때 ${won(cut)}이 더 모자라요.`:cut<=rest?`사고 남는 돈이 ${won(cut)} 줄어서 ${won(rest-cut)}이 돼요.`:`살 때 ${won(cut-rest)}이 모자라게 돼요.`):'금액을 적으면 바로 계산해요.';
   const oy=pickOne('al',out.map(x=>[x.yr+'',x.yr+'년'+(bd?` (${ageOf(x.yr)})`:'')]),out.find(x=>x.yr>=+today().slice(0,4))?.yr+'','해');
   $('al').innerHTML=`<tr><th>2월 기준</th><th>계좌 순자산</th><th>집까지 넣으면</th></tr>`+out.filter(x=>oy(x.yr+'')).map(x=>`<tr><td>${x.yr}년${bd?`<span class="s" style="display:block">${ageOf(x.yr)}</span>`:''}</td><td class="num">${won(x.net)}</td><td class="num">${won(x.all)}<span class="s" style="display:block;font-weight:400">지금 돈으로 ${won(Math.round(real(x.all,x.yr)/1e4)*1e4)}</span></td></tr>`).join('');
@@ -856,7 +860,8 @@ try{if(localStorage.getItem('my-manage-note:aid-view')==='b')$('aid2').checked=t
 document.querySelectorAll('[name=aid]').forEach(e=>e.onchange=()=>setAid(e.value));$('as').addEventListener('click',e=>{const v=e.target.dataset.aid;if(v)setAid(v)});
 /* 교내만 / 교내 + 교외 : 고른 것을 이 기기에 기억한다 */
 try{if(localStorage.getItem('my-manage-note:work-view')==='1')$('wk2').checked=true}catch{}
-document.querySelectorAll('[name=wk]').forEach(e=>e.onchange=()=>{try{localStorage.setItem('my-manage-note:work-view',e.value)}catch{}redraw()});$('ag').onchange=$('aw').oninput=redraw;
+/* 돈 탭과 장기 탭의 단추는 같은 것이다. 어디서 눌러도 둘 다 바뀐다 */
+document.querySelectorAll('[name=wk],[name=wm]').forEach(e=>e.onchange=()=>{$(e.value?'wk2':'wk1').checked=true;before=null;try{localStorage.setItem('my-manage-note:work-view',e.value)}catch{}redraw()});$('ag').onchange=$('aw').oninput=redraw;
 $('as').onclick=e=>{const n=e.target.dataset.a;if(!n)return;const v=S.asset.set[n],p=isPct(n);openDlg(n+' 고치기',inp('v1',p?'값 (%)':'값',p?+(v*100).toFixed(4):cnt(n)?v:v.toLocaleString(),'inputmode="decimal" required')+'<p class="s">가정한 값이에요. 실제 수익이나 금리와 다를 수 있어요.</p>',async()=>{const x=Number($('v1').value.replace(/[,\s%]/g,''));if(!Number.isFinite(x)||x<0||(/기간|금리/.test(n)&&!x))return'숫자를 다시 봐 주세요.';await put('asset',{set:{[n]:p?x/100:x}})})};
 ED.later=()=>openDlg('29년 3월 뒤에 갚을 대출 합계',inp('v1','금액(원)',(S.asset.later||0).toLocaleString(),'inputmode="numeric" required'),()=>put('asset',{later:num($('v1').value)}));RM.yr=n=>drop(S.asset.years[n].l,['asset',{years:{[n]:null}}]);ED.yr=n=>year(+n);
 function year(n){const y=S.asset.years[n],b=y||S.asset.years[n-1],on=y&&livingOn(S.asset,stageOf(S.asset,n)),q=[['s','연봉 (세전)'],['i','세후 수입'],['c','1년 생활비'],['t','등록금 (매 학기 감면일 때)'],['b','성과급 (세후)']];
