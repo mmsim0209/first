@@ -322,17 +322,19 @@ const mix=(a,b)=>{const o={...(obj(a)?a:{})};for(const k in b)o[k]=obj(b[k])?mix
 const items=name=>Object.keys(S).filter(k=>k===name||k.startsWith(name+'-')).flatMap(doc=>Object.entries(S[doc].i||{}).filter(x=>x[1]).map(([id,x])=>({...x,id,doc})));
 /* 위쪽이 안 보일 때도 알 수 있게, 저장 못 한 것은 아래 알림으로도 띄운다 */
 const say=t=>{$('st').textContent=VIEW?'보기 전용':t;if(/못 함|끊겼|가득/.test(t))bar1(t)},newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const wait={},fly={};let raf=0;
+/* fly : 보냈지만 아직 답이 안 온 것. 앞의 답을 기다리지 않고 누를 때마다 바로 보낸다.
+   보내는 순간 이 기기에도 남아서(cloud.js), 바로 창을 닫거나 인터넷이 끊겨도 다음에 연결될 때 올라간다 */
+const fly={};let raf=0,seq=0;
 const redraw=()=>{raf||=requestAnimationFrame(()=>{raf=0;if(ready)views.forEach(f=>{try{f()}catch(e){console.error(e)}})})};
-const overlay=()=>{S={...server};for(const q of[fly,wait])for(const k in q)S[k]=mix(S[k],q[k].patch)};
+const overlay=()=>{S={...server};for(const k in fly)S[fly[k].doc]=mix(S[fly[k].doc],fly[k].patch)};
 function put(doc,patch){
   if(!db||VIEW)return Promise.reject(new Error('offline'));
-  const w=wait[doc]??=(()=>{const o={patch:{}};o.p=new Promise((a,b)=>{o.a=a;o.b=b});return o})();
-  w.patch=mix(w.patch,patch);overlay();redraw();say('저장 중');pump(doc);return w.p}
-async function pump(doc){if(fly[doc]||!wait[doc])return;const w=fly[doc]=wait[doc];delete wait[doc];const r=db.doc('store/'+doc);
-  try{await(server[doc]?r.update(w.patch):r.set(w.patch));server={...server,[doc]:mix(server[doc],w.patch)};delete fly[doc];overlay();w.a();if(!Object.keys(wait).length&&!Object.keys(fly).length)say('저장됨')}
-  catch(e){delete fly[doc];overlay();say(e?.code==='quota_exceeded'?'저장 공간이 가득 찼어요':'저장 못 함. 인터넷을 확인해 주세요');w.p.catch(()=>{});w.b(e);redraw()}
-  pump(doc)}
+  const id=++seq,r=db.doc('store/'+doc),has=server[doc]||Object.values(fly).some(x=>x.doc===doc);
+  fly[id]={doc,patch};overlay();redraw();say('저장 중');
+  const sent=(async()=>has?r.update(patch):r.set(patch))().then(()=>{server={...server,[doc]:mix(server[doc],patch)};delete fly[id];overlay();if(!Object.keys(fly).length)say('저장됨')},
+    e=>{delete fly[id];overlay();say(e?.code==='quota_exceeded'||e?.code==='resource-exhausted'?'저장 공간이 가득 찼어요':'저장 못 함. 다시 눌러 주세요');redraw();throw e});
+  sent.catch(()=>{});
+  return Promise.race([sent,new Promise(ok=>setTimeout(()=>{if(fly[id])say('이 기기에 적어 뒀어요. 인터넷이 되면 저절로 올라가요');ok()},4000))])}
 
 /* 작은 창 */
 let dlg=null;const inp=(i,l,v,a='')=>`<label>${l}<input id="${i}" value="${esc(v??'')}" ${a}></label>`;
@@ -381,7 +383,7 @@ async function connect(){
   if(!db){say('로그인해 주세요');return}
   const t=setTimeout(()=>say('연결이 느려요. 최신 내용이 아닐 수 있어요'),10000);
   db.collection('store').onSnapshot(s=>{server=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));overlay();
-    if(!s.metadata.fromCache){clearTimeout(t);ready=true;if(!Object.keys(wait).length&&!Object.keys(fly).length)say('저장됨')}else if(s.docs.length)ready=true;
+    if(!s.metadata.fromCache){clearTimeout(t);ready=true;if(!Object.keys(fly).length)say(s.metadata.hasPendingWrites?'저장 중':'저장됨')}else if(s.docs.length)ready=true;
     redraw()},()=>{clearTimeout(t);say('연결이 끊겼어요. 다시 열어 주세요')});
 }
 
@@ -780,7 +782,7 @@ function assetPath(rate,start,grow){const A=S.asset,s=A.set,years=Object.entries
     I=I*(1+rate)+isa*q;P=P*(1+rate)+pen*q;G=G*(1+rate)+gen*q;U*=1+s['청약 이자율'];U=use(U);G=use(G);I=use(I);short+=need;
     const tax=Math.max(0,I-(left+dep)-s['ISA 비과세 한도']*Math.ceil(n/3))*s['ISA 초과 세율'],net=I+P+G+U-tax-A.later+s['비상금'],k=12*(yr-mv);
     const house=yr>=mv?s['분양가']*(1+grow)**(yr-win):yr>win?s['계약금']:0,loan=yr<mv||k>=N?0:s['주택대출 금액']*(1+i)**k-pay*((1+i)**k-1)/i;
-    out.push({yr,net,short,rest:I+G+U,all:net+house-loan-short,loan,house})}return{out,left}}
+    out.push({yr,net,inv:I+P+G,short,rest:I+G+U,all:net+house-loan-short,loan,house})}return{out,left}}
 {
 const pct=v=>+(v*100).toFixed(2)+'%',RATE=k=>S.asset.set['수익률 '+k],isPct=k=>/[율률]|금리/.test(k)&&!/연도/.test(k),cnt=k=>/연도|학기 수|시나리오|기간/.test(k);
 /* 가정한 값을 묶음으로. 적힌 순서대로 보이고, 여기 없는 이름은 '그 밖'으로 간다 */
@@ -959,8 +961,16 @@ ED.pq=id=>{const x=id?Q().q[id]:{q:'',r:'',k:'',a:'',c:''};
 <script>
 /* 컴퓨터로 보내기 : 모든 기록을 JSON 파일로 받는다. 집 컴퓨터의 가져오기.py가 이 파일을 읽어 엑셀에 넣는다 */
 {
-$('bks').onclick=async()=>{if(!db||!ready)return;if(Object.keys(wait).length||Object.keys(fly).length){$('bkm').textContent='저장하고 있어요. 잠시 뒤에 다시 눌러 주세요.';return}
-  const x=new Date(),t=p2(x.getHours())+p2(x.getMinutes());try{await saveFile(`첫프로젝트_보내기_${today()}_${t}.json`,JSON.stringify({app:'my-manage-note',date:today(),at:x.toISOString(),data:S}));$('bkm').textContent='보냈어요. 1분 안에 엑셀과 SQL에 저절로 들어가요.'}catch{$('bkm').textContent='파일을 받지 못했어요. 다시 눌러 주세요.'}};
+/* 장기_자산_계획과 근로_및_지출에 숫자로 적혀 있는 계산값. 화면과 같은 계산을 써서, 보낼 때마다 엑셀도 같은 값이 된다. i 교내만, o 교내 + 교외 */
+function calcOf(){try{const A=S.asset,s=snapOf();if(!A||!s)return null;const R=Math.round,c={end:A.endMonth,start:{},pay:{},int:{},year:{},home:{}};
+  for(const[t,only]of[['i',true],['o',false]]){const L=savings(null,only);if(L==null)return null;c.start[t]=R(L);c.pay[t]=R(work(A.endMonth,only).pay);
+    for(const k of[1,2,3])for(const g of['낮게','보통','높게'])for(const x of assetPath(A.set['수익률 '+k],L,A.set['집값 상승률 '+g]).out){if(![2032,2035,2040,2045].includes(x.yr))continue;
+      /* 엑셀의 '투자 계좌 합계'에는 청약이 들어 있지 않다 */
+      if(g==='보통')c.year[`${t}|${x.yr}|${k}`]=[R(x.inv),R(x.net)];c.home[`${t}|${x.yr}|${g}|${k}`]=[R(x.net+x.house),R(x.all)]}}
+  for(const x of autoInt()){const m=ym(x.date);c.int[m]=(c.int[m]||0)-x.v}for(const m in c.int)c.int[m]+=items('fixed').filter(f=>/이자/.test(f.name)&&runs(f,m)).reduce((t,f)=>t+f.amount,0);
+  return c}catch(e){console.error(e);return null}}
+$('bks').onclick=async()=>{if(!db||!ready)return;if(Object.keys(fly).length){$('bkm').textContent='아직 올리고 있는 것이 있어요. 인터넷을 확인하고 잠시 뒤에 다시 눌러 주세요.';return}
+  const x=new Date(),t=p2(x.getHours())+p2(x.getMinutes());try{await saveFile(`첫프로젝트_보내기_${today()}_${t}.json`,JSON.stringify({app:'my-manage-note',date:today(),at:x.toISOString(),data:S,calc:calcOf()}));$('bkm').textContent='보냈어요. 1분 안에 엑셀과 SQL에 저절로 들어가요.'}catch{$('bkm').textContent='파일을 받지 못했어요. 다시 눌러 주세요.'}};
 /* 불러오기 : 지금 기록과 다른 칸만 바꾼다. 바로 되돌릴 수 있다 */
 const diff=(c,n)=>{const o={};for(const k in n)if(obj(n[k])&&obj(c?.[k])){const d=diff(c[k],n[k]);if(Object.keys(d).length)o[k]=d}else if(JSON.stringify(n[k]??null)!==JSON.stringify(c?.[k]??null))o[k]=n[k];for(const k in c||{})if(!(k in n)&&c[k]!=null)o[k]=null;return o};
 $('bko').onclick=()=>$('bkf').click();
