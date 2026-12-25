@@ -228,6 +228,7 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
 <section class="cols" style="border-top:1.5px solid var(--ink)"><div style="max-width:760px"><div class="hd"><h2>학기별 성적</h2><button data-ed="gt:">+ 추가</button></div><p class="s" id="gs"></p><ul id="gl"></ul></div><div id="gpb" style="max-width:760px"><h2>P(이수) 학점</h2><p class="s">미적분학 온라인. 졸업 학점에는 들어가고 평점은 바뀌지 않아요.</p><ul id="gpl"><li><div><label for="pg" style="display:inline;font-size:inherit;color:inherit">받은 학점</label><span class="s">이미 받아서 합계에 들어가요</span></div><span style="display:flex;align-items:center;gap:6px;flex:none"><input type="number" id="pg" aria-label="받은 P 학점" min="0" max="30" step="0.5" inputmode="decimal" style="width:84px;text-align:right">학점</span></li><li><input type="checkbox" id="gpk"><label for="gpk" class="tx">내년에 더 받을 목표<span class="s" id="gpks"></span></label><span style="display:flex;align-items:center;gap:6px;flex:none"><input type="number" id="pp" aria-label="더 받을 목표 학점" min="0" max="30" step="0.5" inputmode="decimal" style="width:84px;text-align:right">학점</span></li><li id="pql"><div><label for="pq" style="display:inline;font-size:inherit;color:inherit">전문학사 졸업에 필요한 학점</label><span class="s">모르면 비워 두세요</span></div><span style="display:flex;align-items:center;gap:6px;flex:none"><input type="number" id="pq" aria-label="전문학사 졸업에 필요한 학점" min="0" max="200" step="0.5" inputmode="decimal" style="width:84px;text-align:right">학점</span></li></ul><p id="gpt" style="margin-top:14px;font-weight:700"></p><p class="s" id="gpr" style="margin-top:4px"></p></div></section></div>
 
 <style>
+#aidt{width:100%;border-collapse:collapse;font-size:15px}#aidt th,#aidt td{padding:9px 0 9px 8px;text-align:right;border-top:1px solid var(--line);vertical-align:top}#aidt th:first-child,#aidt td:first-child{text-align:left;padding-left:0}#aidt tr:first-child>*{border-top:0}#aidt button{min-height:40px;padding:0 8px;font-size:14px;font-weight:500}#aidt button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}#aidt .on{font-weight:700}#aidt td:not(.on){color:var(--soft)}#aidt td:first-child{color:var(--ink)}@media(max-width:640px){#aidt{font-size:13px}#aidt button{font-size:13px;padding:0 4px}}
 #al{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}#al th{text-align:right;font-size:14px;font-weight:500;color:var(--soft)}#al th:first-child,#al td:first-child{text-align:left}#al td{border-top:1px solid var(--line);padding:9px 0;text-align:right}
 .k3{grid-template-columns:repeat(3,1fr)}details summary{cursor:pointer;font-weight:700;padding:12px 0}
 </style>
@@ -235,6 +236,7 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
 <section class="top">
   <div class="now"><h1 style="font-weight:500">29년 2월까지 모아 둘 돈 <b id="wkh"></b></h1><p class="big num" id="a1">–</p><p id="a3" class="s" style="margin-top:6px"></p><p id="a2" style="margin-top:14px;font-weight:700"></p>
     <fieldset class="kind" style="margin-top:16px" aria-label="근로 유형"><label><input type="radio" name="wk" value="" checked id="wk1" data-keep>교내 + 교외</label><label><input type="radio" name="wk" value="1" id="wk2" data-keep>교내만</label></fieldset><p id="wkr" style="margin-top:8px;font-size:14px"></p>
+    <fieldset class="kind" style="margin-top:16px" aria-label="대학원 등록금 감면"><label><input type="radio" name="aid" value="a" checked id="aid1" data-keep>매 학기 감면</label><label><input type="radio" name="aid" value="b" id="aid2" data-keep>첫 학기만 감면</label></fieldset><p id="aidr" style="margin-top:8px;font-size:14px"></p>
     <fieldset class="kind k3" style="margin-top:16px" aria-label="투자 수익률"><label><input type="radio" name="rt" value="1" checked id="r1" data-keep><span id="rl1">연 7%</span></label><label><input type="radio" name="rt" value="2" id="r2" data-keep><span id="rl2">연 10%</span></label><label><input type="radio" name="rt" value="3" id="r3" data-keep><span id="rl3">연 15%</span></label></fieldset>
     <label style="margin-top:14px">지금 이만큼 쓰면?<input id="aw" data-keep inputmode="numeric" placeholder="예: 200,000"></label><p id="awr" role="status" style="margin-top:8px;font-weight:500;min-height:26px"></p></div>
   <div class="fut"><h2 id="at"></h2><p class="s">집값까지 넣고 대출을 뺀 순자산. 돈 탭의 지출이 바뀌면 같이 바뀌어요.</p><svg id="ach" class="ch" role="img" aria-label="연도별 순자산 그래프"></svg><label style="margin-top:10px;max-width:220px">집값 상승률<select id="ag"><option>낮게</option><option selected>보통</option><option>높게</option></select></label></div>
@@ -773,8 +775,14 @@ function costOf(A,n){const y=A.years[n],k=stageOf(A,n);if(!livingOn(A,k))return 
 /* 엑셀에 넣을 값 : key lv|시트|행 → [항목 이름, 금액, 엑셀의 처음 이름]. 새로 적은 항목은 기타 칸에 더한다 */
 function livingCells(A){const o={};[0,2].forEach(k=>{const L=livingOn(A,k)?livingOf(A,k):livingOf({},k),more=L.filter(x=>!/^x\d+$/.test(x.id)).reduce((t,x)=>t+(x.a||0),0);LIVE[k].L.forEach(([n,a,r])=>{const x=L.find(x=>x.id==='x'+r);o[`lv|${LIVE[k].x}|${r}`]=[x?.n||n,(x?.a||0)+(r===LIVE[k].etc?more:0),n]})});
   o['lv|투자 계획|20']=['석사 후 한 달 생활비 (32년 기준)',livingOn(A,1)?livingSum(A,1):1200000,'석사 후 한 달 생활비 (32년 기준)'];return o}
-function assetPath(rate,start,grow){const A=S.asset,s=A.set,years=Object.entries(A.years).filter(x=>x[1]).map(([n,y])=>({...y,n:+n,c:costOf(A,+n)})).sort((a,b)=>a.n-b.n);
-  const left=start-(s['학기당 등록금']*(1-s['등록금 감면율'])+s['입학금'])-Math.max(0,s['청약 목표 잔액']-s['청약 잔액'])-s['비상금'];
+/* 대학원 등록금 : 감면을 받는 학기 수(d)로 계산한다. a 매 학기 감면, b 첫 학기만 감면 (취업 후 엑셀 ⑤와 같은 두 경우).
+   첫 학기는 29년 2월에, 나머지는 1년차부터 두 학기씩 낸다. 해마다 계획에서 등록금을 직접 고친 해는 그 금액을 '매 학기 감면' 값으로 본다 */
+const aidN=(s,k)=>k==='b'?s['감면 학기 수 (첫 학기만)']??1:s['감면 학기 수']??s['등록 학기 수']??5;
+const semFee=(s,i,d)=>i>(s['등록 학기 수']??5)?0:(s['학기당 등록금']||0)*(1-(i<=d?s['등록금 감면율']||0:0)),ownFee=y=>y.t>0&&y.t!==8449000;
+function tuitionOf(A,n,k='a'){const s=A.set,y=A.years[n],at=k=>semFee(s,2*n,aidN(s,k))+semFee(s,2*n+1,aidN(s,k));return ownFee(y)?y.t+at(k)-at('a'):n<=2&&!y.t?0:at(k)}
+const firstFee=(s,k)=>semFee(s,1,aidN(s,k))+(s['입학금']||0);
+function assetPath(rate,start,grow,aid='a'){const A=S.asset,s=A.set,years=Object.entries(A.years).filter(x=>x[1]).map(([n,y])=>({...y,n:+n,c:costOf(A,+n),t:tuitionOf(A,+n,aid)})).sort((a,b)=>a.n-b.n);
+  const left=start-firstFee(s,aid)-Math.max(0,s['청약 목표 잔액']-s['청약 잔액'])-s['비상금'];
   let I=Math.max(0,left),P=0,G=0,U=Math.max(s['청약 잔액'],s['청약 목표 잔액']),ref=0,dep=0,ret=0,short=0;const q=Math.sqrt(1+rate),mv=s['입주 연도'],win=s['청약 당첨 연도'],i=s['주택대출 금리']/12,N=12*s['주택대출 기간(년)'],pay=s['주택대출 금액']*i/(1-(1+i)**-N),out=[];
   for(const y of years){const n=y.n,yr=2029+n,F=y.i-y.c-y.t+y.b,pen=Math.max(0,Math.min(F,s[n<=3?'연금저축 납입 1~3년차':'연금저축 납입 4년차부터'])),r=F-pen+ref,isa=Math.max(0,Math.min(s['ISA 연 한도'],r)),gen=Math.max(0,r-isa);
     ref=pen*s[y.s<=55000000?'세액공제율 낮은 연봉':'세액공제율 높은 연봉'];dep+=isa;ret+=y.s/12;
@@ -790,33 +798,42 @@ const SETG=[['청약',['청약 잔액','청약 목표 잔액','청약 이자율'
 const HIDE=['연봉 시나리오','연봉 인상률','추가 공제율','석사 후 첫해 연봉','등록 학기 수','감면 학기 수','감면 학기 수 (첫 학기만)','성과급 비율 4년차부터','성과급 세후 비율','입주 후 한 달 지출','생활비 물가상승률','석사 후 한 달 생활비'];
 views.push(()=>{if($('asset').hidden)return;const only=$('wk2').checked,L=savings(null,only),L2=savings(null,!only),fo=(S.work?.periods||[]).find(p=>p.type==='교외');if(L==null||!S.asset){$('a1').textContent='–';return}
   $('wkh').textContent=only?'(교내만)':'(교내 + 교외)';$('wkr').textContent=!fo?'교외 근로 기간이 없어서 둘이 같아요.':only?`교외까지 하면 ${won(L2)}이에요. ${won(L2-L)} 더 많아요.`:`교내만 하면 ${won(L2)}이에요. ${won(L-L2)} 적어요. ${lab(ym(fo.start))}부터 교외 시급으로 계산하고 있어요.`;
-  const k=+(document.querySelector('[name=rt]:checked')?.value||1),g=S.asset.set['집값 상승률 '+$('ag').value],{out,left}=assetPath(RATE(k),L,g),mv=S.asset.set['입주 연도'],m=out.find(x=>x.yr===mv),z=out.at(-1);
+  const k=+(document.querySelector('[name=rt]:checked')?.value||1),g=S.asset.set['집값 상승률 '+$('ag').value],{out,left}=assetPath(RATE(k),L,g,aid()),mv=S.asset.set['입주 연도'],m=out.find(x=>x.yr===mv),z=out.at(-1);
   [1,2,3].forEach(i=>$('rl'+i).textContent='연 '+pct(RATE(i)));
   $('a1').textContent=won(L);$('a2').textContent=m?m.short>0?`${mv}년 2월에 집을 사면 ${won(m.short)}이 모자라요.`:`${mv}년 2월에 집을 사고 ${won(m.rest)}이 남아요. (연금저축은 빼고)`:'';
   $('a3').textContent=left<0?`첫 등록금과 청약을 내면 ${won(-left)}이 모자라요.`:`첫 등록금과 청약을 내고 투자를 시작할 돈은 ${won(left)}이에요.`;
   $('at').textContent=z?`${z.yr}년 2월 순자산 ${won(z.all)}`:'';chart('ach',out.map(x=>x.all),out.map(x=>x.yr+'년'));
+  const av=aid(),two=['a','b'].map(x=>assetPath(RATE(k),L,g,x).out),zd=two[0].at(-1)?.all-two[1].at(-1)?.all,sum=x=>firstFee(S.asset.set,x)+Object.keys(S.asset.years).filter(n=>S.asset.years[n]).reduce((t,n)=>t+tuitionOf(S.asset,+n,x),0),fee=[sum('a'),sum('b')];
+  $('aidr').textContent=!z||fee[1]===fee[0]?'두 경우의 등록금이 같아요.':av==='a'?`첫 학기만 감면이면 대학원 등록금을 ${won(fee[1]-fee[0])} 더 내고, ${z.yr}년 2월 순자산은 ${won(zd)} 적어요.`:`매 학기 감면이면 대학원 등록금을 ${won(fee[1]-fee[0])} 덜 내고, ${z.yr}년 2월 순자산은 ${won(zd)} 많아요.`;
   const w=num($('aw').value),yrs=mv-S.asset.endMonth.slice(0,4);const cut=w*(1+RATE(k))**yrs,rest=m&&!(m.short>0)?m.rest:0;$('awr').textContent=w?`지금 ${won(w)}을 쓰면 집 `+(!rest?`살 때 ${won(cut)}이 더 모자라요.`:cut<=rest?`사고 남는 돈이 ${won(cut)} 줄어서 ${won(rest-cut)}이 돼요.`:`살 때 ${won(cut-rest)}이 모자라게 돼요.`):'금액을 적으면 바로 계산해요.';
   const oy=pickOne('al',out.map(x=>[x.yr+'',x.yr+'년']),out.find(x=>x.yr>=+today().slice(0,4))?.yr+'','해');
   $('al').innerHTML=`<tr><th>2월 기준</th><th>계좌 순자산</th><th>집까지 넣으면</th></tr>`+out.filter(x=>oy(x.yr+'')).map(x=>`<tr><td>${x.yr}년</td><td class="num">${won(x.net)}</td><td class="num">${won(x.all)}</td></tr>`).join('');
   const known=SETG.flatMap(g=>g[1]),SG=SETG.map(([g,L],i)=>[g,[...L.filter(n=>S.asset.set[n]!=null),...(i===SETG.length-1?Object.keys(S.asset.set).filter(n=>!known.includes(n)&&S.asset.set[n]!=null).sort():[])].filter(n=>!HIDE.includes(n))]),og=pickOne('as',SG.map(([g])=>[g,g]),SETG[0][0],'묶음'),etc=og(SETG.at(-1)[0]);
   $('as').innerHTML=SG.filter(([g])=>og(g)).flatMap(x=>x[1]).map(n=>[n,S.asset.set[n]]).map(([n,v])=>`<li><div>${esc(n)}</div><span class="num">${isPct(n)?pct(v):cnt(n)?v:won(v)}</span><button class="t" data-a="${esc(n)}" aria-label="${esc(n)} 고치기">고치기</button></li>`).join('')+(!etc?'':`<li><div>29년 3월 뒤에 갚을 대출 합계<span class="s">순자산에서 빼요. 그 전에 갚을 돈은 돈 탭에 적어요</span></div><span class="num">${won(S.asset.later||0)}</span><button class="t" data-ed="later:" aria-label="29년 3월 뒤에 갚을 대출 합계 고치기">고치기</button></li>`);
-  if(og('대학원 학비')){const s=S.asset.set,f=s['학기당 등록금']||0,e=s['입학금']||0,c=s['등록 학기 수']||5,d=Math.min(s['감면 학기 수']??c,c),h=f*(1-(s['등록금 감면율']||0)),all=e+h*d+f*(c-d),first=e+(d?h:f),
-    yt=Object.entries(S.asset.years).filter(x=>x[1]?.t>0).sort((a,b)=>a[0]-b[0]),ok=Math.abs(first+yt.reduce((t,x)=>t+x[1].t,0)-all)<c,li=(t,m,v)=>`<li><div>${t}<span class="s">${m}</span></div><span class="num"><b>${won(v)}</b></span></li>`;
-    $('as').innerHTML+=li('한 학기에 실제로 낼 돈',`감면 ${pct(s['등록금 감면율']||0)}를 뺀 금액이에요${d<c?`. 감면은 ${d}학기만`:''}`,h)+li(`<b>${c}학기 모두 내면</b>`,`${d?`${won(h)} × ${d}학기`:''}${c>d?`${d?' + ':''}${won(f)} × ${c-d}학기`:''} + 입학금 ${won(e)}`,all)
-      +`<li class="s">${ok?`입학할 때 ${won(first)}${yt.map(([n,y])=>` · ${n}년차 ${won(y.t)}`).join('')}`:'「해마다 계획」에 적힌 등록금과 합계가 달라요. 학비를 고쳤으면 그 해의 등록금도 고쳐 주세요.'}</li>`}
+  if(og('대학원 학비')){const s=S.asset.set,c=s['등록 학기 수']??5,Y=Object.keys(S.asset.years).filter(n=>S.asset.years[n]&&tuitionOf(S.asset,+n,'b')>0).sort((a,b)=>a-b),f=document.activeElement?.dataset?.aid,x32=two.map(o=>o.find(x=>x.yr===2032)),xm=two.map(o=>o.find(x=>x.yr===mv)),
+    row=(t,v,sub='')=>`<tr><td>${t}${sub?`<span class="s" style="display:block">${sub}</span>`:''}</td>${v.map((x,i)=>`<td class="num${(i?'b':'a')===av?' on':''}">${typeof x==='string'?x:won(x)}</td>`).join('')}</tr>`,left=x=>x.short>0?`-${won(x.short)}`:won(x.rest);
+    $('as').innerHTML+=`<li style="display:block;padding-top:14px"><b>감면을 두 가지로 비교</b><span class="s">아직 모르면 둘 다 보세요. 누른 쪽으로 위의 숫자와 그래프가 바뀌어요.</span><table id="aidt" style="margin-top:8px"><tr><th></th>${[['a',`매 학기 ${pct(s['등록금 감면율']||0)}`],['b','첫 학기만']].map(([k,t])=>`<th><button type="button" data-aid="${k}" aria-pressed="${k===av}">${t}</button></th>`).join('')}</tr>`
+      +row(`${c}학기 모두`,fee,'입학금까지')+row('입학할 때',['a','b'].map(k=>firstFee(s,k)))+Y.map(n=>row(`${n}년차`,['a','b'].map(k=>tuitionOf(S.asset,+n,k)))).join('')
+      +(x32[0]?row('32년 순자산',x32.map(x=>x.net),'집은 빼고'):'')+(xm[0]?row(`${mv%100}년 집 사고 남는 돈`,xm.map(left),xm.some(x=>x.short>0)?'빼기는 모자라는 돈':'연금저축은 빼고'):'')+(z?row(`${z.yr%100}년 순자산`,two.map(o=>o.at(-1).all),'집까지 넣으면'):'')
+      +`</table></li>`+(Y.some(n=>ownFee(S.asset.years[n]))?'<li class="s">「해마다 계획」에서 등록금을 직접 고친 해는 그 금액으로 계산해요.</li>':'');if(f)document.querySelector(`[data-aid="${f}"]`)?.focus({preventScroll:true})}
   const ys=Object.entries(S.asset.years).filter(x=>x[1]).sort((a,b)=>a[0]-b[0]);
   const oa=pickOne('ay',ys.map(([n,y])=>[n+'',y.l]),ys[0]?.[0]+'','해');
   $('ay').innerHTML=ys.filter(([n])=>oa(n+'')).map(([n,y])=>`<li><div>${esc(y.l)}<span class="s">세후 수입 ${won(y.i)} · 생활비 ${won(costOf(S.asset,+n))}</span></div>${ys.length>1&&n===ys.at(-1)[0]?act('yr',n,y.l):`<button class="t" data-ed="yr:${n}" aria-label="${esc(y.l)} 고치기">고치기</button>`}</li>`).join('');
 });
 document.querySelectorAll('[name=rt]').forEach(e=>e.onchange=redraw);
+/* 매 학기 감면 / 첫 학기만 감면 : 고른 것을 이 기기에 기억한다. 엑셀에는 두 경우가 모두 있어서 따로 보내지 않는다 */
+function aid(){return $('aid2').checked?'b':'a'}
+const setAid=v=>{$('aid'+(v==='b'?2:1)).checked=true;try{localStorage.setItem('my-manage-note:aid-view',v)}catch{}redraw()};
+try{if(localStorage.getItem('my-manage-note:aid-view')==='b')$('aid2').checked=true}catch{}
+document.querySelectorAll('[name=aid]').forEach(e=>e.onchange=()=>setAid(e.value));$('as').addEventListener('click',e=>{const v=e.target.dataset.aid;if(v)setAid(v)});
 /* 교내만 / 교내 + 교외 : 고른 것을 이 기기에 기억한다 */
 try{if(localStorage.getItem('my-manage-note:work-view')==='1')$('wk2').checked=true}catch{}
 document.querySelectorAll('[name=wk]').forEach(e=>e.onchange=()=>{try{localStorage.setItem('my-manage-note:work-view',e.value)}catch{}redraw()});$('ag').onchange=$('aw').oninput=redraw;
 $('as').onclick=e=>{const n=e.target.dataset.a;if(!n)return;const v=S.asset.set[n],p=isPct(n);openDlg(n+' 고치기',inp('v1',p?'값 (%)':'값',p?+(v*100).toFixed(4):cnt(n)?v:v.toLocaleString(),'inputmode="decimal" required')+'<p class="s">가정한 값이에요. 실제 수익이나 금리와 다를 수 있어요.</p>',async()=>{const x=Number($('v1').value.replace(/[,\s%]/g,''));if(!Number.isFinite(x)||x<0||(/기간|금리/.test(n)&&!x))return'숫자를 다시 봐 주세요.';await put('asset',{set:{[n]:p?x/100:x}})})};
 ED.later=()=>openDlg('29년 3월 뒤에 갚을 대출 합계',inp('v1','금액(원)',(S.asset.later||0).toLocaleString(),'inputmode="numeric" required'),()=>put('asset',{later:num($('v1').value)}));RM.yr=n=>drop(S.asset.years[n].l,['asset',{years:{[n]:null}}]);ED.yr=n=>year(+n);
-function year(n){const y=S.asset.years[n],b=y||S.asset.years[n-1],on=y&&livingOn(S.asset,stageOf(S.asset,n)),q=[['s','연봉 (세전)'],['i','세후 수입'],['c','1년 생활비'],['t','등록금'],['b','성과급 (세후)']];
-  openDlg(y?y.l:`${n}년차 추가`,q.map(([k,l])=>inp('y'+k,l+' (원)',Math.round(on&&k==='c'?costOf(S.asset,n):b[k]).toLocaleString(),on&&k==='c'?'disabled':'inputmode="numeric" required')).join('')+(on?'<p class="s">생활비는 "생활비 항목"의 합계로 계산하고 있어요.</p>':'')+'<p class="s">은퇴한 해는 연봉을 0으로, 세후 수입은 받는 연금으로 적어 주세요. 생활비가 수입보다 많아도 계좌에서 빼지는 않아요. 엑셀과 같은 방식이에요.</p>',
-  ()=>put('asset',{years:{[n]:{l:y?.l||`${n}년차 (${p2((28+n)%100)}.03~${p2((29+n)%100)}.02)`,...Object.fromEntries(q.map(([k])=>[k,on&&k==='c'?y.c:num($('y'+k).value)]))}}}),y&&!S.asset.years[n+1]&&n>1?()=>RM.yr(n):null)}
+function year(n){const y=S.asset.years[n],b=y||S.asset.years[n-1],on=y&&livingOn(S.asset,stageOf(S.asset,n)),q=[['s','연봉 (세전)'],['i','세후 수입'],['c','1년 생활비'],['t','등록금 (매 학기 감면일 때)'],['b','성과급 (세후)']];
+  openDlg(y?y.l:`${n}년차 추가`,q.map(([k,l])=>inp('y'+k,l+' (원)',Math.round(on&&k==='c'?costOf(S.asset,n):k==='t'&&y?tuitionOf(S.asset,n):b[k]).toLocaleString(),on&&k==='c'?'disabled':'inputmode="numeric" required')).join('')+(on?'<p class="s">생활비는 "생활비 항목"의 합계로 계산하고 있어요.</p>':'')+'<p class="s">은퇴한 해는 연봉을 0으로, 세후 수입은 받는 연금으로 적어 주세요. 생활비가 수입보다 많아도 계좌에서 빼지는 않아요. 엑셀과 같은 방식이에요.</p>',
+  ()=>put('asset',{years:{[n]:{l:y?.l||`${n}년차 (${p2((28+n)%100)}.03~${p2((29+n)%100)}.02)`,...Object.fromEntries(q.map(([k])=>[k,on&&k==='c'?y.c:k==='t'&&y&&num($('yt').value)===Math.round(tuitionOf(S.asset,n))?y.t:num($('y'+k).value)]))}}}),y&&!S.asset.years[n+1]&&n>1?()=>RM.yr(n):null)}
 $('aya').onclick=()=>db&&S.asset&&year(Math.max(...Object.entries(S.asset.years).filter(x=>x[1]).map(x=>+x[0]))+1);
 /* 생활비 항목 적는 칸 : 20줄을 바로 적을 수 있게 비워 둔다. 적는 중에는 줄을 다시 그리지 않는다 */
 let K=0,sig='',gone=null;const rowsOf=()=>Math.max(livingOf(S.asset,K).length,S.asset.livingRows?.[K]??20),setRows=n=>put('asset',{livingRows:{[K]:Math.max(0,n)}});
