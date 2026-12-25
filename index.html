@@ -119,11 +119,12 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 
 <style>
 .mon{display:flex;align-items:center;gap:10px;padding:14px max(16px,3.4vw);border-top:1.5px solid var(--ink);flex-wrap:wrap}
-.mon button{width:44px;padding:0;font-size:20px}.mon select{width:auto;font-size:20px;font-weight:700;padding:0 10px}.mon{position:sticky;top:49px;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding-top:9px;padding-bottom:9px}@media(max-width:640px){.mon #ms{display:none}.mon select{flex:1}}
+.mon button{width:44px;padding:0;font-size:20px}.mon select{width:auto;font-size:20px;font-weight:700;padding:0 10px}.mon{position:sticky;top:49px;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding-top:9px;padding-bottom:9px}@media(max-width:640px){.mon #ms,.mon #cms{display:none}.mon select{flex:1}}
 .mon p{flex:1 1 220px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px;padding:22px max(16px,3.4vw) clamp(28px,4vw,52px)}
 .cols li,.rows li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:5px 0;min-height:52px}.cols li>div,.rows li>div{flex:1}
 .cols li .s,.rows li .s{display:block}
+.lim{max-height:400px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;margin:0 -8px;padding:0 8px;background:linear-gradient(var(--bg) 40%,transparent) top/100% 36px no-repeat local,linear-gradient(transparent,var(--bg) 60%) bottom/100% 36px no-repeat local,linear-gradient(color-mix(in srgb,var(--ink) 22%,transparent),transparent) 0 0/calc(100% - 20px) 12px no-repeat scroll,linear-gradient(transparent,color-mix(in srgb,var(--ink) 22%,transparent)) 0 100%/calc(100% - 20px) 12px no-repeat scroll}.cols li.mh{min-height:0;padding:12px 0 4px;font-weight:700;border-bottom:1.5px solid var(--ink)}.cols li.mh:first-child{padding-top:4px}
 .bank{grid-template-columns:minmax(0,560px) minmax(0,440px);justify-content:center;gap:clamp(34px,5vw,72px)}@media(max-width:820px){.bank{grid-template-columns:minmax(0,520px)}}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}
 #cal b{text-align:center;font-size:13px;font-weight:500;color:var(--soft)}
@@ -133,29 +134,29 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 <div class="mon"><button id="pv" aria-label="이전 달">‹</button><select id="mt" aria-label="볼 달"></select><button id="nx" aria-label="다음 달">›</button><p class="s" id="ms"></p></div>
 <section class="cols bank" aria-label="통장 잔액">
   <div>
-    <div class="hd"><h2 id="bh">지금 통장 잔액</h2><button data-ed="bal:">잔액 맞추기</button></div><p class="num" id="bn" style="font-size:clamp(36px,5vw,54px);line-height:1.1;margin-top:4px">–</p><p id="bz" style="font-weight:700;margin-top:2px"></p><p class="s" id="bs"></p><h3 id="bt" style="font-size:17px;margin:18px 0 0">통장 내역</h3><p class="s">굵은 숫자가 그때 통장 잔액이에요.</p><ul id="be"></ul>
+    <div class="hd"><h2 id="bh">지금 통장 잔액</h2><button data-ed="bal:">잔액 맞추기</button></div><p class="num" id="bn" style="font-size:clamp(36px,5vw,54px);line-height:1.1;margin-top:4px">–</p><p id="bz" style="font-weight:700;margin-top:2px"></p><p class="s" id="bs"></p><h3 id="bt" style="font-size:17px;margin:18px 0 0">통장 내역</h3><p class="s">굵은 숫자가 그때 통장 잔액이에요.</p><ul id="be" class="lim" tabindex="0" aria-label="통장 내역 목록"></ul>
     <details><summary>직접 맞춘 기록</summary><ul id="bl"></ul></details>
   </div>
   <div>
-    <div class="hd"><h2>달마다 예상 잔액</h2><select id="u2" aria-label="예상 잔액을 어느 달까지 볼지" style="width:auto"></select></div><p class="s">그 달에 들어오고 나갈 돈을 모두 계산한 월말 금액이에요.</p><ul id="bf"></ul>
+    <div class="hd"><h2>달마다 예상 잔액</h2><select id="u2" aria-label="예상 잔액을 어느 달까지 볼지" style="width:auto"></select></div><p class="s">그 달에 들어오고 나갈 돈을 모두 계산한 월말 금액이에요.</p><ul id="bf" class="lim" tabindex="0" aria-label="달마다 예상 잔액 목록"></ul>
   </div>
 </section>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div>
     <div class="hd"><h2>들어오고 나간 돈</h2><button id="lia">+ 추가</button></div>
-    <ul id="li"></ul>
-    <div class="hd" style="margin-top:28px"><h2>갚을 돈</h2><button data-ed="debt:">+ 추가</button></div><p class="s" id="dbs"></p><ul id="dbl"></ul>
+    <ul id="li" class="lim" tabindex="0" aria-label="들어오고 나간 돈 목록"></ul>
+    <div class="hd" style="margin-top:28px"><h2>갚을 돈</h2><button data-ed="debt:">+ 추가</button></div><p class="s" id="dbs"></p><ul id="dbl" class="lim" tabindex="0" aria-label="갚을 돈 목록"></ul>
   </div>
   <div>
     <h2 id="ct">근무</h2><p class="s" id="cs"></p>
     <div id="cal"></div>
     <p class="s">근무하는 날을 누르면 결근, 쉬는 날을 누르면 추가 근무가 돼요. 다시 누르면 돌아와요.</p>
-    <div class="hd" style="margin-top:26px"><h2>근무 기간과 시급</h2><button data-ed="per:">+ 추가</button></div><ul id="pl"></ul>
+    <div class="hd" style="margin-top:26px"><h2>근무 기간과 시급</h2><button data-ed="per:">+ 추가</button></div><ul id="pl" class="lim" tabindex="0" aria-label="근무 기간 목록"></ul>
     <div class="hd" style="margin-top:26px"><h2>공휴일</h2><button data-ed="hol:">+ 추가</button></div><ul id="hl"></ul>
   </div>
   <div>
     <div class="hd"><h2>매달 나가는 돈</h2><button data-ed="fix:">+ 추가</button></div><p class="s" id="fs"></p>
-    <ul id="fx"></ul>
+    <ul id="fx" class="lim" tabindex="0" aria-label="매달 나가는 돈 목록"></ul>
 <button id="csv" hidden style="margin-top:10px">엑셀용 파일로 받기</button>
   </div>
 </section>
@@ -200,10 +201,16 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
   <div class="now"><h1 style="font-weight:500"><span id="otn"></span>다음 일정 · <b id="oh"></b></h1><p class="big num" id="od">–</p><p id="om" style="margin-top:8px"></p><h2 style="margin-top:22px;font-size:17px">먼저 할 일</h2><ul id="ot"></ul></div>
   <div class="fut"><label style="max-width:240px">학기<select id="os"></select></label><span id="osb" style="display:flex;flex-wrap:wrap;align-items:center"></span><h2 id="oc" style="margin-top:16px"></h2><ul id="op"></ul><p class="s" id="on" style="margin-top:8px"></p></div>
 </section>
+<div><div class="mon"><button id="cmp" aria-label="이전 달">‹</button><select id="cmt" aria-label="볼 달"></select><button id="cmn" aria-label="다음 달">›</button><p class="s" id="cms" role="status"></p></div>
+<section class="cols">
+  <div><div class="hd"><h2>시험과 일정</h2><button data-ed="ev:">+ 추가</button></div><ul id="oe" class="lim" tabindex="0" aria-label="시험과 일정 목록"></ul></div>
+  <div><div class="hd"><h2>학기 중 시간표</h2><button data-ed="wk:">+ 추가</button></div><ul id="ow" class="lim" tabindex="0" aria-label="학기 중 시간표 목록"></ul></div>
+  <div><div class="hd"><h2>날짜별 할 일</h2><button data-ed="ct:">+ 추가</button></div><ul id="oa" class="lim" tabindex="0" aria-label="날짜별 할 일 목록"></ul></div>
+</section></div>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
-  <div style="grid-column:span 1"><div class="hd"><h2>과목</h2><button data-ed="crs:">+ 추가</button></div><p class="s">과목을 누르면 공부 방법과 물어볼 것이 나와요. 별이 많을수록 힘줄 과목이에요.</p><div id="ol"></div><div class="hd" style="margin-top:30px"><h2>프로젝트마다 남길 것</h2><button data-ed="kp:">+ 추가</button></div><ul id="ok"></ul><div class="hd" style="margin-top:30px"><h2>팀에 제안할 주제</h2><button data-ed="tp:">+ 추가</button></div><ul id="ox"></ul></div>
-  <div><div class="hd"><h2>시험과 일정</h2><button data-ed="ev:">+ 추가</button></div><ul id="oe"></ul><div class="hd" style="margin-top:30px"><h2>학기 중 시간표</h2><button data-ed="wk:">+ 추가</button></div><ul id="ow"></ul></div>
-  <div><div class="hd"><h2>날짜별 할 일</h2><button data-ed="ct:">+ 추가</button></div><ul id="oa"></ul></div>
+  <div><div class="hd"><h2>과목</h2><button data-ed="crs:">+ 추가</button></div><p class="s">과목을 누르면 공부 방법과 물어볼 것이 나와요. 별이 많을수록 힘줄 과목이에요.</p><div id="ol" class="lim" style="max-height:520px"></div></div>
+  <div><div class="hd"><h2>프로젝트마다 남길 것</h2><button data-ed="kp:">+ 추가</button></div><ul id="ok" class="lim" style="max-height:520px" tabindex="0" aria-label="프로젝트마다 남길 것 목록"></ul></div>
+  <div><div class="hd"><h2>팀에 제안할 주제</h2><button data-ed="tp:">+ 추가</button></div><ul id="ox" class="lim" style="max-height:520px" tabindex="0" aria-label="팀에 제안할 주제 목록"></ul></div>
 </section></div>
 
 <style>
@@ -279,6 +286,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <dialog id="hd1" aria-labelledby="ht1"><h2 id="ht1" style="margin-bottom:14px">사용법</h2><ul id="hl1">
 <li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 할 일은 여기서도 체크할 수 있어요.</li>
 <li><b>추가</b>목록 제목 옆의 "+ 추가"를 눌러요. 지출과 수입은 돈 탭 맨 위에 바로 적어도 돼요.</li>
+<li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 이름을 눌러서 펼치면 나와요.</li>
 <li><b>잘못 지웠을 때</b>화면 아래에 나오는 "되돌리기"를 누르면 그대로 돌아와요.</li>
 <li><b>분류와 과목 목록</b>고르는 칸에서 맨 아래 "목록 고치기"를 누르면 이름을 바꾸거나 새로 넣을 수 있어요.</li>
@@ -303,6 +311,7 @@ const PK={},pickOne=(id,O,def,name,scope='')=>{let s=$(id+'k');if(!s){$(id).inse
     s.onchange=()=>{PK[id].v=s.value;redraw()};const go=n=>{const K=PK[id].k,i=K.indexOf(PK[id].v);PK[id].v=K[i<0?(n>0?0:K.length-1):Math.min(K.length-1,Math.max(0,i+n))];redraw()};$(id+'kp').onclick=()=>go(-1);$(id+'kn').onclick=()=>go(1)}
   const K=O.map(o=>o[0]),p=PK[id],q=p&&p.c===scope?K.filter(k=>!p.k.includes(k)):[];let v=q.length===1?q[0]:p?.v;if(v!=='*'&&!K.includes(v))v=K.includes(def)?def:K[0]??'*';PK[id]={k:K,v,c:scope};
   const h=O.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('')+'<option value="*">모두 보기</option>';if(s.dataset.h!==h){s.dataset.h=h;s.innerHTML=h}s.value=v;const i=K.indexOf(v);$(id+'kp').disabled=i===0;$(id+'kn').disabled=i===K.length-1;s.parentNode.hidden=K.length<2;return k=>v==='*'||k===v};
+const goM=(id,d)=>{const p=PK[id];if(p&&d&&p.v!=='*'){p.v=ym(d);redraw()}};
 const last=m=>{const[y,a]=m.split('-').map(Number);return new Date(y,a,0).getDate()},lab=m=>`${m.slice(2,4)}년 ${+m.slice(5,7)}월`,md=d=>`${+d.slice(5,7)}월 ${+d.slice(8,10)}일`,wd=d=>'일월화수목금토'[new Date(d+'T12:00').getDay()];
 
 /* 저장소 : store/<이름> 문서. 고친 칸만 합쳐 넣어서(update) 폰과 컴퓨터가 서로 덮어쓰지 않는다. 지운 것은 null */
@@ -443,15 +452,15 @@ views.push(()=>{if($('money').hidden)return;
   for(let d=1;d<=last(M);d++){const k=M+'-'+p2(d),v=days[p2(d)]||'',o=v==='O'||v==='P';h+=`<button data-s="${p2(d)}" class="${o?'on ':v==='X'?'x ':''}${H[k]?'h ':''}${k===today()?'now1':''}" aria-pressed="${o}" title="${esc(H[k]||'')}" aria-label="${d}일 ${o?'근무':v==='X'?'결근':'쉼'} ${esc(H[k]||'')}">${d}${v==='X'?'<small>결근</small>':v==='P'?'<small>추가</small>':''}</button>`}
   const foc=document.activeElement?.dataset?.s;$('cal').innerHTML=h;if(foc)$('cal').querySelector(`[data-s="${foc}"]`)?.focus();
   const fx=items('fixed').filter(x=>!x.end||x.end>=M).sort((a,b)=>runs(b,M)-runs(a,M)||a.start.localeCompare(b.start));
-  $('fs').textContent=`${+M.slice(5)}월에 ${won(fx.filter(x=>runs(x,M)).reduce((t,x)=>t+x.amount,0))}`;
-  $('fx').innerHTML=fx.map(x=>`<li style="${runs(x,M)?'':'color:var(--soft)'}"><div>${esc(x.name)}<span class="s">${x.every==2?'두 달마다':'매달'}${x.day?` ${x.day}일`:''} · ${lab(x.start)}부터${x.end?` ${lab(x.end)}까지`:''}</span></div><span class="num">${won(x.amount)}</span>${act('fix',x.id,x.name)}</li>`).join('')||'<li class="s">매달 나가는 돈이 없어요.</li>';
+  const fm=fx.filter(x=>runs(x,M));$('fs').textContent=`${+M.slice(5)}월에 ${won(fm.reduce((t,x)=>t+x.amount,0))}${fx.length>fm.length?`. 다른 달에 나가는 ${fx.length-fm.length}개는 위에서 달을 바꾸면 나와요.`:''}`;
+  $('fx').innerHTML=fm.map(x=>`<li style="${runs(x,M)?'':'color:var(--soft)'}"><div>${esc(x.name)}<span class="s">${x.every==2?'두 달마다':'매달'}${x.day?` ${x.day}일`:''} · ${lab(x.start)}부터${x.end?` ${lab(x.end)}까지`:''}</span></div><span class="num">${won(x.amount)}</span>${act('fix',x.id,x.name)}</li>`).join('')||'<li class="s">이 달에 나가는 돈이 없어요.</li>';
   /* 갚을 돈 : 고른 달에 남아 있는 돈. 이번 달이면 오늘, 다른 달이면 그 달 말 기준이다. fx는 매달 조금씩 갚는 '매달 나가는 돈'이라, 한 번에 갚기 전까지 낼 때마다 줄어든다. st는 할부를 처음 낸 달 */
   const V=M===cur?today():M+'-'+last(M),E=S.asset?.endMonth,D=debtsOf(S.asset).map(x=>{const z=x.m?x.m+'-'+last(x.m):'',done=!!z&&V>=z,f1=x.fx&&items('fixed').find(y=>y.id===x.fx);let rest=0;if(f1&&!done)for(let m=ym(V);m<=(f1.end||x.m||E);m=addM(m,1))if((runs(f1,m)||x.st&&m>=x.st&&m<f1.start)&&m+'-'+p2(Math.min(f1.day||1,last(m)))>V)rest+=f1.amount;return{...x,done,f1,rest,left:done?0:x.a+rest}}).sort((a,b)=>a.done-b.done||((a.m||'9')<(b.m||'9')?-1:(a.m||'9')>(b.m||'9')?1:0)),sum=D.reduce((t,x)=>t+x.left,0),paidN=D.filter(x=>x.done).length;
   $('dbs').textContent=!D.length?'갚을 돈이 없어요.':`${M===cur?'지금':lab(M)+' 말에'} 남은 빚은 모두 ${won(sum)}이에요.${paidN?` ${paidN}개는 다 갚았어요.`:''}`;
   $('dbl').innerHTML=D.map(x=>`<li${x.done?' style="opacity:.55"':''}><div>${esc(x.n)}<span class="s">${x.done?`${lab(x.m)}에 다 갚아요`:x.f1&&x.rest?`매달 ${won(x.f1.amount)}씩 줄고, ${lab(x.m)}에 남은 ${won(x.a)}을 한 번에 갚아요`:x.m?lab(x.m)+'에 갚아요':`갚는 달을 안 정했어요${E?`. ${lab(E)}에 한 번에 빼요`:''}`}${x.r&&!x.done?`<br>이자 연 ${+(x.r*100).toFixed(3)}% · 매달 ${x.d||26}일 · 통장에 있는 돈만큼 빼고 계산해요`:''}</span></div><span class="num">${won(x.left)}</span>${act('debt',x.id,x.n)}</li>`).join('');
   $('bl').innerHTML=items('balances').sort((a,b)=>a.id<b.id?1:-1).slice(0,6).map(b=>`<li><div>${b.id.slice(2,4)}년 ${md(b.id)}</div><span class="num">${won(b.amount)}</span>${act('bal',b.id,md(b.id)+' 잔액')}</li>`).join('');
   {const N=F.filter(x=>x.m>=cur),U=upTo('u2',N.map(x=>x.m),5),L=N.filter(x=>x.m<=U);$('bf').innerHTML=L.map((x,i)=>`<li${x.m===cur?' style="font-weight:700"':''}><div>${lab(x.m)} 말${x.m===cur?' (이번 달)':''}<span class="s" style="font-weight:400">들어올 돈 ${won(x.in)} · 나갈 돈 ${won(x.out)}</span></div><span class="num"${x.bal<0?' style="color:var(--red)"':''}>${won(x.bal)}</span></li>`).join('')||'<li class="s">통장 잔액을 맞추면 나와요.</li>';}
-  $('pl').innerHTML=(S.work?.periods||[]).map((p,i)=>({...p,i})).filter(p=>p.end>=M+'-01').sort((a,b)=>a.start<b.start?-1:1).slice(0,5).map(p=>`<li><div>${esc(p.name)}<span class="s">${lab(p.start)} ${+p.start.slice(8)}일 ~ ${lab(p.end)} ${+p.end.slice(8)}일 · 하루 ${p.hours}시간</span></div><span class="num">${won(p.wage)}</span>${act('per',p.i,p.name)}</li>`).join('')||'<li class="s">이 달부터 적힌 근무 기간이 없어요.</li>';
+  $('pl').innerHTML=(S.work?.periods||[]).map((p,i)=>({...p,i})).filter(p=>p.end>=M+'-01'&&p.start<=M+'-'+last(M)).sort((a,b)=>a.start<b.start?-1:1).map(p=>`<li><div>${esc(p.name)}<span class="s">${lab(p.start)} ${+p.start.slice(8)}일 ~ ${lab(p.end)} ${+p.end.slice(8)}일 · 하루 ${p.hours}시간</span></div><span class="num">${won(p.wage)}</span>${act('per',p.i,p.name)}</li>`).join('')||'<li class="s">이 달에는 근무 기간이 없어요.</li>';
   $('hl').innerHTML=Object.keys(H).filter(d=>H[d]&&ym(d)===M).sort().map(d=>`<li><div>${md(d)} ${esc(H[d])}</div>${act('hol',d,H[d])}</li>`).join('')||'<li class="s">이 달에는 없어요.</li>';
   /* 통장 잔액과 내역 : 위에서 고른 달(M)을 따라간다. 이번 달이면 지금 잔액, 다른 달이면 그 달 말 잔액 */
   {const N=live(),T=today(),now1=M===cur,a=s&&ym(s.date),ok=N&&M>=a&&(f||now1),mn=+M.slice(5),e1=ok?live(M+'-'+last(M)):null;
@@ -521,6 +530,9 @@ let T=today(),all=false,newL='',wasL='';
 const endOf=x=>{const y0=x.l.match(/^20\d\d/)?.[0]||(x.l==='시험까지 루틴'?'2027':'');if(!y0)return null;
   const at=s=>{const m=[...(s||'').matchAll(/(?:(\d\d)년\s*)?(?:(\d{1,2})[-\/](\d{1,2})(?!\d)|(\d{1,2})월)/g)].pop();if(!m)return null;const y=m[1]?'20'+m[1]:y0,a=p2(+(m[2]||m[4]));if(+a<1||+a>12)return null;const open=m[2]&&/^\s*(\([^)]*\))?\s*~\s*$/.test(s.slice(m.index+m[0].length));return`${y}-${a}-${m[3]&&!open?p2(+m[3]):p2(last(y+'-'+a))}`};
   return at(x.p)||at(x.g)};
+/* 체크리스트 한 줄이 걸쳐 있는 달들. 기간 글과 '월' 칸에서 찾고, 못 찾으면 '-'(날짜 미정) */
+const monsOf=x=>{const y0=x.l.match(/^20\d\d/)?.[0]||(x.l==='시험까지 루틴'?'2027':today().slice(0,4)),at=s=>[...(s||'').matchAll(/(?:(\d\d)년\s*)?(?:(\d{1,2})[-\/]\d{1,2}(?!\d)|(?:(\d{1,2})\s*~\s*)?(\d{1,2})월)/g)].flatMap(m=>[m[3],m[2]||m[4]].filter(Boolean).map(a=>(m[1]?'20'+m[1]:y0)+'-'+p2(+a))).filter(m=>+m.slice(5)>=1&&+m.slice(5)<=12);
+  const L=[...at(x.g),...at(x.p)].sort();if(!L.length)return['-'];if(!/~/.test(x.p||''))return[...new Set(L)];const o=[];for(let m=L[0];m<=L.at(-1);m=addM(m,1))o.push(m);return o};
 const past={ex:0,stg:0,td:0},pastBtn=(id,n,more='')=>{const e=$(id+'p');e.hidden=!n;e.textContent=past[id]?`지난 것 ${n}개 숨기기`:`지난 것 ${n}개 보기${more}`};
 const ymdk=(d,on)=>(on||d.slice(0,4)!==today().slice(0,4)?d.slice(2,4)+'년 ':'')+md(d),SUB=['SQLD','정처기 실기','프로젝트·기타'],tasks=d=>Object.entries(S.days?.i?.[d]?.t||{}).filter(x=>x[1]).map(([k,x])=>({...x,k,date:d}));
 const bits=d=>S.workout?.i?.[ym(d)]?.[d.slice(8)]||'00000';
@@ -566,9 +578,10 @@ views.push(()=>{if($('study').hidden)return;const now=today(),P=S.plan||{exams:[
   $('ts').className=all?'sc':'';$('ts').style.maxHeight=all?'470px':'';$('ts').tabIndex=all?0:-1;$('tm').hidden=!all&&td.length<=5&&dn.length<=4;$('tm').textContent=all?'접기':`남은 모의고사 ${td.length}개 모두 보기`;
   {const N=[...new Set(items('todos').sort((a,b)=>a.n-b.n).map(x=>x.l))].sort((a,b)=>/^20\d\d/.test(b)-/^20\d\d/.test(a)||(/^20\d\d/.test(a)?a.localeCompare(b):0)),e=$('tl'),v=newL||e.value,s=JSON.stringify(N);if(e.dataset.v!==s||newL){e.dataset.v=s;e.innerHTML=N.map(x=>`<option>${esc(x)}</option>`).join('')+'<option value="*">+ 새 목록 만들기</option>';e.value=N.includes(v)?v:N.find(x=>x.slice(0,4)>=now.slice(0,4)&&/^20\d\d/.test(x))??N.filter(x=>/^20\d\d/.test(x)).at(-1)??N[0]??'*';if(N.includes(newL))newL=''}}
   const L=$('tl').value,ta=items('todos').filter(x=>x.l===L).sort((a,b)=>a.n-b.n),tp=ta.filter(x=>{const e=endOf(x);return e&&e<now}),td2=past.td?ta:ta.filter(x=>!tp.includes(x)),open=td2.filter(x=>x.d!=='Y');pastBtn('td',tp.length,tp.some(x=>x.d!=='Y')?` (안 한 것 ${tp.filter(x=>x.d!=='Y').length}개)`:'');
-  $('tds').textContent=`${ta.length}개 중 ${ta.filter(x=>x.d==='Y').length}개 했어요.${($('tdh').checked?open:td2).length>6?' 칸 안에서 위아래로 넘겨 보세요.':''}`;
-  $('td').innerHTML=($('tdh').checked?open:td2).map(x=>`<li><input type="checkbox" id="q-${esc(x.id)}" data-q="${esc(x.id)}" ${x.d==='Y'?'checked':''}><label for="q-${esc(x.id)}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}<span class="s">${[x.g,x.c,x.p,x.m].filter(Boolean).map(esc).join(' · ')}</span></label>${act('todo',x.id,cutTo(x.t))}</li>`).join('')||'<li class="s">남은 할 일이 없어요.</li>';
-  {const e=$('td'),i=td2.findIndex(x=>x.d!=='Y'),c=!$('tdh').checked&&e.children[i];if(e.clientHeight&&e.dataset.go!==L){e.dataset.go=L;e.scrollTop=0;if(c)e.scrollTop=c.getBoundingClientRect().top-e.getBoundingClientRect().top-2}}
+  const tm=[...new Set(td2.flatMap(monsOf))].sort((a,b)=>(a==='-')-(b==='-')||(a<b?-1:1)),om=pickOne('td',tm.map(m=>[m,m==='-'?'날짜 미정':lab(m)]),tm.find(m=>m!=='-'&&m>=ym(now)),'달',L),inM=x=>monsOf(x).some(om),tv=($('tdh').checked?open:td2).filter(inM);
+  $('tds').textContent=`${ta.length}개 중 ${ta.filter(x=>x.d==='Y').length}개 했어요.${tv.length>6?' 칸 안에서 위아래로 넘겨 보세요.':''}`;
+  $('td').innerHTML=tv.map(x=>`<li><input type="checkbox" id="q-${esc(x.id)}" data-q="${esc(x.id)}" ${x.d==='Y'?'checked':''}><label for="q-${esc(x.id)}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}<span class="s">${[x.g,x.c,x.p,x.m].filter(Boolean).map(esc).join(' · ')}</span></label>${act('todo',x.id,cutTo(x.t))}</li>`).join('')||'<li class="s">남은 할 일이 없어요.</li>';
+  {const e=$('td'),go=L+PK.td.v,i=tv.findIndex(x=>x.d!=='Y'),c=!$('tdh').checked&&e.children[i];if(e.clientHeight&&e.dataset.go!==go){e.dataset.go=go;e.scrollTop=0;if(c)e.scrollTop=c.getBoundingClientRect().top-e.getBoundingClientRect().top-2}}
 });
 const flip=(d,k,v)=>put('days',{i:{[d]:{t:{[k]:{d:v}}}}}).catch(()=>{});
 $('sl').onclick=e=>{const c=e.target.dataset.c;if(c){const[d,i]=c.split('/');flip(d,i,e.target.checked?'Y':'N')}};
@@ -604,7 +617,10 @@ ED.todo=(id,fresh)=>{if($('tl').value==='*')fresh=1;const x=id?S.todos.i[id]:{t:
 <script>
 /* 과목 : 학기별 과목, 공부 방법, 첫 시간에 확인, 일정 */
 {
-let sel='',picked=false;const opened=new Set(),PART=[['at','출석','#5b7f95','#fff'],['ma','태도','#a9c0cc','#10171b'],['hw','과제','#c98a2b','#10171b'],['mid','중간','#7a5aa6','#fff'],['fin','기말','#b63a3a','#fff']];
+let sel='',picked=false,cm='',CMS=[],top0=false;/* cm : 보고 있는 달. '*'면 모두 */
+const hit=(a,z,m)=>ym(a)<=m&&m<=ym(z||a),seek=(a,z)=>{if(cm!=='*'&&!hit(a,z,cm)){cm=ym(a);top0=true;redraw()}};
+const setM=m=>{cm=m;top0=true;const t=m!=='*'&&live(S.courses?.terms).find(([,t])=>hit(t.a,t.z,m));if(t)sel=t[0];redraw()};
+const opened=new Set(),PART=[['at','출석','#5b7f95','#fff'],['ma','태도','#a9c0cc','#10171b'],['hw','과제','#c98a2b','#10171b'],['mid','중간','#7a5aa6','#fff'],['fin','기말','#b63a3a','#fff']];
 const live=o=>Object.entries(o||{}).filter(x=>x[1]),span=e=>e.z?`${md(e.a)} ~ ${ym(e.a)===ym(e.z)?+e.z.slice(8)+'일':md(e.z)}`:md(e.a);
 const chk=(id,path,x,sub='',a='')=>`<li><input type="checkbox" id="${id}" data-p="${path}" ${x.d==='Y'?'checked':''}><label for="${id}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}${sub?`<span class="s">${sub}</span>`:''}</label>${a}</li>`;
 const bar=r=>`<div class="rt" role="img" aria-label="${PART.filter(p=>r[p[0]]).map(p=>p[1]+' '+r[p[0]]+'%').join(', ')}">${PART.filter(p=>r[p[0]]).map(p=>`<span style="flex:${r[p[0]]};background:${p[2]};color:${p[3]}">${p[1]} ${r[p[0]]}</span>`).join('')}</div>`;
@@ -627,14 +643,22 @@ views.push(()=>{if($('course').hidden)return;const O=S.courses;if(!O){$('oh').te
     ${x.have?.length?`<h3>이미 가진 것</h3><p class="s">${x.have.map(esc).join(' · ')}</p>`:''}<h3 class="hd">공부 방법<button data-ed="how:${esc(x.id)}/">+ 추가</button></h3><ul class="rows">${h.map(([k,v])=>chk(`o-${x.id}-${k}`,`i/${x.id}/how/${k}`,v,'',act('how',x.id+'/'+k,cutTo(v.t)))).join('')}</ul>
     <h3 class="hd">첫 시간에 확인<button data-ed="ask:${esc(x.id)}/">+ 추가</button></h3><ul class="rows">${q.map(([k,v])=>`<li><div>${esc(v.t)}${v.a?`<span class="s" style="color:var(--ink)">${esc(v.a)}</span>`:''}</div><span class="ac"><button class="t" data-ed="ask:${esc(x.id)}/${k}" aria-label="${esc(v.t)} ${v.a?'고치기':'답 적기'}">${v.a?'고치기':'답 적기'}</button><button class="t" data-rm="ask:${esc(x.id)}/${k}" aria-label="${esc(v.t)} 지우기">지우기</button></span></li>`).join('')}</ul></details>`}).join('')||'<p class="s">이 학기에 적은 과목이 없어요.</p>';
   if(f?.startsWith('o-'))$(f)?.focus();
-  $('oe').innerHTML=live(O.ev).map(([k,e])=>({...e,k})).filter(inT).sort((a,b)=>a.a<b.a?-1:1).map(e=>`<li style="${(e.z||e.a)<now?'opacity:.55':''}"><div><b>${span(e)}</b> ${esc(e.t)}${e.u==='Y'||e.u==='E'?` <b style="color:var(--red)">${e.u==='E'?'예상':'미확정'}</b>`:''}<span class="s">${esc(e.m)}</span></div>${act('ev',e.k,e.t)}</li>`).join('')||'<li class="s">적힌 일정이 없어요.</li>';
-  $('ow').innerHTML=(O.wk||[]).map((w,i)=>({...w,i})).filter(w=>w.a<=T.z&&w.z>=T.a).sort((a,b)=>a.a<b.a?-1:1).map(w=>`<li class="${w.a<=now&&now<=w.z?'cur':''}"><div><b>${md(w.a)} ~ ${md(w.z)}</b><span class="s" style="color:var(--ink)">${esc(w.t)}</span><span class="s">같이 할 일: ${esc(w.x||'없음')}</span></div>${act('wk',w.i,md(w.a)+' 시간표')}</li>`).join('')||'<li class="s">아직 시간표를 정하지 않았어요.</li>';
-  $('oa').innerHTML=live(O.todo).map(([k,x])=>({...x,k})).sort((a,b)=>a.by<b.by?-1:1).map(x=>chk('oo-'+x.k,'todo/'+x.k,x,`${lab(x.by)} ${+x.by.slice(8)}일까지`,act('ct',x.k,cutTo(x.t)))).join('')||'<li class="s">적힌 할 일이 없어요.</li>';
+  /* 고른 달 것만 : 여러 달에 걸친 것은 걸친 달마다 나온다. 모두 보기에서는 달 이름으로 나눈다 */
+  const E=live(O.ev).map(([k,e])=>({...e,k})).sort((a,b)=>a.a<b.a?-1:1),W=(O.wk||[]).map((w,i)=>({...w,i})).sort((a,b)=>a.a<b.a?-1:1),D=live(O.todo).map(([k,x])=>({...x,k,a:x.by})).sort((a,b)=>a.by<b.by?-1:1),ms=new Set();
+  for(const x of[...E,...W,...D])for(let m=ym(x.a);m<=ym(x.z||x.a)&&ms.size<240;m=addM(m,1))ms.add(m);CMS=[...ms].sort();
+  if(cm!=='*'&&!ms.has(cm)){const f=cm||ym(now);cm=CMS.find(m=>m>=f)||CMS.at(-1)||'*'}
+  {const e=$('cmt'),h=CMS.map(m=>`<option value="${m}">${lab(m)}${m===ym(now)?' (이번 달)':''}</option>`).join('')+'<option value="*">모두 보기</option>';if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.value=cm;const i=CMS.indexOf(cm);$('cmp').disabled=i===0||!CMS.length;$('cmn').disabled=i<0||i===CMS.length-1}
+  const mine=L=>cm==='*'?L:L.filter(x=>hit(x.a,x.z,cm)),show=(id,L,row,no)=>{let p='';$(id).innerHTML=L.map(x=>{const m=ym(x.a),h=cm==='*'&&m!==p?`<li class="mh">${lab(m)}</li>`:'';p=m;return h+row(x)}).join('')||`<li class="s">${cm==='*'?no:`${+cm.slice(5)}월에는 없어요.`}</li>`;if(top0)$(id).scrollTop=0},e1=mine(E),w1=mine(W),d1=mine(D);
+  $('cms').textContent=`일정 ${e1.length}개 · 시간표 ${w1.length}개 · 할 일 ${d1.length}개`;
+  show('oe',e1,e=>`<li style="${(e.z||e.a)<now?'opacity:.55':''}"><div><b>${span(e)}</b> ${esc(e.t)}${e.u==='Y'||e.u==='E'?` <b style="color:var(--red)">${e.u==='E'?'예상':'미확정'}</b>`:''}<span class="s">${esc(e.m)}</span></div>${act('ev',e.k,e.t)}</li>`,'적힌 일정이 없어요.');
+  show('ow',w1,w=>`<li class="${w.a<=now&&now<=w.z?'cur':''}"><div><b>${md(w.a)} ~ ${md(w.z)}</b><span class="s" style="color:var(--ink)">${esc(w.t)}</span><span class="s">같이 할 일: ${esc(w.x||'없음')}</span></div>${act('wk',w.i,md(w.a)+' 시간표')}</li>`,'아직 시간표를 정하지 않았어요.');
+  show('oa',d1,x=>chk('oo-'+x.k,'todo/'+x.k,x,`${lab(x.by)} ${+x.by.slice(8)}일까지`,act('ct',x.k,cutTo(x.t))),'적힌 할 일이 없어요.');top0=false;
   $('ok').innerHTML=live(O.keep).map(([k,x])=>chk('ok-'+k,'keep/'+k,x,x.q?`면접 질문: ${esc(x.q)}`:'',act('kp',k,x.t))).join('')||'<li class="s">아직 없어요.</li>';
   $('ox').innerHTML=(O.topic||[]).map((x,i)=>`<li><div><b>${esc(x.n)}</b> <span class="s" style="display:inline">${esc(x.w)}</span><span class="s">테이블: ${esc(x.tb)}</span><span class="s">키우기: ${esc(x.ex)}</span></div>${act('tp',i,x.n)}</li>`).join('')||'<li class="s">아직 없어요.</li>';
 });
 const nest=(p,v)=>p.split('/').reduceRight((o,k)=>({[k]:o}),v);
-$('course').addEventListener('change',e=>{if(e.target.dataset.p)put('courses',nest(e.target.dataset.p,{d:e.target.checked?'Y':'N'})).catch(()=>{});if(e.target.id==='os'){sel=e.target.value;picked=true;redraw()}});
+$('course').addEventListener('change',e=>{if(e.target.dataset.p)put('courses',nest(e.target.dataset.p,{d:e.target.checked?'Y':'N'})).catch(()=>{});if(e.target.id==='os'){sel=e.target.value;picked=true;const T=S.courses.terms[sel],m=ym(today());if(cm!=='*'&&!hit(T.a,T.z,cm)){cm=hit(T.a,T.z,m)?m:ym(T.a);top0=true}redraw()}if(e.target.id==='cmt')setM(e.target.value)});
+$('cmp').onclick=()=>{const i=CMS.indexOf(cm);setM(CMS[i<0?CMS.length-1:Math.max(0,i-1)])};$('cmn').onclick=()=>setM(CMS[Math.min(CMS.length-1,CMS.indexOf(cm)+1)]);
 $('course').addEventListener('toggle',e=>{const id=e.target.dataset?.o;if(id)opened[e.target.open?'add':'delete'](id)},true);
 $('course').addEventListener('click',e=>{const{r}=e.target.dataset;
   if(r){const x=S.courses.i[r];openDlg(x.name+' 성적 비율','<div class="r">'+PART.map(p=>inp('w'+p[0],p[1]+' (%)',x.r?.[p[0]]??'','type="number" min="0" max="100" inputmode="numeric"')).join('')+'</div><p class="s">강의계획서의 평가방법에 있는 숫자를 적어 주세요. 다섯 칸을 더하면 100이에요.</p>',async()=>{const o=Object.fromEntries(PART.map(p=>[p[0],+$('w'+p[0]).value||0])),s=Object.values(o).reduce((a,b)=>a+b,0);if(s!==100)return`더하면 ${s}%예요. 100%가 되게 적어 주세요.`;await put('courses',{i:{[r]:{r:o}}})},x.r&&(()=>put('courses',{i:{[r]:{r:null}}})))}
@@ -651,17 +675,17 @@ ED.how=r=>{const[c,k]=r.split('/'),x=k?C().i[c].how[k]:{t:'',d:'N'};openDlg(k?'�
 RM.ask=r=>{const[c,k]=r.split('/');return rm1(C().i[c].ask[k].t,{i:{[c]:{ask:{[k]:null}}}})};
 ED.ask=r=>{const[c,k]=r.split('/'),x=k?C().i[c].ask[k]:{t:'',a:''};openDlg(C().i[c].name,inp('v0','물어볼 것',x.t,'maxlength="200" required')+area('wa','들은 답',x.a,'maxlength="300"'),async()=>{if(!val1('v0'))return'물어볼 것을 적어 주세요.';await cp({i:{[c]:{ask:{[k||newId()]:{t:val1('v0'),a:val1('wa'),d:val1('wa')?'Y':'N'}}}}})},k&&(()=>RM.ask(r)));if(k)$('wa').focus()};
 RM.ct=k=>rm1(C().todo[k].t,{todo:{[k]:null}});
-ED.ct=k=>{const x=k?C().todo[k]:{t:'',by:today(),d:'N'};openDlg(k?'할 일 고치기':'할 일 추가',area('v0','할 일',x.t,'maxlength="300" required')+inp('v1','언제까지',x.by,'type="date" required'),async()=>{if(!val1('v0')||!$('v1').value)return'할 일과 날짜를 적어 주세요.';await cp({todo:{[k||newId()]:{t:val1('v0'),by:$('v1').value,d:x.d}}})},k&&(()=>RM.ct(k)))};
+ED.ct=k=>{const x=k?C().todo[k]:{t:'',by:today(),d:'N'};openDlg(k?'할 일 고치기':'할 일 추가',area('v0','할 일',x.t,'maxlength="300" required')+inp('v1','언제까지',x.by,'type="date" required'),async()=>{if(!val1('v0')||!$('v1').value)return'할 일과 날짜를 적어 주세요.';const by=$('v1').value;await cp({todo:{[k||newId()]:{t:val1('v0'),by,d:x.d}}});seek(by)},k&&(()=>RM.ct(k)))};
 RM.kp=k=>rm1(C().keep[k].t,{keep:{[k]:null}});
 ED.kp=k=>{const x=k?C().keep[k]:{t:'',q:'',d:'N'};openDlg(k?'남길 것 고치기':'남길 것 추가',inp('v0','남길 것',x.t,'maxlength="80" required')+inp('v1','면접 질문',x.q,'maxlength="150"'),async()=>{if(!val1('v0'))return'남길 것을 적어 주세요.';await cp({keep:{[k||newId()]:{t:val1('v0'),q:val1('v1'),d:x.d}}})},k&&(()=>RM.kp(k)))};
 const arr=(key,i,v)=>{const L=C()[key]||[];return{[key]:v===null?L.filter((_,j)=>j!==+i):i===''?[...L,v]:L.map((y,j)=>j===+i?v:y)}};
 RM.tp=i=>rm1(C().topic[i].n,arr('topic',i,null));
 ED.tp=i=>{const x=i===''?{n:'',w:'',tb:'',ex:''}:C().topic[i];openDlg(i===''?'주제 추가':'주제 고치기',inp('v0','주제',x.n,'maxlength="60" required')+inp('v1','고른 이유',x.w,'maxlength="150"')+inp('v2','테이블',x.tb,'maxlength="200"')+inp('v3','키우기',x.ex,'maxlength="200"'),async()=>{if(!val1('v0'))return'주제를 적어 주세요.';await cp(arr('topic',i,{n:val1('v0'),w:val1('v1'),tb:val1('v2'),ex:val1('v3')}))},i!==''&&(()=>RM.tp(i)))};
 RM.wk=i=>rm1(md(C().wk[i].a)+' 시간표',arr('wk',i,null));
-ED.wk=i=>{const T=C().terms[sel],x=i===''?{a:T.a,z:T.a,t:'',x:''}:C().wk[i];openDlg(i===''?'시간표 추가':'시간표 고치기',`<div class="r">${inp('v0','시작하는 날',x.a,'type="date" required')}${inp('v1','끝나는 날',x.z,'type="date" required')}</div>`+area('v2','과목 공부',x.t,'maxlength="200" required')+inp('v3','같이 할 일',x.x,'maxlength="100"'),async()=>{const v={a:$('v0').value,z:$('v1').value,t:val1('v2'),x:val1('v3')};if(!v.a||!v.z||!v.t)return'날짜와 내용을 적어 주세요.';if(v.z<v.a)return'끝나는 날이 시작하는 날보다 빨라요.';await cp(arr('wk',i,v))},i!==''&&(()=>RM.wk(i)))};
+ED.wk=i=>{const T=C().terms[sel],x=i===''?{a:T.a,z:T.a,t:'',x:''}:C().wk[i];openDlg(i===''?'시간표 추가':'시간표 고치기',`<div class="r">${inp('v0','시작하는 날',x.a,'type="date" required')}${inp('v1','끝나는 날',x.z,'type="date" required')}</div>`+area('v2','과목 공부',x.t,'maxlength="200" required')+inp('v3','같이 할 일',x.x,'maxlength="100"'),async()=>{const v={a:$('v0').value,z:$('v1').value,t:val1('v2'),x:val1('v3')};if(!v.a||!v.z||!v.t)return'날짜와 내용을 적어 주세요.';if(v.z<v.a)return'끝나는 날이 시작하는 날보다 빨라요.';await cp(arr('wk',i,v));seek(v.a,v.z)},i!==''&&(()=>RM.wk(i)))};
 RM.ev=k=>rm1(C().ev[k].t,{ev:{[k]:null}});
 ED.ev=k=>{const x=k?S.courses.ev[k]:{t:'',a:picked&&O1().a>today()?O1().a:today(),z:'',m:''};openDlg(k?'일정 고치기':'일정 추가',inp('evt','일정',x.t,'maxlength="80" required')+`<div class="r">${inp('eva','날짜',x.a,'type="date" required')}${inp('evz','끝나는 날 (하루면 비움)',x.z,'type="date"')}</div>`+inp('evm','할 일',x.m,'maxlength="200"')+`<label>날짜 상태<select id="evu"><option value="N">확정</option><option value="E" ${x.u==='E'?'selected':''}>예상 (남은 날을 세요)</option><option value="Y" ${x.u==='Y'?'selected':''}>미확정 (남은 날을 세지 않아요)</option></select></label>`,
-  async()=>{const t=$('evt').value.trim(),a=$('eva').value,z=$('evz').value;if(!t||!a)return'일정과 날짜를 적어 주세요.';if(z&&z<a)return'끝나는 날이 시작하는 날보다 빨라요.';await put('courses',{ev:{[k||newId()]:{t,a,z:z===a?'':z,m:$('evm').value.trim(),u:$('evu').value}}})},k&&(()=>RM.ev(k)));if(k)$('eva').onchange=$('evz').onchange=()=>$('evu').value='N'};
+  async()=>{const t=$('evt').value.trim(),a=$('eva').value,z=$('evz').value;if(!t||!a)return'일정과 날짜를 적어 주세요.';if(z&&z<a)return'끝나는 날이 시작하는 날보다 빨라요.';await put('courses',{ev:{[k||newId()]:{t,a,z:z===a?'':z,m:$('evm').value.trim(),u:$('evu').value}}});seek(a,z)},k&&(()=>RM.ev(k)));if(k)$('eva').onchange=$('evz').onchange=()=>$('evu').value='N'};
 }
 
 </script>
@@ -871,9 +895,11 @@ views.push(()=>{if($('proj').hidden)return;const L=T(),C=courses(),R=list('r').s
   draw('pjl',L.map(x=>{const r=R.filter(y=>topOf(y.p)===x.id),sub=P().filter(y=>y.id!==x.id&&topOf(y.id)===x.id),n=Array.from({length:WEEKS},(_,i)=>wk(x.id,i+1).a).filter(Boolean).length,s=[x.s&&`${n} / ${WEEKS}주 적음`,r.length&&`기록 ${r.length}`,r.some(y=>y.s==='Y')&&`면접에 쓸 것 ${r.filter(y=>y.s==='Y').length}`].filter(Boolean).join(' · ');
     return `<details data-k="p-${esc(x.id)}"><summary><b>${esc(x.n)}</b> ${tag(x.st)}<span class="s">${esc(s)}</span></summary>${stb(x.id,x.st,x.n)}${dls([['소개',x.i],['첫 수업일',x.s&&`${lab(x.s)} ${+x.s.slice(8)}일 (${wd(x.s)})`],['쓴 기술',x.t],['규모',x.z],['맞는지 확인한 방법',x.c],['남은 일',x.td],['내가 맡은 일',x.m],['깃허브',x.g]])}${sub.length?`<p class="s">합친 것 ${sub.length}개</p><ul class="rows">${sub.map(y=>`<li><div>${esc(y.n)} ${tag(y.st)}<span class="s">${esc(y.z)}</span><span class="s">${esc(y.c)}</span></div>${act('pj',y.id,y.n)}</li>`).join('')}</ul>`:''}${x.st!=='예정'?nag(x.m,'내가 맡은 일을 아직 안 적었어요.'):''}${act('pj',x.id,x.n)}</details>`}).join('')||'<p class="s">아직 없어요. "+ 추가"를 눌러 주세요.</p>');
   const c=Q().p?.[$('pwc').value],cid=$('pwc').value;$('pws').textContent=c?.s?`${md(c.s)}(${wd(c.s)})부터 ${WEEKS}주예요. 날짜는 프로젝트의 첫 수업일에서 계산해요. 목표는 예시라서 고쳐도 돼요.`:'첫 수업일을 적은 프로젝트가 없어요.';
-  draw('pwl',!c?.s?'':Array.from({length:WEEKS},(_,i)=>{const n=i+1,w=wk(cid,n),d=day(c,n),cur=weekOf(c)===n,miss=weekOf(c)>n&&!w.a;return `<details data-k="w-${esc(cid)}-${n}" class="${cur?'cur':''}"><summary><b>${n}주차</b> ${md(d)}${cur?' · 이번 주':''}<span class="s">${w.a?esc(cutTo(w.a,60)):w.g?'목표: '+esc(w.g):'아직 비어 있어요'}</span>${miss?'<span class="am">안 적었어요</span>':''}</summary>${dls([['목표',w.a&&w.g],...WF.map(([k,t])=>[t,w[k]])])}${act('pw',cid+'/'+n,n+'주차')}</details>`}).join(''));
+  const wm=c?.s?[...new Set(Array.from({length:WEEKS},(_,i)=>ym(day(c,i+1))))]:[],cn=c?.s?Math.min(WEEKS,Math.max(1,weekOf(c))):0,ow=pickOne('pwl',wm.map(m=>[m,lab(m)]),cn?ym(day(c,cn)):'','달',cid);
+  draw('pwl',!c?.s?'':Array.from({length:WEEKS},(_,i)=>{const n=i+1,w=wk(cid,n),d=day(c,n);if(!ow(ym(d)))return'';const cur=weekOf(c)===n,miss=weekOf(c)>n&&!w.a;return `<details data-k="w-${esc(cid)}-${n}" class="${cur?'cur':''}"><summary><b>${n}주차</b> ${md(d)}${cur?' · 이번 주':''}<span class="s">${w.a?esc(cutTo(w.a,60)):w.g?'목표: '+esc(w.g):'아직 비어 있어요'}</span>${miss?'<span class="am">안 적었어요</span>':''}</summary>${dls([['목표',w.a&&w.g],...WF.map(([k,t])=>[t,w[k]])])}${act('pw',cid+'/'+n,n+'주차')}</details>`}).join(''));
   const f=$('prc').value,RR=R.filter(x=>!f||topOf(x.p)===f),no=RR.filter(x=>!mine(x.l)).length;$('prs').textContent=`${RR.length}개`+(no?` · 배운 것을 내 말로 안 적은 기록 ${no}개`:'');
-  draw('prl',RR.map(x=>`<details data-k="r-${esc(x.id)}"><summary>${x.s==='Y'?'<span class="st" aria-label="면접에 쓸 것">★</span> ':''}${esc(x.w)}<span class="s">${md(x.d)} · ${esc(name(x.p))}</span></summary>${dls([['왜 그렇게 했나',x.y],['막힌 것',x.b],['해결한 방법',x.f],['배운 것',x.l],['파일이나 링크',x.fl]])}${nag(x.l,'배운 것을 아직 안 적었어요. 내 말로 한 문장만 적어요.')}${act('pr',x.id,cutTo(x.w))}</details>`).join('')||'<p class="s">아직 기록이 없어요.</p>');
+  const rm=[...new Set(RR.map(x=>ym(x.d)))].sort(),or=pickOne('prl',rm.map(m=>[m,lab(m)]),rm.at(-1),'달',f);
+  draw('prl',RR.filter(x=>or(ym(x.d))).map(x=>`<details data-k="r-${esc(x.id)}"><summary>${x.s==='Y'?'<span class="st" aria-label="면접에 쓸 것">★</span> ':''}${esc(x.w)}<span class="s">${md(x.d)} · ${esc(name(x.p))}</span></summary>${dls([['왜 그렇게 했나',x.y],['막힌 것',x.b],['해결한 방법',x.f],['배운 것',x.l],['파일이나 링크',x.fl]])}${nag(x.l,'배운 것을 아직 안 적었어요. 내 말로 한 문장만 적어요.')}${act('pr',x.id,cutTo(x.w))}</details>`).join('')||'<p class="s">아직 기록이 없어요.</p>');
   const qs=list('q').sort((a,b)=>a.o-b.o),un=qs.filter(x=>!x.a).length;$('pqs').textContent=`${qs.length}개`+(un?` · 답을 안 적은 질문 ${un}개`:' · 답을 다 적었어요');
   draw('pqa',qs.map(x=>{const r=Q().r?.[x.r];return `<details data-k="q-${esc(x.id)}"><summary>${esc(x.q)}<span class="s">${x.a?'답 적음':'답을 아직 안 적었어요'}${x.c?` · 자신 ${esc(x.c)}`:''}</span></summary>${dls([['떠올릴 낱말',x.k],['쓸 기록',r&&[r.w,r.b&&'막힌 것: '+r.b,r.f&&'해결: '+r.f].filter(Boolean).join('\n')],['내 답',x.a]])}${act('pq',x.id,cutTo(x.q))}</details>`}).join('')||'<p class="s">아직 없어요.</p>');
   /* 용품 : 학교에서 사 주는 것이라 돈 탭 계산에는 넣지 않는다 */
@@ -888,8 +914,8 @@ $('pjx').addEventListener('click',async e=>{const i=e.target.dataset.cp;if(i==nu
 const nextNo=()=>Math.max(0,...list('r').map(x=>x.no||0))+1;
 /* 바로 적기 : 수업이 있는 주면 그 주차에 이어 적고, 아니면 기록에 한 줄 넣는다 */
 $('pjf').onsubmit=async e=>{e.preventDefault();const id=$('pjp').value,w=val1('pjw'),b=val1('pjb'),x=Q().p?.[id];if(!db||!ready||!x||!w)return;const n=x.s?weekOf(x):0,wkOn=n>=1&&n<=WEEKS,go=$('pjf').querySelector('.go');go.disabled=true;
-  try{if(wkOn){const o=wk(id,n),j=(a,c)=>[a,c].filter(Boolean).join('\n');await pp({w:{[id]:{[n]:{a:j(o.a,w),...(b?{b:j(o.b,b)}:{})}}}});$('pwc').value=id;$('pjs').textContent=`${x.n} ${n}주차에 적었어요.`}
-    else{const k=newId();await pp({r:{[k]:{no:nextNo(),d:today(),p:id,w,y:'',b,f:'',l:'',fl:'',s:'N'}}});opened.add('r-'+k);$('prc').value='';$('pjs').textContent='기록에 적었어요. 이유와 배운 것은 아래 기록에서 이어 적어요.'}
+  try{if(wkOn){const o=wk(id,n),j=(a,c)=>[a,c].filter(Boolean).join('\n');await pp({w:{[id]:{[n]:{a:j(o.a,w),...(b?{b:j(o.b,b)}:{})}}}});$('pwc').value=id;goM('pwl',day(x,n));$('pjs').textContent=`${x.n} ${n}주차에 적었어요.`}
+    else{const k=newId();await pp({r:{[k]:{no:nextNo(),d:today(),p:id,w,y:'',b,f:'',l:'',fl:'',s:'N'}}});opened.add('r-'+k);$('prc').value='';goM('prl',today());$('pjs').textContent='기록에 적었어요. 이유와 배운 것은 아래 기록에서 이어 적어요.'}
     $('pjw').value=$('pjb').value='';redraw()}catch{$('pjs').textContent='저장하지 못했어요. 적은 내용은 그대로 있으니 다시 눌러 주세요.'}go.disabled=false};
 /* AI가 "칸 이름: 내용"으로 준 글을 붙여 넣으면 칸마다 나눠 넣는다 */
 const paste=()=>`<details><summary style="padding:4px 0">AI가 정리한 글 붙여 넣기</summary><textarea id="zz" aria-label="정리한 글" placeholder="이번 주 한 일: ..."></textarea></details>`;
@@ -903,12 +929,12 @@ ED.pj=id=>{const x=id?Q().p[id]:{n:'',i:'',st:'진행 중',s:'',t:'',z:'',c:'',t
 RM.pr=id=>drop(cutTo(Q().r[id].w),['proj',{r:{[id]:null}}]);
 ED.pr=id=>{const x=id?Q().r[id]:{d:today(),p:$('prc').value||$('pjp').value,w:'',y:'',b:'',f:'',l:'',fl:'',s:'N'},F=[['ru2','한 일'],['ru3','왜 그렇게 했나'],['ru4','막힌 것'],['ru5','해결한 방법']];
   openDlg(id?'기록 고치기':'기록 추가',(id?'':paste())+`<div class="r"><label>프로젝트<select id="ru0">${(T().some(y=>y.id===x.p)?'':`<option value="${esc(x.p)}">${esc(name(x.p))}</option>`)+T().map(y=>`<option value="${esc(y.id)}" ${y.id===x.p?'selected':''}>${esc(y.n)}</option>`).join('')}</select></label>${inp('ru1','날짜',x.d,'type="date" required')}</div>`+area('ru2','한 일',x.w,'maxlength="600" required')+area('ru3','왜 그렇게 했나',x.y,'maxlength="600"')+area('ru4','막힌 것',x.b,'maxlength="600"')+area('ru5','해결한 방법',x.f,'maxlength="600"')+area('ru6','배운 것 (내 말로)',x.l,'maxlength="600"')+inp('ru7','파일이나 링크',x.fl,'maxlength="200"')+`<label class="c"><input type="checkbox" id="ru8" ${x.s==='Y'?'checked':''}>면접에 쓸 것</label>`,
-  async()=>{const v={d:$('ru1').value,p:$('ru0').value,w:val1('ru2'),y:val1('ru3'),b:val1('ru4'),f:val1('ru5'),l:val1('ru6'),fl:val1('ru7'),s:$('ru8').checked?'Y':'N'};if(!v.w||!v.d||!v.p)return'프로젝트, 날짜, 한 일을 적어 주세요.';const k=id||newId();await pp({r:{[k]:{...v,...(id?{}:{no:nextNo()})}}});if(!id)opened.add('r-'+k)},id&&(()=>RM.pr(id)));if(!id)onPaste(F)};
+  async()=>{const v={d:$('ru1').value,p:$('ru0').value,w:val1('ru2'),y:val1('ru3'),b:val1('ru4'),f:val1('ru5'),l:val1('ru6'),fl:val1('ru7'),s:$('ru8').checked?'Y':'N'};if(!v.w||!v.d||!v.p)return'프로젝트, 날짜, 한 일을 적어 주세요.';const k=id||newId();await pp({r:{[k]:{...v,...(id?{}:{no:nextNo()})}}});if(!id)opened.add('r-'+k);goM('prl',v.d)},id&&(()=>RM.pr(id)));if(!id)onPaste(F)};
 /* 주차 지우기 : 그 주에 적은 것과 목표를 비운다. 날짜 줄은 남는다 */
 RM.pw=r=>{const[c,n]=r.split('/');if(!Object.values(wk(c,n)).some(Boolean)){bar1('이 주차에는 지울 내용이 없어요.');return false}return drop(`${name(c)} ${n}주차`,['proj',{w:{[c]:{[n]:null}}}])};
 ED.pw=r=>{const[c,n]=r.split('/'),x=wk(c,n),F=WF.map(([k,t])=>['wx'+k,t]);
   openDlg(`${name(c)} ${n}주차`,paste()+inp('wxg','목표',x.g,'maxlength="150"')+WF.map(([k,t])=>k==='f'?inp('wxf',t,x.f,'maxlength="150" placeholder="예: 3주차_발표.pdf"'):area('wx'+k,t,x[k],'maxlength="1000"')).join(''),
-  async()=>{await pp({w:{[c]:{[n]:{g:val1('wxg'),...Object.fromEntries(WF.map(([k])=>[k,val1('wx'+k)]))}}}});opened.add(`w-${c}-${n}`)},Object.values(x).some(Boolean)&&(()=>RM.pw(r)));onPaste(F)};
+  async()=>{await pp({w:{[c]:{[n]:{g:val1('wxg'),...Object.fromEntries(WF.map(([k])=>[k,val1('wx'+k)]))}}}});opened.add(`w-${c}-${n}`);if($('pwc').value===c&&Q().p[c]?.s)goM('pwl',day(Q().p[c],+n))},Object.values(x).some(Boolean)&&(()=>RM.pw(r)));onPaste(F)};
 $('pbl').addEventListener('change',e=>{const i=e.target.dataset.b;if(i)pp({b:{[i]:{st:e.target.checked?'받음':'신청함'}}}).catch(()=>{})});
 RM.pb=id=>drop(Q().b[id].n,['proj',{b:{[id]:null}}]);
 ED.pb=id=>{const c=courses(),x=id?Q().b[id]:{n:'',p:(nowOn()[0]||c.find(y=>weekOf(y)<=WEEKS)||P()[0])?.id,w:'',c:1,a:0,l:'',st:'생각 중'};
