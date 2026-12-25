@@ -70,8 +70,8 @@ window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename
 </section>
 <section id="wkg" aria-label="요일별"></section>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
-  <div><h2>오가는 돈</h2><p class="s" id="wkm"></p><ul id="wkw"></ul></div>
-  <div><h2>다가오는 일정</h2><p class="s" id="wku"></p><ul id="wke"></ul></div>
+  <div><h2>오가는 돈</h2><p class="s" id="wkm"></p><ul id="wkw" class="lim" style="max-height:300px" tabindex="0" aria-label="오가는 돈 목록"></ul></div>
+  <div><h2>다가오는 일정</h2><p class="s" id="wku"></p><ul id="wke" class="lim" style="max-height:300px" tabindex="0" aria-label="다가오는 일정 목록"></ul></div>
 </section></div>
 
 <div id="money" hidden>
@@ -914,8 +914,8 @@ views.push(()=>{if($('week').hidden)return;const now=today(),mon=addD(now,-((new
   /* 돈 : 통장 잔액을 맞춘 날부터 오가는 돈 */
   const L=(end?.L||[]).filter(x=>x.date>=mon),go=L.filter(x=>x.date>now),sum=(A,k)=>A.filter(x=>k*x.v>0).reduce((t,x)=>t+Math.abs(x.v),0);
   $('wkm').textContent=!end?'먼저 돈 탭에서 잔액을 맞춰 주세요.':z<now?'지난 주에 오간 돈이에요.':go.length?`앞으로 나갈 돈 ${won(sum(go,-1))}, 들어올 돈 ${won(sum(go,1))}이에요.`:'앞으로 이번 주에 오갈 돈은 없어요.';if(off>0&&!go.length)$('wkm').textContent='이 주에 오갈 돈은 없어요.';
-  draw('wkw',L.map(x=>`<li style="${x.date<=now?'opacity:.6':''}"><div>${esc(x.n)}<span class="s">${md(x.date)} (${wd(x.date)})${x.date<=now?' · 지났어요':''}</span></div><span class="num">${x.v>0?'+':'−'}${won(Math.abs(x.v))}</span></li>`).join(''));
-  const U=EV.filter(e=>e.z>=now).slice(0,5);$('wku').textContent=U.length?'과목 탭과 공부 탭에 적은 일정 중 가까운 것 다섯 개예요.':'적힌 일정이 없어요.';
+  draw('wkw',[...L.filter(x=>x.date>=now),...L.filter(x=>x.date<now)].map(x=>`<li style="${x.date<now?'opacity:.6':''}"><div>${esc(x.n)}<span class="s">${md(x.date)} (${wd(x.date)})${x.date<now?' · 지났어요':x.date===now?' · <b>오늘</b>':''}</span></div><span class="num">${x.v>0?'+':'−'}${won(Math.abs(x.v))}</span></li>`).join(''));
+  const U=EV.filter(e=>e.z>=now);$('wku').textContent=U.length?`과목 탭과 공부 탭에 적은 일정 ${U.length}개예요. 가까운 것부터 나와요.`:'적힌 일정이 없어요.';
   draw('wke',U.map(e=>{const n=dayGap(now,e.a);return `<li><div>${esc(e.t)}<span class="s">${lab(e.a)} ${+e.a.slice(8)}일${e.z!==e.a?` ~ ${md(e.z)}`:''}${e.m?' · '+esc(e.m):''}</span></div><span class="num">${n>0?'D-'+n:n?'진행 중':'오늘'}</span></li>`}).join(''));
 });
 $('wkp').onclick=()=>{off--;redraw()};$('wkn').onclick=()=>{off++;redraw()};$('wk0').onclick=()=>{off=0;redraw()};
