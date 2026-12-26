@@ -909,10 +909,10 @@ const firstFee=(s,k)=>semFee(s,1,aidN(s,k))+(s['입학금']||0);
 function assetPath(rate,start,grow,aid='a',pmax){const A=S.asset,s=A.set,years=Object.entries(A.years).filter(x=>x[1]).map(([n,y])=>({...y,n:+n,c:costOf(A,+n),t:tuitionOf(A,+n,aid)})).sort((a,b)=>a.n-b.n);
   /* 취업하면 대출(later)부터 갚는다. 등록금과 청약을 내고 남은 돈으로 먼저 갚고(now1), 모자라면 1년차에 모으는 돈으로 갚는다. 그래도 남으면(owe) 순자산에서 뺀다. 엑셀 '투자 계획' ④⑤, SQL v_asset_start와 같다 */
   const have=start-firstFee(s,aid)-Math.max(0,s['청약 목표 잔액']-s['청약 잔액'])-s['비상금'],now1=Math.min(A.later||0,Math.max(0,have)),left=have-now1;let owe=(A.later||0)-now1;
-  let I=Math.max(0,left),P=0,G=0,U=Math.max(s['청약 잔액'],s['청약 목표 잔액']),ref=0,dep=0,ret=0,short=0;const q=Math.sqrt(1+rate),mv=s['입주 연도'],win=s['청약 당첨 연도'],i=s['주택대출 금리']/12,N=12*s['주택대출 기간(년)'],pay=s['주택대출 금액']*i/(1-(1+i)**-N),out=[];
+  let I=Math.max(0,left),P=0,G=0,U=Math.max(s['청약 잔액'],s['청약 목표 잔액']),ref=0,dep=0,short=0;const q=Math.sqrt(1+rate),mv=s['입주 연도'],win=s['청약 당첨 연도'],i=s['주택대출 금리']/12,N=12*s['주택대출 기간(년)'],pay=s['주택대출 금액']*i/(1-(1+i)**-N),out=[];
   for(const y of years){const n=y.n,yr=2029+n,rf=ref,F0=y.i-y.c-y.t+y.b,p1=n===1?Math.min(owe,Math.max(0,F0)):0,F=F0-p1,sub=yr<=win?Math.max(0,Math.min(F,12*(s['청약 월 납입 (취업 후)']??0))):0,pen=Math.max(0,Math.min(F-sub,pmax??s[n<=3?'연금저축 납입 1~3년차':'연금저축 납입 4년차부터'])),r=F-sub-pen+ref,isa=Math.max(0,Math.min(s['ISA 연 한도'],r)),gen=Math.max(0,r-isa);
-    owe-=p1;ref=pen*s[y.s<=55000000?'세액공제율 낮은 연봉':'세액공제율 높은 연봉'];dep+=isa;ret+=y.s/12;
-    let need=(yr===win+1?s['계약금']:0)+(yr===mv?Math.max(0,s['입주 때 필요한 돈']-ret):0);const nd=need,use=v=>{const t=Math.min(need,v);need-=t;return v-t};
+    owe-=p1;ref=pen*s[y.s<=55000000?'세액공제율 낮은 연봉':'세액공제율 높은 연봉'];dep+=isa;
+    let need=(yr===win+1?s['계약금']:0)+(yr===mv?s['입주 때 필요한 돈']:0);const nd=need,use=v=>{const t=Math.min(need,v);need-=t;return v-t};
     I=I*(1+rate)+isa*q;P=P*(1+rate)+pen*q;G=G*(1+rate)+gen*q;U=U*(1+s['청약 이자율'])+sub*Math.sqrt(1+s['청약 이자율']);U=use(U);G=use(G);I=use(I);short+=need;
     const tax=Math.max(0,I-(left+dep)-s['ISA 비과세 한도']*Math.ceil(n/3))*s['ISA 초과 세율'],net=I+P+G+U-tax-owe+s['비상금'],k=12*(yr-mv);
     const house=yr>=mv?s['분양가']*(1+grow)**(yr-win):yr>win?s['계약금']:0,loan=yr<mv||k>=N?0:s['주택대출 금액']*(1+i)**k-pay*((1+i)**k-1)/i;
@@ -1052,8 +1052,8 @@ const payLeft=()=>{const s=S.asset.set,L=savings(null,$('wk2').checked),k=+(docu
 /* 분양가가 당첨되는 해까지 1년에 g씩 오르면 : 대출은 집값의 70%(지방 신혼 80%)와 한도 중 작은 값, 중도금 이자와 취득세(집값의 4.7%)도 같이 늘어난다. 엑셀 '신도시 4곳 비교'와 같은 식 */
 const upOv=(k,g=.03,m=1)=>{const s=S.asset.set,o={...s,...loanOv(k)},P0=s['분양가'],u=m*(1+g)**(s['청약 당첨 연도']-2026),P=Math.round(P0*u),v=Math.min(k?4e8:3e8,P*(LNK.find(x=>x[0]===k)?.[2]||.7)),d=o['계약금']*u,etc=o['입주 때 필요한 돈']-Math.max(0,P0-o['주택대출 금액']-o['계약금']);return{'분양가':P,'계약금':d,'주택대출 금액':v,'입주 때 필요한 돈':Math.max(0,P-v-d)+Math.max(0,etc)+(P-P0)*.047}};
 /* 집 살 때 필요한 돈과 그때까지 모이는 돈. 아직 저장하지 않은 연봉(Y)으로도 계산해 볼 수 있다 */
-const homeOf=(Y,L,ov={})=>{const A=S.asset,s0=A.set,s={...s0,...ov},o=A.years,k=+(document.querySelector('[name=rt]:checked')?.value||1);A.years=Y;A.set=s;try{const O=assetPath(RATE(k),L,s['집값 상승률 '+$('ag').value],aid()).out,i=O.findIndex(x=>x.yr===s['입주 연도']),m=O[i];if(!m)return null;
-  const ret=Math.min(s['입주 때 필요한 돈'],O.slice(0,i+1).reduce((t,x)=>t+x.y.s/12,0));return{need:s['계약금']+s['입주 때 필요한 돈'],left:m.rest-m.short,ret,n:i+1,r:RATE(k)}}finally{A.years=o;A.set=s0}};
+const homeOf=(Y,L,ov={})=>{const A=S.asset,s0=A.set,s={...s0,...ov},o=A.years,k=+(document.querySelector('[name=rt]:checked')?.value||1);A.years=Y;A.set=s;try{const PA=assetPath(RATE(k),L,s['집값 상승률 '+$('ag').value],aid()),O=PA.out,m0=PA.left,i=O.findIndex(x=>x.yr===s['입주 연도']),m=O[i];if(!m)return null;
+  const V=O.slice(0,i+1),sum=k=>V.reduce((t,x)=>t+x[k],0);return{need:s['계약금']+s['입주 때 필요한 돈'],left:m.rest-m.short,sub:Math.max(s['청약 잔액'],s['청약 목표 잔액'])+sum('sub'),isa:Math.max(0,m0)+sum('isa'),gen:sum('gen'),n:i+1,r:RATE(k)}}finally{A.years=o;A.set=s0}};
 /* 청년 주택드림 디딤돌 대출 : 미혼 3억, 신혼 4억까지. 신혼은 수도권이면 집값의 70%, 지방 첫 집이면 80%를 넘을 수 없다. 미혼은 지금 가정한 값을 그대로 쓴다 */
 const LNK=[['','미혼'],['c','신혼·수도권',.7],['l','신혼·지방',.8]],loanOv=k=>{const s=S.asset.set,p=LNK.find(x=>x[0]===k)?.[2];if(!p)return{};const v=Math.min(4e8,s['분양가']*p),etc=s['입주 때 필요한 돈']-(s['분양가']-s['주택대출 금액']-s['계약금']);return{'주택대출 금액':v,'입주 때 필요한 돈':Math.max(0,s['분양가']-v-s['계약금'])+Math.max(0,etc)}};
 const payAll=(Y,f)=>Object.fromEntries(Object.entries(Y).map(([k,y])=>[k,y?.s>0?{...y,...payOf(y,y.s*f)}:y]));
@@ -1072,14 +1072,14 @@ function drawHome(Y){const lk=document.querySelector('[name=lnk]:checked')?.valu
   {const N=s['주택대출 기간(년)'],ys=Y[mv-2029]?.s||0;$('lnt').innerHTML=`<tr><th>조건</th><th>대출</th><th>한 달 갚는 돈</th><th>집 사고 나면</th></tr>`+LNK.map(([k,t])=>{const o=loanOv(k),x=homeOf(Y,L,o),q={...S.asset.set,...o};return`<tr${k===lk?' class="on"':''}><td>${t}</td><td class="num">${man1(q['주택대출 금액'])}</td><td class="num">${man1(loanPay(q))}</td><td class="num">${x?`${man1(x.left)} ${x.left<0?'모자라요':'남아요'}`:''}</td></tr>`}).join('');
     $('lnn').textContent=`청년주택드림대출은 미혼이면 어디서 사든 3억원까지, 신혼이면 4억원까지예요. 수도권은 집값의 70%, 지방 첫 집은 80%를 넘을 수 없어요. ${N}년 동안 갚을 때 금액이에요.${ys>0&&ys<=4e7&&N<40?' 입주할 때 연소득이 4,000만원 이하면 40년도 돼서 한 달에 갚는 돈이 줄어요.':''} 연소득이 미혼은 7,000만원, 신혼은 둘이 합쳐 1억원을 넘으면 못 받아요.${ys>7e7&&!lk?` 지금 표로는 입주할 때 연봉이 ${man1(ys)}이라 넘어요.`:''} 2026년 12월에 확인한 규칙이라 그때는 바뀔 수 있어요. 이 단추는 이 칸만 바꾸고, 맨 위 순자산은 미혼으로 계산해요.`}
   $('ivw').innerHTML=row('','<b>필요한 내 돈</b>',`<b>${w(h.need)}</b>`)+row('sb',`계약금 (${s['청약 당첨 연도']+1}년 2월)`,w(s['계약금']))+(etc>=0?row('sb',`남은 집값 (${man1(s['분양가'])}에서 대출 ${man1(s['주택대출 금액'])}과 계약금 빼고)`,w(rest))+row('sb','대출 이자, 세금, 이사 비용',w(etc)):row('sb',`입주할 때 (${mv}년 2월)`,w(s['입주 때 필요한 돈'])))
-    +row('','<b>그때까지 모이는 돈</b>',`<b>${w(got)}</b>`)+row('sb','퇴직금 미리 받기',w(h.ret))+row('sb','청약통장, ISA, 일반 계좌',w(got-h.ret))+row('on',lack?'모자란 돈':'남는 돈',w(h.left));
+    +row('','<b>그때까지 모이는 돈</b>',`<b>${w(got)}</b>`)+row('sb','ISA에 넣은 돈',w(h.isa))+(h.gen>=1?row('sb','일반 계좌에 넣은 돈',w(h.gen)):'')+row('sb','청약통장에 넣은 돈',w(h.sub))+row('sb','투자로 번 돈과 이자 (예상)',w(got-h.isa-h.gen-h.sub))+row('on',lack?'모자란 돈':'남는 돈',w(h.left));
   /* 딱 맞는 1년차 연봉 : 같은 상승률로 모두 올리거나 내려서 남는 돈이 0원이 되는 곳을 반씩 좁혀 찾는다 */
   let a=.2,b=5;for(let i=0;i<30;i++){const f=(a+b)/2,x=homeOf(payAll(Y,f),L,ov);if(x&&x.left<0)a=f;else b=f}
   const y1=Y[1]?.s*b,fit=b<4.9&&y1>0?Math.ceil(y1/1e5)*1e5:0;
   const uo=upOv(lk),ux=homeOf(Y,L,uo),up=ux?`<b>집값도 오르면</b> ${s['청약 당첨 연도']}년까지 해마다 3%씩 올라 ${man1(uo['분양가'])}이 되면 <b>${man1(ux.left)}</b>이 ${ux.left<0?'모자라요':'남아요'}.`:'';
   $('ivz').innerHTML=(lack?[`<b>모자란다는 뜻</b> 주택대출 ${man1(s['주택대출 금액'])}을 받고도 내 돈이 <b>${man1(h.left)}</b> 더 있어야 이 집을 살 수 있다는 말이에요.`,`이 계산은 월급에서 쓰고 남는 돈을 <b>이미 다 모으는 걸로</b> 했어요. 그래서 더 아끼는 것보다 아래 방법이 현실적이에요.`,fit?`<b>연봉으로 채우려면</b> 1년차가 <b>${man1(fit)}</b>이면 모자라지 않아요. 상승률은 지금 표와 같을 때예요.`:'',`신용대출은 이자가 비싸서 마지막에 생각하세요.`]:[`지금 연봉이면 집을 사고도 <b>${man1(h.left)}</b>이 남아요.`,fit?`1년차 연봉이 <b>${man1(fit)}</b>까지 내려가도 집을 살 수 있어요. 상승률은 지금 표와 같을 때예요.`:'']).concat(up).filter(Boolean).map(x=>`<li>${x}</li>`).join('');
   drawWays(Y,L,s,ov,lack?ov:uo,lack?h:ux,lack,lk);
-  $('ivy').textContent=`${s['분양가']===4.1e8?'집은 시흥거모 LH 공공분양 59㎡(약 24평)로 잡았어요. 2026년 10월 공고 평균 분양가예요. ':''}위에서 고른 ${$('wk2').checked?'교내만':'교내 + 교외'}, ${aid()==='b'?'첫 학기만 감면':'매 학기 감면'}, 연 ${pct(h.r)}로 계산했어요. 연금저축은 집 사는 데 쓰지 않아서 뺐어요. 투자로 덜 벌면 더 모자랄 수 있어요.`}
+  $('ivy').textContent=`${s['분양가']===4.1e8?'집은 시흥거모 LH 공공분양 59㎡(약 24평)로 잡았어요. 2026년 10월 공고 평균 분양가예요. ':''}위에서 고른 ${$('wk2').checked?'교내만':'교내 + 교외'}, ${aid()==='b'?'첫 학기만 감면':'매 학기 감면'}, 연 ${pct(h.r)}로 계산했어요. 연금저축과 퇴직금은 집 사는 데 쓰지 않아서 뺐어요. 투자로 덜 벌면 더 모자랄 수 있어요.`}
 views.push(()=>{if($('asset').hidden||!S.asset||$('ivt').contains(document.activeElement)&&document.activeElement.value!==document.activeElement.defaultValue)return;drawHome(S.asset.years)});
 const payNm=n=>(S.asset.years[n].l||n+'년차').split(' (')[0];
 $('ivt').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k){e.preventDefault();e.target.blur()}else if(e.key==='Escape'&&e.target.dataset.k){$('ivt').querySelectorAll('input').forEach(x=>x.value=x.defaultValue);$('ivm').textContent='';e.target.blur();redraw()}});
