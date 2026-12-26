@@ -152,6 +152,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
     <h2 id="ct">근무</h2><p class="s" id="cs"></p>
     <div id="cal"></div>
     <p class="s">근무하는 날을 누르면 결근, 쉬는 날을 누르면 추가 근무가 돼요. 다시 누르면 돌아와요.</p>
+    <div id="mq" style="margin-top:26px" hidden><h2>27년 1학기 월요일 근무</h2><p class="s">누르면 빚을 언제까지 갚을 수 있는지 보여요. 비교만 하는 거라 달력과 잔액은 바뀌지 않아요.</p><fieldset class="kind k3" style="margin:10px 0" aria-label="1학기 월요일 근무"><label><input type="radio" name="mqv" value="full">풀근무</label><label><input type="radio" name="mqv" value="half">오전만</label><label><input type="radio" name="mqv" value="none">빼기</label></fieldset><div role="status"><p class="s" id="mqt"></p><p id="mqb" style="font-size:20px;font-weight:700;line-height:1.35;margin-top:6px"></p><p id="mqd" style="margin-top:4px"></p></div><ul id="mql" style="margin-top:8px"></ul><label style="margin-top:12px">통장에 꼭 남겨 둘 돈<input id="mqf" inputmode="numeric" placeholder="예: 300,000"></label><p class="s" id="mqs" style="margin-top:8px"></p></div>
     <div class="hd" style="margin-top:26px"><h2>근무 기간과 시급</h2><button data-ed="per:">+ 추가</button></div><fieldset class="kind" id="wmk" style="margin:10px 0" aria-label="근로 유형" hidden><label><input type="radio" name="wm" value="" id="wm1" data-keep>교내 + 교외</label><label><input type="radio" name="wm" value="1" id="wm2" data-keep>교내만</label></fieldset><ul id="pl" class="lim" tabindex="0" aria-label="근무 기간 목록"></ul><p id="pli" style="margin-top:10px;font-size:14px" hidden></p>
     <div class="hd" style="margin-top:26px"><h2>공휴일</h2><button data-ed="hol:">+ 추가</button></div><ul id="hl"></ul>
   </div>
@@ -517,6 +518,34 @@ views.push(()=>{if($('money').hidden)return;
       $('be').innerHTML=`<li><div>${M===a?'통장에 있던 돈':+addM(M,-1).slice(5)+'월에서 넘어온 돈'}<span class="s">${M===a?md(s.date):md(M+'-01')}</span></div><b class="num">${won(p0)}</b></li>`+(now1?R.filter(x=>x.date<=T).map(row).join('')+head(`오늘 ${md(T)}`,won(N.bal))+R.filter(x=>x.date>T).map(row).join(''):R.map(row).join(''))+head(`${mn}월 말`,won(e1.bal))}
     $('bed').hidden=!ok;if(!ok){$('bz').textContent='';$('be').innerHTML='';$('bs').textContent=!N?'아직 없어요. 먼저 잔액을 맞춰 주세요.':M<a?`${md(s.date)}에 통장 잔액을 적기 전이라 이 달은 알 수 없어요.`:'계획이 없는 달이에요.'}}
 });
+/* 27년 1학기 월요일 근무 비교 : 풀근무, 오전만(09:30~12:00), 빼기. 기록을 고치지 않고 S를 잠깐 바꿔서 화면과 같은 계산을 돌린다 */
+{const SEM='2027-03-15',MODE=['full','half','none'],NM={full:'풀근무',half:'오전만',none:'빼기'},IF={full:'풀근무면',half:'오전만 하면',none:'빼면'},KM='my-manage-note:monday-view',KF='my-manage-note:monday-floor';
+const withS=(x,f)=>{const o=S;S=x;try{return f()}finally{S=o}},semOf=()=>(S.work?.periods||[]).find(p=>!p.wd&&p.start<=SEM&&SEM<=p.end);
+/* 월요일만 고른 대로 바꾼 기록. 공휴일은 빼고, 결근으로 표시한 날은 그대로 둔다 */
+const mondays=(P,mode)=>{const H=S.work.holidays||{},i={...S.shifts?.i};for(let d=P.start;d<=P.end;d=addD(d,1)){if(dow(d)!==1||H[d])continue;const m=ym(d),k=d.slice(8),v=i[m]?.[k];if(v!=='X')i[m]={...i[m],[k]:mode==='none'?null:'P'}}
+  const rest=S.work.periods.map(p=>p.wd?.includes(1)&&p.start<=P.end&&P.start<=p.end?{...p,wd:p.wd.filter(w=>w!==1)}:p);
+  return{...S,shifts:{...S.shifts,i},work:{...S.work,periods:[{name:'월요일',start:P.start,end:P.end,wd:[1],hours:mode==='half'?2.5:P.hours,wage:P.wage,type:P.type},...rest]}}};
+/* 갚을 돈을 정해 둔 순서대로, 갚고 나서 마지막 달까지 통장이 floor 아래로 안 내려가는 가장 빠른 달에 하나씩 넣는다 */
+const plan=(X,floor)=>withS(X,()=>{const A=S.asset,s=snapOf(),E=A.endMonth,z=E+'-'+last(E),T=today()>s.date?today():s.date,a=ym(T),Q=debtsOf(A).filter(x=>!(s.paid||[]).includes('debt:'+x.id)&&!(x.m&&x.m<ym(s.date))).sort((p,q)=>(p.m||'9')<(q.m||'9')?-1:(p.m||'9')>(q.m||'9')?1:0);
+  /* 매달 조금씩 갚는 돈(할부)은 갚는 달까지만 나가고, 남은 만큼을 그 달에 한 번에 갚는다 */
+  const put1=L=>{const debts={},fx={...S.fixed?.i};for(const x of L){const f=x.fx&&fx[x.fx];let v=x.a;if(f?.end){const n=addM(f.end,1),e=x.e<f.start?f.start:x.e;v=Math.max(0,x.a+f.amount*gap(e,n));fx[x.fx]={...f,end:addM(e,-1)}}debts[x.id]={...x,a:v,m:x.e}}return{...S,asset:{...A,debts},fixed:{...S.fixed,i:fx}}};
+  const low=(L,from)=>withS(put1(L),()=>{const R=live(z).L;let b=s.amount,min=Infinity,at='';R.forEach((x,i)=>{b+=x.v;if(R[i+1]?.date!==x.date&&x.date>=from&&b<min){min=b;at=x.date}});return{min,at}});
+  const done=[];let e=a;for(const x of Q){let ok=false;for(;e<=E;e=addM(e,1)){if(low([...done,{...x,e}],e+'-'+last(e)).min>=floor){ok=true;break}}if(!ok)return{done,miss:Q.slice(done.length)};done.push({...x,e})}
+  const Y=put1(done),L=withS(Y,()=>savings());return{done,miss:[],end:done.at(-1)?.e||'',low:low(done,done.length?done[0].e+'-01':T),sav:L,job:withS(Y,()=>payPlan(S.asset,L))}});
+let memo={};const all=floor=>{const k=today()+floor+aid()+inOnly();if(memo.S===S&&memo.k===k)return memo.R;const P=semOf(),R={};for(const m of MODE){const X=mondays(P,m);let pay=0,n=0;withS(X,()=>{for(const[mm,x]of Object.entries(S.shifts.i))for(const[dd,v]of Object.entries(x||{})){const d=mm+'-'+dd;if((v==='O'||v==='P')&&d>=P.start&&d<=P.end){const p=period(d);pay+=Math.round(p.hours*p.wage);n++}}});R[m]={...plan(X,floor),pay,n}}memo={S,k,R};return R};
+/* 지금 달력에 표시한 월요일이 어느 쪽인지 */
+const nowOf=P=>{let n=0,h=0;for(let d=P.start;d<=P.end;d=addD(d,1))if(dow(d)===1&&['O','P'].includes(S.shifts?.i?.[ym(d)]?.[d.slice(8)])){n++;h+=period(d).hours}return!n?'none':h/n<4?'half':'full'};
+let v='';try{v=localStorage.getItem(KM)||'';$('mqf').value=localStorage.getItem(KF)||''}catch{}
+const mv=(a,b)=>{const g=gap(a,b),t=['','한 달','두 달','세 달'][Math.abs(g)]||Math.abs(g)+'달';return g>0?`${lab(b)}로 ${t} 미뤄져요`:g<0?`${lab(b)}로 ${t} 빨라져요`:`${lab(b)}로 똑같아요`};
+views.push(()=>{if($('money').hidden)return;const P=semOf(),ok=P&&today()<=P.end&&S.asset?.endMonth&&snapOf()&&debtsOf(S.asset).length;$('mq').hidden=!ok;if(!ok)return;
+  const now=nowOf(P),on=MODE.includes(v)?v:now,R=all(num($('mqf').value)),r=R[on];document.querySelectorAll('[name=mqv]').forEach(e=>e.checked=e.value===on);
+  $('mqt').textContent=`${on==='full'?`월요일 하루 ${P.hours}시간`:on==='half'?'월요일 09:30~12:00, 2.5시간':'금요일만 일해요'} · 1학기에 ${won(r.pay)} 벌어요${on===now?' · 지금 달력과 같아요':''}`;
+  $('mqb').textContent=r.end?`취업 전 빚을 ${lab(r.end)}까지 다 갚을 수 있어요`:`${lab(S.asset.endMonth)}까지는 취업 전 빚을 다 못 갚아요`;
+  $('mqd').innerHTML=MODE.filter(m=>m!==on).map(m=>`${IF[m]} <b>${!R[m].end?`${lab(S.asset.endMonth)}까지 다 못 갚아요`:r.end?mv(r.end,R[m].end):`${lab(R[m].end)}에 다 갚아요`}</b>.`).join('<br>');
+  $('mql').innerHTML=[...r.done,...r.miss].map((x,i)=>{const o=MODE.filter(m=>m!==on).map(m=>{const y=R[m].done.find(y=>y.id===x.id);return y?.e===x.e?'':`${IF[m]} ${y?lab(y.e):'못 갚아요'}`}).filter(Boolean).join(', ');return`<li><div>${i+1}. ${esc(x.n)}${o?`<span class="s">${o}</span>`:''}</div><b class="num">${x.e?lab(x.e):'–'}</b></li>`}).join('');
+  $('mqs').innerHTML=r.end?`갚을 돈을 정해 둔 순서대로, 갚을 수 있게 되는 달 말에 바로 갚는다고 계산했어요. 이렇게 갚으면 통장이 가장 적을 때 ${won(r.low.min)}(${lab(ym(r.low.at))})이 남아요.${r.job?.oldEnd?` 취업 후 갚을 대출은 ${lab(r.job.oldEnd)}에 다 갚아요${MODE.every(m=>R[m].job?.oldEnd===r.job.oldEnd)?' (셋 다 같아요)':''}.`:''}`:'통장에 남겨 둘 돈을 줄이면 더 빨리 갚을 수 있어요.'});
+document.querySelectorAll('[name=mqv]').forEach(e=>e.onchange=()=>{v=e.value;try{localStorage.setItem(KM,v)}catch{}redraw()});
+$('mqf').onchange=()=>{const n=num($('mqf').value);$('mqf').value=n?n.toLocaleString():'';try{localStorage.setItem(KF,$('mqf').value)}catch{}redraw()}}
 /* 펼쳐 둔 목록을 이 기기에 기억한다 */
 document.querySelectorAll('[data-fold]').forEach(d=>{const k='my-manage-note:open-'+d.id;try{d.open=localStorage.getItem(k)==='1'}catch{}d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'')}catch{}})});
 $('f').onsubmit=async e=>{e.preventDefault();if(!db||!ready)return;const k=$('kI').checked?'incomes':'expenses',item=$('fn').value.trim(),amount=num($('fa').value),date=$('fd').value,memo=$('fm').value.trim();
