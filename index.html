@@ -1303,6 +1303,8 @@ function calcOf(){try{const A=S.asset,s=snapOf();if(!A||!s)return null;const R=M
   for(const x of autoInt()){const m=ym(x.date);c.int[m]=(c.int[m]||0)-x.v}for(const m in c.int)c.int[m]+=items('fixed').filter(f=>/이자/.test(f.name)).reduce((t,f)=>t+outSum(f,m),0);
   c.hosp={};for(let m=ym(today());m<=A.endMonth;m=addM(m,1))c.hosp[m]=items('fixed').filter(f=>/병원/.test(f.name)).reduce((t,f)=>t+outSum(f,m),0);
   c.trip={};for(const x of autoTrip())c.trip[x.m]=-x.v;
+  /* 페이머니 : 들어온 환급은 기록으로, 들어올 환급은 예상으로 같이 보낸다. 엑셀의 '페이머니' 시트가 된다 */
+  const P=S.balances?.pay;c.paym=P?{a:P.a||0,d:P.d||today(),f:payFare(),r:payRate(),L:[...payMonths().filter(x=>x.ok&&x.r).map(x=>({m:x.m,to:addM(x.m,1),n:0,u:x.u||0,v:x.r,st:'들어옴'})),...payIn().map(x=>({m:x.m,to:x.to,n:x.n,u:x.u,v:x.v,st:x.est?'예상':'확정'}))].sort((p,q)=>p.to<q.to?-1:1)}:null;
   return c}catch(e){console.error(e);return null}}
 $('bks').onclick=async()=>{if(!db||!ready)return;if(Object.keys(fly).length){$('bkm').textContent='아직 올리고 있는 것이 있어요. 인터넷을 확인하고 잠시 뒤에 다시 눌러 주세요.';return}
   const x=new Date(),t=p2(x.getHours())+p2(x.getMinutes());try{await saveFile(`첫프로젝트_보내기_${today()}_${t}.json`,JSON.stringify({app:'my-manage-note',date:today(),at:x.toISOString(),data:S,calc:calcOf()}));$('bkm').textContent='보냈어요. 1분 안에 엑셀과 SQL에 저절로 들어가요.'}catch{$('bkm').textContent='파일을 받지 못했어요. 다시 눌러 주세요.'}};
