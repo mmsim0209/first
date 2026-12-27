@@ -32,8 +32,9 @@ nav a{flex:none;color:inherit;text-decoration:none;padding:12px clamp(8px,2.2vw,
 .ac{display:flex;flex:none}#course h3.hd{margin:16px 0 2px}button.ad{margin-top:8px}
 textarea{font:inherit;color:inherit;width:100%;min-height:96px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);padding:8px 11px;resize:vertical;margin-top:3px;font-size:16px}
 #bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;background:var(--on);color:var(--onink);border-radius:8px;padding:6px 8px 6px 18px;width:max-content;max-width:calc(100vw - 24px)}#bar span{flex:1}#bar button{color:inherit;font-weight:700}
-#nm{padding:12px max(16px,3.4vw) 4px;font-size:20px;font-weight:700;line-height:1.3}#nm{display:flex;align-items:center;justify-content:space-between}#hp,#lgo{font-size:15px;min-height:36px;white-space:nowrap}#hl1 li{margin:0 0 12px}#hl1 b{display:block}dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
+#nm{padding:12px max(16px,3.4vw) 4px;font-size:20px;font-weight:700;line-height:1.3}#nm{display:flex;align-items:center;justify-content:space-between}#shr,#hp,#lgo{font-size:15px;min-height:36px;white-space:nowrap}#hl1 li{margin:0 0 12px}#hl1 b{display:block}dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
 @media(max-width:640px){.ac{flex-direction:column;align-items:stretch}.ac button.t{min-height:38px}#osb .ac,.dd .ac{flex-direction:row}.dd .ac{margin-left:-7px}#lvl [data-f=a]{width:96px!important}}
+.view :is([data-ed],[data-rm],.ac,.ad,#f,#sf,#pjf,#bk,#csv,#pjk,#lva,#lve,#lvu,#aya){display:none!important}.view input[type=checkbox]:not(#tdh,#gpk),.view [data-st]{pointer-events:none}.view :is(#nm button.t,button.t[data-past]):not([hidden],#shr){display:inline-block!important}
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:96px;border:1.5px soli
 window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};return{give,use:async n=>n==='db'?db:{save}}})();
 </script>
 <script type="module" src="cloud.js"></script>
-<header id="nm">내 첫 프로젝트<span style="display:flex;align-items:center;gap:6px;font-weight:400"><span id="st" class="s" role="status" style="text-align:right;line-height:1.35">불러오는 중</span><button id="hp" class="t">사용법</button><button id="lgo" class="t" hidden>로그아웃</button></span></header>
+<header id="nm">내 첫 프로젝트<span style="display:flex;align-items:center;gap:6px;font-weight:400"><span id="st" class="s" role="status" style="text-align:right;line-height:1.35">불러오는 중</span><button id="shr" class="t" hidden>공유</button><button id="hp" class="t">사용법</button><button id="lgo" class="t" hidden>로그아웃</button></span></header>
 <nav aria-label="탭"><a href="#week">이번 주</a><a href="#money">돈</a><a href="#study">공부</a><a href="#course">과목</a><a href="#gpa">졸업</a><a href="#asset">장기</a><a href="#proj">프로젝트</a></nav>
 <main><style>
 .view :is(#f,#sf,button.t,.hd button,button.ad,#wod,#csv,#lva,#lve,#lvu,#io,#sh1,#xl,#bk){display:none!important}
@@ -318,10 +319,12 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>장기</b>집 사는 순서는 "내 집 계획" 표에 모아 뒀어요. 연봉이나 상승률, 가정한 값을 고치면 뒤의 해와 집 계획이 모두 다시 계산돼요.</li>
 <li><b>프로젝트</b>한 일을 적으면 수업이 있는 주에는 그 주차에, 아니면 기록에 들어가요. 기록은 단추를 누르면 그 프로젝트 것만 나와요. PDF로 정리하려면 "AI에게 줄 글"을 복사해서 써요.</li>
 <li><b>저장</b>적으면 바로 저장되고, 같은 계정으로 연 폰과 컴퓨터에 같이 나와요.</li>
+<li><b>다른 사람에게 보여 주기</b>맨 위 "공유"에 그 사람의 지메일을 적고 이 사이트 주소를 보내요. 그 계정으로 로그인하면 모든 기록이 보이고, 고칠 수는 없어요. 지메일을 지우면 다시 못 봐요.</li>
 <li><b>엑셀과 SQL에 넣기</b>집 컴퓨터에서 맨 아래 "컴퓨터로 보내기"만 누르면 저절로 들어가요.</li></ul><button id="hx" class="go">닫기</button></dialog>
 <dialog id="dl"><form id="df"><h2 id="dt"></h2><div id="dbody" style="display:grid;gap:12px"></div><p id="de" class="s" role="status" style="color:var(--red)"></p><div class="r"><button type="button" id="dx">닫기</button><button class="go">저장</button></div><button type="button" id="dd" hidden>이 항목 지우기</button></form></dialog>
 <script>
-const VIEW=null,isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+/* VIEW : 내가 허락한 다른 사람이 보고 있으면 채워진다. 모두 볼 수 있지만 고칠 수는 없다 */
+let VIEW=null;const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 let dn=null;const saveFile=async(name,text)=>{if(!dn)throw new Error('downloads');await dn.save({filename:name,data:text})};
 </script>
 <script>
@@ -352,6 +355,7 @@ const fly={};let raf=0,seq=0;
 const redraw=()=>{raf||=requestAnimationFrame(()=>{raf=0;if(ready)views.forEach(f=>{try{f()}catch(e){console.error(e)}})})};
 const overlay=()=>{S={...server};for(const k in fly)S[fly[k].doc]=mix(S[fly[k].doc],fly[k].patch)};
 function put(doc,patch){
+  if(VIEW)setTimeout(()=>{redraw();bar1('보기 전용이라 고칠 수 없어요.')},80);
   if(!db||VIEW)return Promise.reject(new Error('offline'));
   const id=++seq,r=db.doc('store/'+doc),has=server[doc]||Object.values(fly).some(x=>x.doc===doc);
   fly[id]={doc,patch};overlay();redraw();say('저장 중');
@@ -376,6 +380,10 @@ const eul=w=>{const c=String(w).trim().charCodeAt(String(w).trim().length-1)-440
 let back=null,barT=0;function bar1(t,b){back=b||null;$('bar').firstElementChild.textContent=t;$('bu').hidden=!b;$('bar').hidden=false;clearTimeout(barT);barT=setTimeout(()=>$('bar').hidden=true,b?20000:6000)}
 async function drop(name,...jobs){const b=jobs.map(([d,p])=>[d,old(S[d],p)]);try{await Promise.all(jobs.map(j=>put(...j)));bar1(`"${cutTo(name)}" 지웠어요.`,b)}catch(e){bar1('지우지 못했어요. 다시 해 주세요.');throw e}}
 $('bu').onclick=async()=>{const b=back;if(!b)return;back=null;try{await Promise.all(b.map(j=>put(...j)));bar1('되돌렸어요.')}catch{bar1('되돌리지 못했어요. 다시 눌러 주세요.',b)}};$('bx').onclick=()=>$('bar').hidden=true;
+/* 공유 : 볼 수 있는 사람의 지메일을 적는다. 막는 일은 firestore.rules가 한다 */
+$('shr').onclick=async()=>{const sh=db?.share;if(!sh)return;const bad='아직 보안 규칙이 바뀌지 않았어요. Firebase의 Firestore 규칙을 먼저 바꿔 주세요.';let L=[],no=false;try{L=await sh.get()}catch{no=true}
+  openDlg('볼 수 있는 사람',area('sh0','지메일 (한 줄에 한 명)',L.join('\n'),'rows="4" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="friend@gmail.com"')+`<p class="s">여기에 적은 사람은 아래 주소를 열고 그 구글 계정으로 로그인하면 모든 기록을 볼 수 있어요. 고치지는 못해요. 줄을 지우면 다시 못 봐요.</p><p class="s" style="overflow-wrap:anywhere"><b>${esc(location.origin+location.pathname)}</b></p>`,
+    async()=>{const N=[...new Set(lines('sh0').map(x=>x.toLowerCase()))],x=N.find(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));if(x)return`"${cutTo(x)}"은 메일 주소가 아니에요.`;if(N.length>50)return'50명까지 적을 수 있어요.';try{await sh.set(N)}catch(e){return e?.code==='permission-denied'?bad:'저장하지 못했어요. 다시 해 주세요.'}bar1(N.length?`${N.length}명이 볼 수 있어요.`:'이제 나만 볼 수 있어요.')});if(no)$('de').textContent=bad};
 $('hp').onclick=()=>$('hd1').showModal();$('hx').onclick=()=>$('hd1').close();
 /* 고르는 칸 : 맨 아래에 "목록 고치기"가 있다. 목록은 store/plan 문서에 둔다 */
 const area=(i,l,v,a='')=>`<label>${l}<textarea id="${i}" ${a}>${esc(v??'')}</textarea></label>`,lines=i=>$(i).value.split('\n').map(x=>x.trim()).filter(Boolean),val1=i=>$(i).value.trim();
@@ -405,6 +413,8 @@ async function connect(){
   hot?.ready?hot.ready(boot):boot(hot?.data);tab();
   const c=window.cloud;db=c?.use?await c.use('db').catch(()=>null):null;c?.use?.('downloads').then(x=>{dn=x;$('csv').hidden=!x;$('bks').disabled=!x}).catch(()=>{});
   if(!db){say('로그인해 주세요');return}
+  if(db.view){VIEW={get date(){return iso(new Date())}};document.body.classList.add('view');say('')}
+  $('shr').hidden=!db.share;
   const t=setTimeout(()=>say('연결이 느려요. 최신 내용이 아닐 수 있어요'),10000);
   db.collection('store').onSnapshot(s=>{server=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));overlay();
     if(!s.metadata.fromCache){clearTimeout(t);ready=true;if(!Object.keys(fly).length)say(s.metadata.hasPendingWrites?'저장 중':'저장됨')}else if(s.docs.length)ready=true;

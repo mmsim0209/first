@@ -1,11 +1,22 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 내 구글 계정으로 로그인했을 때만, 내 칸(users/내 번호)만 읽고 쓸 수 있다
+    // 나 : 이 사이트 주인의 계정 번호. 구글로 로그인한 내 계정만 고칠 수 있다
+    function me(uid) {
+      return request.auth != null && request.auth.uid == uid
+             && uid == 'PH5LwA1mkhXZKHuiyQBImmciC6o2';
+    }
+    // 볼 수 있는 사람 : 내가 사이트의 "공유"에 적어 둔 지메일로 로그인한 사람
+    function guest(uid) {
+      return request.auth != null && request.auth.token.email_verified == true
+             && request.auth.token.email.lower() in get(/databases/$(database)/documents/share/$(uid)).data.emails;
+    }
     match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null
-                         && request.auth.uid == uid
-                         && request.auth.token.email == '여기에_내_지메일@gmail.com';
+      allow read, write: if me(uid);
+      allow read: if guest(uid);
+    }
+    match /share/{uid} {
+      allow read, write: if me(uid);
     }
   }
 }
