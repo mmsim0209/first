@@ -295,7 +295,7 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
   </div>
 </section></div>
 
-<section id="bk" style="border-top:1.5px solid var(--ink);padding:22px max(16px,3.4vw) 40px"><h2>컴퓨터로 보내기</h2><p class="s" style="max-width:640px">집 컴퓨터에서 하루에 한 번만 누르면 돼요. 그동안 적은 돈, 공부, 운동, 성적이 1분 안에 엑셀과 SQL에 저절로 들어가요. 엑셀은 닫아 두고, 저장할 곳을 물으면 다운로드나 "프로젝트 관련" 폴더로 하세요. 프로젝트 탭은 엑셀에만 들어가요.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;max-width:520px"><button id="bks" class="go" style="flex:1 1 200px" disabled>컴퓨터로 보내기</button><button id="bko" style="flex:1 1 200px">파일에서 불러오기</button></div><input type="file" id="bkf" accept=".json,application/json" hidden aria-label="기록 파일"><p id="bkm" role="status" style="margin-top:8px;font-weight:500"></p></section>
+<section id="bk" style="border-top:1.5px solid var(--ink);padding:22px max(16px,3.4vw) 40px"><h2>컴퓨터로 보내기</h2><p class="s" style="max-width:640px">집 컴퓨터에서 하루에 한 번만 누르면 돼요. 그동안 적은 돈, 공부, 운동, 성적이 1분 안에 엑셀과 SQL에 저절로 들어가요. 엑셀은 닫아 두고, 저장할 곳을 물으면 다운로드나 "프로젝트 관련" 폴더로 하세요. 프로젝트 탭은 엑셀에만 들어가요.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;max-width:520px"><button id="bks" class="go" style="flex:1 1 200px" disabled>컴퓨터로 보내기</button></div><input type="file" id="bkf" accept=".json,application/json" hidden aria-label="기록 파일"><p id="bkm" role="status" style="margin-top:8px;font-weight:500"></p></section>
 </main>
 <style>
 dialog{border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#0008}
@@ -1329,9 +1329,8 @@ function calcOf(){try{const A=S.asset,s=snapOf();if(!A||!s)return null;const R=M
   return c}catch(e){console.error(e);return null}}
 $('bks').onclick=async()=>{if(!db||!ready)return;if(Object.keys(fly).length){$('bkm').textContent='아직 올리고 있는 것이 있어요. 인터넷을 확인하고 잠시 뒤에 다시 눌러 주세요.';return}
   const x=new Date(),t=p2(x.getHours())+p2(x.getMinutes());try{await saveFile(`첫프로젝트_보내기_${today()}_${t}.json`,JSON.stringify({app:'my-manage-note',date:today(),at:x.toISOString(),data:S,calc:calcOf()}));$('bkm').textContent='보냈어요. 1분 안에 엑셀과 SQL에 저절로 들어가요.'}catch{$('bkm').textContent='파일을 받지 못했어요. 다시 눌러 주세요.'}};
-/* 불러오기 : 지금 기록과 다른 칸만 바꾼다. 바로 되돌릴 수 있다 */
+/* 되살리기 : 기록이 하나도 없는 계정으로 로그인했을 때만 cloud.js가 파일을 받는다 */
 const diff=(c,n)=>{const o={};for(const k in n)if(obj(n[k])&&obj(c?.[k])){const d=diff(c[k],n[k]);if(Object.keys(d).length)o[k]=d}else if(JSON.stringify(n[k]??null)!==JSON.stringify(c?.[k]??null))o[k]=n[k];for(const k in c||{})if(!(k in n)&&c[k]!=null)o[k]=null;return o};
-$('bko').onclick=()=>$('bkf').click();
 $('bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!db||!ready)return;let j=null;try{j=JSON.parse(await f.text())}catch{}
   if(j?.app!=='my-manage-note'||!isObj(j.data)||!Object.keys(j.data).length||!Object.values(j.data).every(isObj)){$('bkm').textContent='첫 프로젝트에서 받은 파일이 아니에요.';return}
   const P=Object.keys(j.data).map(k=>[k,diff(S[k],j.data[k])]).filter(x=>Object.keys(x[1]).length);if(!P.length){$('bkm').textContent='지금 기록과 같아요.';return}
