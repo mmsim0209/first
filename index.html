@@ -68,7 +68,9 @@ window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename
     <p class="big num" id="wkc" style="margin-top:14px;font-size:clamp(30px,4.6vw,54px);white-space:normal">–</p><div id="wkb"><i></i></div><p id="wkl" style="margin-top:12px"></p></div>
   <div class="fut"><div id="wkf"></div></div>
 </section>
+<div id="wks" role="group" aria-label="보고 싶은 과목" hidden></div>
 <section id="wkg" aria-label="요일별"></section>
+<style>#wks{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(16px,3.4vw);border-bottom:1px solid var(--line)}#wks[hidden]{display:none}#wks button{width:auto;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:500}#wks button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}#wks .num{font-size:15px;margin-left:5px;opacity:.75}</style>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div><h2>오가는 돈</h2><p class="s" id="wkm"></p><ul id="wkw" class="lim" style="max-height:300px" tabindex="0" aria-label="오가는 돈 목록"></ul></div>
   <div><h2>다가오는 일정</h2><p class="s" id="wku"></p><ul id="wke" class="lim" style="max-height:300px" tabindex="0" aria-label="다가오는 일정 목록"></ul></div>
@@ -303,15 +305,16 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 </style>
 <div id="bar" role="status" hidden><span></span><button class="t" id="bu">되돌리기</button><button class="t" id="bx" aria-label="알림 닫기">닫기</button></div>
 <dialog id="hd1" aria-labelledby="ht1"><h2 id="ht1" style="margin-bottom:14px">사용법</h2><ul id="hl1">
-<li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 할 일은 여기서도 체크할 수 있어요.</li>
+<li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 할 일은 여기서도 체크할 수 있고, 과목 단추를 누르면 그 과목만 보여요.</li>
 <li><b>추가</b>목록 제목 옆의 "+ 추가"를 눌러요. 지출과 수입은 돈 탭 맨 위에 바로 적어도 돼요.</li>
 <li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
 <li><b>접어 둔 목록</b>돈 탭의 통장 내역, 들어오고 나간 돈, 매달 나가는 돈, 장기 탭과 프로젝트 탭 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 이름을 눌러서 펼치면 나와요.</li>
 <li><b>잘못 지웠을 때</b>화면 아래에 나오는 "되돌리기"를 누르면 그대로 돌아와요.</li>
 <li><b>분류와 과목 목록</b>고르는 칸에서 맨 아래 "목록 고치기"를 누르면 이름을 바꾸거나 새로 넣을 수 있어요.</li>
-<li><b>페이머니</b>통장 잔액 옆에 따로 보여요. 학교 가는 날을 세어 교통비 환급금을 달마다 예상해요. 실제 교통비를 알면 고쳐 적어 주세요. 들어오면 "들어왔어요"를 눌러 주세요. 통장 잔액에는 안 섞여요.</li>
-<li><b>통장 잔액</b>적은 지출과 수입, 월급, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
+<li><b>페이머니</b>통장 잔액 옆에 따로 보이고, 달을 넘기면 그 달 말 금액이 나와요. 교통비 환급금은 학교 가는 날을 세어 예상해요. 실제 교통비는 "+ 교통비"에 적고, 환급금이 들어오면 "들어왔어요"를 눌러요. 페이머니로 쓴 돈은 "고치기"에서 줄여요.</li>
+<li><b>통장 잔액</b>적은 지출과 수입, 월급, 교통비, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
+<li><b>장기</b>집 사는 순서는 "내 집 계획" 표에 모아 뒀어요. 연봉이나 상승률, 가정한 값을 고치면 뒤의 해와 집 계획이 모두 다시 계산돼요.</li>
 <li><b>프로젝트</b>한 일을 적으면 수업이 있는 주에는 그 주차에, 아니면 기록에 들어가요. PDF로 정리하려면 "AI에게 줄 글"을 복사해서 써요.</li>
 <li><b>저장</b>적으면 바로 저장되고, 같은 계정으로 연 폰과 컴퓨터에 같이 나와요.</li>
 <li><b>엑셀과 SQL에 넣기</b>집 컴퓨터에서 맨 아래 "컴퓨터로 보내기"만 누르면 저절로 들어가요.</li></ul><button id="hx" class="go">닫기</button></dialog>
@@ -1174,7 +1177,8 @@ $('lve').onclick=()=>{if(db)setRows(livingOf(S.asset,K).length).catch(()=>{})};$
 <script>
 /* 이번 주 : 다른 탭에 적은 것을 월요일부터 일요일까지 모아서 보여 준다. 따로 저장하는 것은 없다 */
 {
-let off=0;const shown={},draw=(id,h)=>{if(shown[id]!==h){shown[id]=h;$(id).innerHTML=h}};
+let off=0,sj='';const KS='my-manage-note:week-subject';try{sj=localStorage.getItem(KS)||''}catch{}
+const shown={},draw=(id,h)=>{if(shown[id]!==h){shown[id]=h;$(id).innerHTML=h}};
 views.push(()=>{if($('week').hidden)return;const now=today(),mon=addD(now,-((new Date(now+'T12:00').getDay()+6)%7)+off*7),z=addD(mon,6),D=S.days?.i||{},days=Array.from({length:7},(_,i)=>addD(mon,i));
   const tasks=d=>Object.entries(D[d]?.t||{}).filter(x=>x[1]).map(([k,x])=>({...x,k,d2:d})),word=off===0?'이번 주':off===1?'다음 주':off===-1?'지난주':'';
   $('wkt').innerHTML=`${word?`<b>${word}</b> · `:''}${md(mon)} ~ ${md(z)}`;$('wk0').hidden=!off;
@@ -1192,8 +1196,11 @@ views.push(()=>{if($('week').hidden)return;const now=today(),mon=addD(now,-((new
   const EV=[...Object.values(S.courses?.ev||{}).filter(Boolean).map(e=>({a:e.a,z:e.z||e.a,t:e.t+(e.u==='E'?' (예상)':e.u==='Y'?' (미확정)':''),m:e.m})),...(S.plan?.exams||[]).filter(e=>!Object.values(S.courses?.ev||{}).some(v=>v?.a===e.d)).map(e=>({a:e.d,z:e.d,t:e.n+' 시험',m:''})),...Object.values(S.courses?.todo||{}).filter(x=>x&&x.d!=='Y').map(x=>({a:x.by,z:x.by,t:x.t,m:'이날까지'}))].sort((a,b)=>a.a<b.a?-1:1);
   /* 운동 : 체크하면 그날 하는 운동을 모두 한 것으로, 끄면 모두 안 한 것으로 저장한다 */
   const wo=d=>{const k=IT.map((it,i)=>on(it,d)?i:-1).filter(i=>i>=0),n=k.filter(i=>bit(d)[i]==='1').length;return !k.length?'':`<div class="wko" ${d>now?'style="opacity:.45"':''}><input type="checkbox" id="wkx-${d}" data-w="${d}" ${n===k.length?'checked':''} ${d>now?'disabled':''}><label for="wkx-${d}">운동${n===k.length?' 다 했어요':n?` ${n}/${k.length}`:d>now?' (그날 체크)':''}</label></div>`};
-  draw('wkg',days.map(d=>{const h=S.work?.holidays?.[d],s=S.shifts?.i?.[ym(d)]?.[d.slice(8)],tag=[h,{O:'근무',P:'추가 근무',X:'결근'}[s],!h&&!s&&D[d]?.y].filter(Boolean).join(' · '),t=tasks(d);
-    return `<div class="${d===now?'td':''}"><div class="dh"><h3 class="${h||wd(d)==='일'?'hol':''}">${wd(d)} ${+d.slice(8)}일</h3><span class="s">${esc(tag)}${d===now?(tag?' · ':'')+'오늘':''}</span></div>${wo(d)}${EV.filter(e=>e.a<=d&&d<=e.z).map(e=>`<b class="n">${esc(e.t)}</b>`).join('')}${D[d]?.m?`<p class="m">${esc(D[d].m)}</p>`:''}${t.length?`<ul>${t.map(x=>`<li><input type="checkbox" id="wk-${d}-${esc(x.k)}" data-k="${d}/${esc(x.k)}" ${x.d==='Y'?'checked':''}><label for="wk-${d}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}"><span class="s">${esc(x.s)}</span>${esc(x.t)}</label></li>`).join('')}</ul>`:'<p class="s">할 일 없음</p>'}</div>`}).join(''));
+  /* 과목 단추 : 이 주에 할 일이 있는 과목만 나온다. 고른 과목은 이 기기에 기억하고, 그 과목이 없는 주에는 전체를 보여 준다. 숫자는 남은 개수 */
+  const W=days.flatMap(tasks),SJ=[...new Set(W.map(x=>x.s))].sort((a,b)=>W.filter(x=>x.s===b).length-W.filter(x=>x.s===a).length),pick=SJ.includes(sj)?sj:'',nl=s=>W.filter(x=>(!s||x.s===s)&&x.d==='N').length;
+  $('wks').hidden=SJ.length<2;draw('wks',['',...SJ].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===pick}">${esc(s||'전체')}<span class="num">${nl(s)}</span></button>`).join(''));
+  draw('wkg',days.map(d=>{const h=S.work?.holidays?.[d],s=S.shifts?.i?.[ym(d)]?.[d.slice(8)],tag=[h,{O:'근무',P:'추가 근무',X:'결근'}[s],!h&&!s&&D[d]?.y].filter(Boolean).join(' · '),t=tasks(d).filter(x=>!pick||x.s===pick);
+    return `<div class="${d===now?'td':''}"><div class="dh"><h3 class="${h||wd(d)==='일'?'hol':''}">${wd(d)} ${+d.slice(8)}일</h3><span class="s">${esc(tag)}${d===now?(tag?' · ':'')+'오늘':''}</span></div>${wo(d)}${EV.filter(e=>e.a<=d&&d<=e.z).map(e=>`<b class="n">${esc(e.t)}</b>`).join('')}${D[d]?.m?`<p class="m">${esc(D[d].m)}</p>`:''}${t.length?`<ul>${t.map(x=>`<li><input type="checkbox" id="wk-${d}-${esc(x.k)}" data-k="${d}/${esc(x.k)}" ${x.d==='Y'?'checked':''}><label for="wk-${d}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${pick?'':`<span class="s">${esc(x.s)}</span>`}${esc(x.t)}</label></li>`).join('')}</ul>`:`<p class="s">${pick?esc(pick)+' ':''}할 일 없음</p>`}</div>`}).join(''));
   /* 돈 : 통장 잔액을 맞춘 날부터 오가는 돈 */
   const L=(end?.L||[]).filter(x=>x.date>=mon),go=L.filter(x=>x.date>now),sum=(A,k)=>A.filter(x=>k*x.v>0).reduce((t,x)=>t+Math.abs(x.v),0);
   $('wkm').textContent=!end?'먼저 돈 탭에서 잔액을 맞춰 주세요.':z<now?'지난 주에 오간 돈이에요.':go.length?`앞으로 나갈 돈 ${won(sum(go,-1))}, 들어올 돈 ${won(sum(go,1))}이에요.`:'앞으로 이번 주에 오갈 돈은 없어요.';if(off>0&&!go.length)$('wkm').textContent='이 주에 오갈 돈은 없어요.';
@@ -1201,6 +1208,7 @@ views.push(()=>{if($('week').hidden)return;const now=today(),mon=addD(now,-((new
   const U=EV.filter(e=>e.z>=now);$('wku').textContent=U.length?`과목 탭과 공부 탭에 적은 일정 ${U.length}개예요. 가까운 것부터 나와요.`:'적힌 일정이 없어요.';
   draw('wke',U.map(e=>{const n=dayGap(now,e.a);return `<li><div>${esc(e.t)}<span class="s">${lab(e.a)} ${+e.a.slice(8)}일${e.z!==e.a?` ~ ${md(e.z)}`:''}${e.m?' · '+esc(e.m):''}</span></div><span class="num">${n>0?'D-'+n:n?'진행 중':'오늘'}</span></li>`}).join(''));
 });
+$('wks').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sj=b.dataset.s;try{localStorage.setItem(KS,sj)}catch{}redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>[...$('wks').children].find(x=>x.dataset.s===sj)?.focus()))};
 $('wkp').onclick=()=>{off--;redraw()};$('wkn').onclick=()=>{off++;redraw()};$('wk0').onclick=()=>{off=0;redraw()};
 $('wkg').addEventListener('change',e=>{const w=e.target.dataset.w;if(w){const m=ym(w),dd=w.slice(8),was=S.workout?.i?.[m]?.[dd]||null,IT=S.plan?.items||[],v=IT.map((it,i)=>(!it.from||it.from<=w)&&(!it.to||w<it.to)?(e.target.checked?'1':'0'):was?.[i]||'0').join('');
   put('workout',{i:{[m]:{[dd]:v}}}).then(()=>bar1(e.target.checked?`${md(w)} 운동을 모두 한 것으로 적었어요.`:`${md(w)} 운동 체크를 모두 껐어요.`,[['workout',{i:{[m]:{[dd]:was}}}]])).catch(()=>{bar1('저장하지 못했어요. 다시 눌러 주세요.');redraw()});return}
