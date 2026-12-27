@@ -316,6 +316,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>추가</b>목록 제목 옆의 "+ 추가"를 눌러요. 지출과 수입은 돈 탭 맨 위에 바로 적어도 돼요.</li>
 <li><b>지출과 수입 나눠 보기</b>돈 탭의 "들어오고 나간 돈"을 펼치면 지출은 빨간색, 수입은 초록색이에요. 단추를 누르면 한쪽만 보여요.</li>
 <li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
+<li><b>늘 이번 달</b>껐다 켜거나 새로고침하면 늘 이번 달과 오늘이 먼저 보여요. 폰에서 1분 넘게 내려 뒀다가 다시 열어도 그래요. 적던 것이 있으면 지워지지 않게 그대로 둬요.</li>
 <li><b>접어 둔 목록</b>돈 탭의 통장 내역, 들어오고 나간 돈, 매달 나가는 돈, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요. 매달 내는 할부는 산 달부터 "나중에 갚을 돈"에 남은 금액이 나와요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 단추를 누르면 나와요.</li>
 <li><b>과목</b>과목 단추를 누르면 그 과목만 나오고, 다시 누르면 닫혀요. 모두 보려면 "전체"를 눌러요. 고른 것은 이 기기에서 기억해요.</li>
@@ -348,6 +349,10 @@ const PK={},pickOne=(id,O,def,name,scope='')=>{let s=$(id+'k');if(!s){$(id).inse
     s.onchange=()=>{PK[id].v=s.value;redraw()};const go=n=>{const K=PK[id].k,i=K.indexOf(PK[id].v);PK[id].v=K[i<0?(n>0?0:K.length-1):Math.min(K.length-1,Math.max(0,i+n))];redraw()};$(id+'kp').onclick=()=>go(-1);$(id+'kn').onclick=()=>go(1)}
   const K=O.map(o=>o[0]),p=PK[id],q=p&&p.c===scope?K.filter(k=>!p.k.includes(k)):[];let v=q.length===1?q[0]:p?.v;if(v!=='*'&&!K.includes(v))v=K.includes(def)?def:K[0]??'*';PK[id]={k:K,v,c:scope};
   const h=O.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('')+'<option value="*">모두 보기</option>';if(s.dataset.h!==h){s.dataset.h=h;s.innerHTML=h}s.value=v;const i=K.indexOf(v);$(id+'kp').disabled=i===0;$(id+'kn').disabled=i===K.length-1;s.parentNode.hidden=K.length<2;return k=>v==='*'||k===v};
+/* 다시 열면 늘 이번 달 : 새로 열거나 새로고침하면 처음부터 이번 달이다. 폰에서 앱을 내려 뒀다가(1분 넘게) 다시 켠 때도 탭마다 오늘과 이번 달로 되돌린다. 적던 것이 있으면 그대로 둔다 */
+const HOME=[],goHome=()=>{const a=document.activeElement;if(document.querySelector('dialog[open]')||['fn','fa','fm','sn'].some(i=>$(i).value)||a?.matches?.('input:not([type=radio]):not([type=checkbox]),textarea')&&a.value!==a.defaultValue)return;
+  HOME.forEach(f=>f());for(const id in PK)if(/^\d{4}-\d{2}$/.test(PK[id].v))delete PK[id];redraw()};
+{let t=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)t=Date.now();else if(t&&Date.now()-t>=6e4)goHome()});addEventListener('pageshow',e=>{if(e.persisted)goHome()})}
 const goM=(id,d)=>{const p=PK[id];if(p&&d&&p.v!=='*'){p.v=ym(d);redraw()}};
 const last=m=>{const[y,a]=m.split('-').map(Number);return new Date(y,a,0).getDate()},lab=m=>`${m.slice(2,4)}년 ${+m.slice(5,7)}월`,md=d=>`${+d.slice(5,7)}월 ${+d.slice(8,10)}일`,wd=d=>'일월화수목금토'[new Date(d+'T12:00').getDay()];
 
@@ -519,7 +524,7 @@ function moves(d,only=inOnly()){const s=snapOf();if(!s)return[];const a=ym(s.dat
 /* 29년 2월까지 모아 둘 돈 = 그달 잔액 + 다음 달에 들어올 월급 - 그 전에 갚을 돈. 장기 탭이 이 값에서 시작한다 */
 function savings(F,only=inOnly()){F??=forecast(only);const A=S.asset,e=A&&F.find(x=>x.m===A.endMonth);return e?e.bal+work(A.endMonth,only).pay-debtsOf(A).filter(x=>!x.m||x.m>A.endMonth).reduce((t,x)=>t+x.a,0):null}
 {
-let M=ym(today()),io='',before=null,edit=null,UK='my-manage-note:until-';
+let M=ym(today()),io='',before=null,edit=null,UK='my-manage-note:until-';HOME.push(()=>{M=ym(today());$('fd').value=today()});
 /* 어느 달까지 볼지 : 고른 달을 이 기기에 기억한다. 지난 달이 되면 처음 값으로 돌아간다 */
 let until={};for(const i of['u2']){try{until[i]=localStorage.getItem(UK+i)||''}catch{until[i]=''}$(i).onchange=()=>{until[i]=$(i).value;try{localStorage.setItem(UK+i,until[i])}catch{}redraw()}}
 const upTo=(i,ms,n)=>{const v=ms.includes(until[i])?until[i]:ms[Math.min(n,ms.length-1)]||'',k=ms[0]+ms.at(-1),e=$(i);if(e.dataset.v!==k){e.dataset.v=k;e.innerHTML=ms.map(m=>`<option value="${m}">${lab(m)}까지</option>`).join('')}e.value=v;return v};
@@ -749,7 +754,7 @@ ED.hol=d=>openDlg(d?'공휴일 고치기':'공휴일 추가',inp('hn','이름',d
 <script>
 /* 공부 : 오늘 할 일, 운동, 모의고사, 체크리스트 */
 {
-let T=today(),all=false,newL='',wasL='';
+let T=today(),all=false,newL='',wasL='';HOME.push(()=>{T=today();all=false});
 /* 체크리스트 기간 글에서 끝나는 날을 찾는다. 연도는 목록 이름에서, 못 찾으면 null(안 숨김) */
 const endOf=x=>{const y0=x.l.match(/^20\d\d/)?.[0]||(x.l==='시험까지 루틴'?'2027':'');if(!y0)return null;
   const at=s=>{const m=[...(s||'').matchAll(/(?:(\d\d)년\s*)?(?:(\d{1,2})[-\/](\d{1,2})(?!\d)|(\d{1,2})월)/g)].pop();if(!m)return null;const y=m[1]?'20'+m[1]:y0,a=p2(+(m[2]||m[4]));if(+a<1||+a>12)return null;const open=m[2]&&/^\s*(\([^)]*\))?\s*~\s*$/.test(s.slice(m.index+m[0].length));return`${y}-${a}-${m[3]&&!open?p2(+m[3]):p2(last(y+'-'+a))}`};
@@ -854,7 +859,7 @@ ED.todo=(id,fresh)=>{if($('tl').value==='*')fresh=1;const x=id?S.todos.i[id]:{t:
 <script>
 /* 과목 : 학기별 과목, 공부 방법, 첫 시간에 확인, 일정 */
 {
-let sel='',picked=false,cm='',CMS=[],top0=false;/* cm : 보고 있는 달. '*'면 모두 */
+let sel='',picked=false,cm='',CMS=[],top0=false;HOME.push(()=>{sel='';picked=false;cm='';top0=true});/* cm : 보고 있는 달. '*'면 모두 */
 const hit=(a,z,m)=>ym(a)<=m&&m<=ym(z||a),seek=(a,z)=>{if(cm!=='*'&&!hit(a,z,cm)){cm=ym(a);top0=true;redraw()}};
 const setM=m=>{cm=m;top0=true;const t=m!=='*'&&live(S.courses?.terms).find(([,t])=>hit(t.a,t.z,m));if(t)sel=t[0];redraw()};
 /* 고른 과목 : 비어 있으면 단추만, '*'면 전체. 이 기기에 기억하고, 그 과목이 없는 학기에는 단추만 보인다 */
@@ -1251,7 +1256,7 @@ $('lve').onclick=()=>{if(db)setRows(livingOf(S.asset,K).length).catch(()=>{})};$
 <script>
 /* 이번 주 : 다른 탭에 적은 것을 월요일부터 일요일까지 모아서 보여 준다. 따로 저장하는 것은 없다 */
 {
-let off=0,sj='';const KS='my-manage-note:week-subject';try{sj=localStorage.getItem(KS)||''}catch{}
+let off=0,sj='';HOME.push(()=>{off=0});const KS='my-manage-note:week-subject';try{sj=localStorage.getItem(KS)||''}catch{}
 const shown={},draw=(id,h)=>{if(shown[id]!==h){shown[id]=h;$(id).innerHTML=h}};
 views.push(()=>{if($('week').hidden)return;const now=today(),mon=addD(now,-((new Date(now+'T12:00').getDay()+6)%7)+off*7),z=addD(mon,6),D=S.days?.i||{},days=Array.from({length:7},(_,i)=>addD(mon,i));
   const tasks=d=>Object.entries(D[d]?.t||{}).filter(x=>x[1]).map(([k,x])=>({...x,k,d2:d})),word=off===0?'이번 주':off===1?'다음 주':off===-1?'지난주':'';
