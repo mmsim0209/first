@@ -70,7 +70,7 @@ window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename
 </section>
 <div id="wks" class="pk" role="group" aria-label="보고 싶은 과목" hidden></div>
 <section id="wkg" aria-label="요일별"></section>
-<style>.pk{display:flex;flex-wrap:wrap;gap:8px}.pk[hidden]{display:none}.pk button{width:auto;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:500}.pk button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}.pk .num{font-size:15px;margin-left:5px;opacity:.75}#wks{padding:12px max(16px,3.4vw);border-bottom:1px solid var(--line)}#ols{gap:6px;margin:12px 0 6px}#ols button{min-height:40px;padding:0 13px;font-size:15px}#ols i{font-style:normal;font-size:13px;margin-left:4px;color:light-dark(#b45309,#f0b35a)}#ols [aria-pressed=true] i{color:inherit}#course .cols details.fold{border:0;padding:0}#course .fold+.fold>summary{border-top:0}</style>
+<style>.pk{display:flex;flex-wrap:wrap;gap:8px}.pk[hidden]{display:none}.pk button{width:auto;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:500}.pk button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}.pk .num{font-size:15px;margin-left:5px;opacity:.75}#wks{padding:12px max(16px,3.4vw);border-bottom:1px solid var(--line)}#ols,#lio{gap:6px;margin:12px 0 6px}#ols button,#lio button{min-height:40px;padding:0 13px;font-size:15px}#li{--in:light-dark(#12733f,#b8f5d0)}#ols i{font-style:normal;font-size:13px;margin-left:4px;color:light-dark(#b45309,#f0b35a)}#ols [aria-pressed=true] i{color:inherit}#course .cols details.fold{border:0;padding:0}#course .fold+.fold>summary{border-top:0}</style>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div><h2>오가는 돈</h2><p class="s" id="wkm"></p><ul id="wkw" class="lim" style="max-height:300px" tabindex="0" aria-label="오가는 돈 목록"></ul></div>
   <div><h2>다가오는 일정</h2><p class="s" id="wku"></p><ul id="wke" class="lim" style="max-height:300px" tabindex="0" aria-label="다가오는 일정 목록"></ul></div>
@@ -149,7 +149,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div>
     <div class="hd"><h2>들어오고 나간 돈</h2><button id="lia">+ 추가</button></div>
-    <details class="fold" id="lid" data-fold><summary><div><b class=num id="lit"></b><span class="s" id="liu"></span></div></summary><ul id="li" class="lim" tabindex="0" aria-label="들어오고 나간 돈 목록"></ul></details>
+    <details class="fold" id="lid" data-fold><summary><div><b class=num id="lit"></b><span class="s" id="liu"></span></div></summary><div id="lio" class="pk" role="group" aria-label="지출과 수입 고르기"></div><ul id="li" class="lim" tabindex="0" aria-label="들어오고 나간 돈 목록"></ul></details>
     <div class="hd" style="margin-top:28px"><h2>갚을 돈</h2><button data-ed="debt:">+ 추가</button></div><p class="s" id="dbs"></p><ul id="dbl" class="lim" tabindex="0" aria-label="갚을 돈 목록"></ul><details class="fold" id="dbzd" data-fold hidden><summary><div><b id="dbzt"></b><span class="s" id="dbzu"></span></div></summary><ul id="dbz" class="lim" tabindex="0" aria-label="나중에 갚을 돈 목록"></ul></details><details class="fold" id="ltd" data-fold hidden><summary><div><b id="ltt"></b><span class="s" id="ltu"></span></div></summary><p class="s" id="lts" style="margin:10px 0 2px"></p><ul id="ltl"></ul><button class="t" data-ed="lt:">+ 대출 추가</button></details>
   </div>
   <div>
@@ -306,6 +306,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <dialog id="hd1" aria-labelledby="ht1"><h2 id="ht1" style="margin-bottom:14px">사용법</h2><ul id="hl1">
 <li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 할 일은 여기서도 체크할 수 있고, 과목 단추를 누르면 그 과목만 보여요.</li>
 <li><b>추가</b>목록 제목 옆의 "+ 추가"를 눌러요. 지출과 수입은 돈 탭 맨 위에 바로 적어도 돼요.</li>
+<li><b>지출과 수입 나눠 보기</b>돈 탭의 "들어오고 나간 돈"을 펼치면 지출은 빨간색, 수입은 초록색이에요. 단추를 누르면 한쪽만 보여요.</li>
 <li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
 <li><b>접어 둔 목록</b>돈 탭의 통장 내역, 들어오고 나간 돈, 매달 나가는 돈, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 단추를 누르면 나와요.</li>
@@ -480,7 +481,7 @@ function moves(d,only=inOnly()){const s=snapOf();if(!s)return[];const a=ym(s.dat
 /* 29년 2월까지 모아 둘 돈 = 그달 잔액 + 다음 달에 들어올 월급 - 그 전에 갚을 돈. 장기 탭이 이 값에서 시작한다 */
 function savings(F,only=inOnly()){F??=forecast(only);const A=S.asset,e=A&&F.find(x=>x.m===A.endMonth);return e?e.bal+work(A.endMonth,only).pay-debtsOf(A).filter(x=>!x.m||x.m>A.endMonth).reduce((t,x)=>t+x.a,0):null}
 {
-let M=ym(today()),before=null,edit=null,UK='my-manage-note:until-';
+let M=ym(today()),io='',before=null,edit=null,UK='my-manage-note:until-';
 /* 어느 달까지 볼지 : 고른 달을 이 기기에 기억한다. 지난 달이 되면 처음 값으로 돌아간다 */
 let until={};for(const i of['u2']){try{until[i]=localStorage.getItem(UK+i)||''}catch{until[i]=''}$(i).onchange=()=>{until[i]=$(i).value;try{localStorage.setItem(UK+i,until[i])}catch{}redraw()}}
 const upTo=(i,ms,n)=>{const v=ms.includes(until[i])?until[i]:ms[Math.min(n,ms.length-1)]||'',k=ms[0]+ms.at(-1),e=$(i);if(e.dataset.v!==k){e.dataset.v=k;e.innerHTML=ms.map(m=>`<option value="${m}">${lab(m)}까지</option>`).join('')}e.value=v;return v};
@@ -506,7 +507,9 @@ views.push(()=>{if($('money').hidden)return;
   autoTrip().filter(x=>x.m===M).forEach(x=>rows.push({date:x.date,item:x.n,amount:-x.v,k:'trip',m:x.m}));
   rows.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   {const g=k=>rows.reduce((t,x)=>t+((x.k==='incomes'||x.k==='pay')===k?x.amount:0),0);$('lit').textContent=`나간 돈 ${won(g(false))}`;$('liu').textContent=`들어온 돈 ${won(g(true))} · 모두 ${rows.length}개`}
-  const late=s?.wait||[];$('li').innerHTML=rows.map(x=>{const q=x.k!=='incomes'&&x.k!=='pay';return `<li><div>${esc(x.item)}<span class="s">${x.k==='debt'?'이 달에 갚아요':+x.date.slice(8)+'일'}${x.k==='expenses'?' · '+esc(x.cat||'기타')+(late.includes(x.id)&&x.date<=s.date?' · 통장 잔액에서 뺐어요':''):''}${x.k==='int'?' · 통장 잔액에 따라 저절로 계산':''}${x.k==='trip'?(S.balances?.pay?.in?.[x.m]?.u?' · 페이머니 칸에 적은 금액':` · 학교 가는 날 ${tripDays(x.m)}일 × ${won(payFare()*2)}`):''}${x.memo?' · '+esc(x.memo):''}</span></div><span class="num">${q?'':'+'}${won(x.amount)}</span>${x.k==='pay'||x.k==='int'?'':x.k==='trip'?`<button class="t" data-ed="trip:${x.m}" aria-label="교통비 고치기">고치기</button>`:x.k==='debt'?act('debt',x.id,x.item):act('mv',x.doc+'/'+x.id,x.item)}</li>`}).join('')||'<li class="s">이 달에 적은 것이 없어요.</li>';
+  /* 지출은 빨간 글씨에 −, 수입은 초록 글씨에 +. 단추로 한쪽만 볼 수 있다 */
+  const isO=x=>x.k!=='incomes'&&x.k!=='pay',cnt=k=>rows.filter(x=>!k||isO(x)===(k==='o')).length;$('lio').innerHTML=[['','전체'],['o','지출'],['i','수입']].map(([k,t])=>`<button type="button" data-io="${k}" aria-pressed="${k===io}">${t}<span class="num">${cnt(k)}</span></button>`).join('');
+  const late=s?.wait||[];$('li').innerHTML=rows.filter(x=>!io||isO(x)===(io==='o')).map(x=>{const q=isO(x),cl=q?'var(--red)':'var(--in)';return `<li><div>${esc(x.item)}<span class="s"><b style="color:${cl}">${q?'지출':'수입'}</b> · ${x.k==='debt'?'이 달에 갚아요':+x.date.slice(8)+'일'}${x.k==='expenses'?' · '+esc(x.cat||'기타')+(late.includes(x.id)&&x.date<=s.date?' · 통장 잔액에서 뺐어요':''):''}${x.k==='int'?' · 통장 잔액에 따라 저절로 계산':''}${x.k==='trip'?(S.balances?.pay?.in?.[x.m]?.u?' · 페이머니 칸에 적은 금액':` · 학교 가는 날 ${tripDays(x.m)}일 × ${won(payFare()*2)}`):''}${x.memo?' · '+esc(x.memo):''}</span></div><span class="num" style="color:${cl}">${q?'−':'+'}${won(x.amount)}</span>${x.k==='pay'||x.k==='int'?'':x.k==='trip'?`<button class="t" data-ed="trip:${x.m}" aria-label="교통비 고치기">고치기</button>`:x.k==='debt'?act('debt',x.id,x.item):act('mv',x.doc+'/'+x.id,x.item)}</li>`}).join('')||`<li class="s">이 달에 적은 ${io==='o'?'지출이':io==='i'?'수입이':'것이'} 없어요.</li>`;
   const w=work(M),days=S.shifts?.i?.[M]||{},H=S.work?.holidays||{},[Y,A]=M.split('-').map(Number);
   $('ct').textContent=`근무 ${w.n}일${w.x?`, 결근 ${w.x}일`:''}`;$('cs').textContent=w.n?`${w.h}시간, ${won(w.pay)} · ${+addM(M,1).slice(5)}월 15일에 들어와요 (세금 떼기 전)${work(M,!O).pay!==w.pay?`. ${O?'교외':'교내'}면 ${won(work(M,!O).pay)}이에요`:''}`:'이 달에는 근무가 없어요.';
   let h=[...'일월화수목금토'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(new Date(Y,A-1,1).getDay());
@@ -629,6 +632,7 @@ function clear(){edit=null;$('add').textContent='적기';$('cancel').hidden=true
 $('cancel').onclick=clear;const kind=()=>{$('catL').style.visibility=$('kI').checked?'hidden':'visible'};$('kE').onchange=$('kI').onchange=kind;
 ED.mv=r=>{const[doc,id]=r.split('/'),x=S[doc].i[id];edit={doc,id,x};if(x.cat)setPick('fc',[...new Set([...listOf('cats',CATS),x.cat])],'자동으로 고르기');$(doc.startsWith('exp')?'kE':'kI').checked=true;kind();$('fn').value=x.item;$('fa').value=x.amount.toLocaleString();$('fd').value=x.date;$('fc').value=x.cat||'';$('fm').value=x.memo||'';$('add').textContent='고친 내용 저장';$('cancel').hidden=false;$('fn').focus()};
 RM.mv=r=>{const[doc,id]=r.split('/'),x=S[doc].i[id];before=forecast().map(y=>y.bal);if(edit?.id===id)clear();return drop(`${x.item} ${won(x.amount)}`,[doc,{i:{[id]:null}}]).catch(()=>{})};
+$('lio').onclick=e=>{const b=e.target.closest('[data-io]');if(!b)return;io=b.dataset.io;redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('lio').querySelector(`[data-io="${io}"]`)?.focus()))};
 $('lia').onclick=()=>{clear();if(M!==ym(today()))$('fd').value=M+'-01';$('fn').focus()};
 $('cal').onclick=e=>{const d=e.target.closest('[data-s]')?.dataset.s;if(!d||!db)return;before=null;put('shifts',{i:{[M]:{[d]:{O:'X',X:'O',P:null}[S.shifts?.i?.[M]?.[d]]??(S.shifts?.i?.[M]?.[d]==='P'?null:'P')}}}).catch(()=>{})};
 $('pv').onclick=()=>{M=addM(M,-1);redraw()};$('nx').onclick=()=>{M=addM(M,1);redraw()};$('mt').onchange=e=>{M=e.target.value;redraw()};
