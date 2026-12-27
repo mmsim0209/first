@@ -322,7 +322,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>분류와 과목 목록</b>고르는 칸에서 맨 아래 "목록 고치기"를 누르면 이름을 바꾸거나 새로 넣을 수 있어요.</li>
 <li><b>페이머니</b>통장 잔액 옆에 따로 보이고, 둘을 더한 금액도 같이 나와요. 달을 넘기면 그 달 말 금액이 나와요. 교통비 환급금은 학교 가는 날을 세어 예상해요. 실제 교통비는 "+ 교통비"에 적고, 환급금이 들어오면 "들어왔어요"를 눌러요. 페이머니로 쓴 돈은 "고치기"에서 줄여요.</li>
 <li><b>낸 방법</b>지출은 저절로 와우카드로, 교통비는 국민 체크카드로 표시돼요. 계좌로 준 것만 "무엇으로 냈나요?"에서 계좌이체를 골라요. 이미 적은 지출은 "고치기"에서 바꿔요. "들어오고 나간 돈"을 펼치면 줄마다 표시되고, 낸 방법별 합계도 나와요.</li>
-<li><b>쿠팡 와우카드</b>돈 탭 아래에 그 달 쌓일 쿠팡캐시와 연회비를 얼마나 채웠는지 나와요. 쿠팡이츠와 쿠팡플레이는 "쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)"를 골라야 비율이 맞아요. 매달 나가는 돈도 같이 계산하고, 할부와 이자는 빼요. 쿠팡 앱의 적립 예정 금액과 다르면 "적립 조건"에 그 금액을 적어 주세요. 쿠팡캐시는 통장 잔액에 더하지 않아요.</li>
+<li><b>쿠팡 와우카드</b>돈 탭 아래에 그 달 쌓일 쿠팡캐시와 이미 낸 연회비를 캐시로 얼마나 돌려받는지 나와요. 쿠팡이츠와 쿠팡플레이는 "쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)"를 골라야 비율이 맞아요. 매달 나가는 돈도 같이 계산하고, 할부와 이자는 빼요. 쿠팡 앱의 적립 예정 금액과 다르면 "적립 조건"에 그 금액을 적어 주세요. 쿠팡캐시는 통장 잔액에 더하지 않아요.</li>
 <li><b>통장 잔액</b>적은 지출과 수입, 월급, 교통비, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
 <li><b>장기</b>집 사는 순서는 "내 집 계획" 표에 모아 뒀어요. 연봉이나 상승률, 가정한 값을 고치면 뒤의 해와 집 계획이 모두 다시 계산돼요.</li>
 <li><b>프로젝트</b>한 일을 적으면 수업이 있는 주에는 그 주차에, 아니면 기록에 들어가요. 기록은 단추를 누르면 그 프로젝트 것만 나와요. PDF로 정리하려면 "AI에게 줄 글"을 복사해서 써요.</li>
@@ -658,9 +658,9 @@ views.push(()=>{if($('money').hidden)return;const W=wowSet(),L=wowList(M).sort((
   $('wwd').textContent=R!=null?`쿠팡 앱에 나온 금액이에요 · 적은 지출로 계산하면 약 ${won(t)}`:L.length?[am('c')&&`쿠팡에서 ${won(am('c'))}의 ${W.r1}%`,am('o')&&`다른 곳에서 ${won(am('o'))}의 ${W.r2}%`].filter(Boolean).join(' · ')+(raw>W.cap?` · 쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요`:''):'이 달에 와우카드로 산 것이 없어요.';
   /* 연회비 : 지출에 적은 "쿠팡(연회비)" 중 보고 있는 날보다 앞의 마지막 것. 그 달부터 다음 연회비 전달까지 쌓인 캐시로 채운다. 첫 연회비는 카드를 만든 뒤에 청구되니 그 전에 산 것도 센다 */
   const V=M===ym(today())?today():M+'-'+last(M),E=items('expenses'),fees=E.filter(isFee).sort((a,b)=>a.date<b.date?-1:1),f=fees.filter(x=>x.date<=V).at(-1),nx=fees.find(x=>x.date>V);$('wwf').hidden=!f;
-  if(f){let got=0;for(let m=f===fees[0]?E.map(x=>ym(buyOn(x))).reduce((p,q)=>q<p?q:p):ym(f.date);m<=ym(V);m=addM(m,1))got+=wowReal(m)??wowSum(m,V);const left=f.amount-got,b=$('wwb');$('wwt').textContent=left>0?`연회비 ${won(f.amount)} 중 ${won(got)}을 채웠어요`:`연회비 ${won(f.amount)}을 다 채우고 ${won(-left)} 남았어요`;
+  if(f){let got=0;for(let m=f===fees[0]?E.map(x=>ym(buyOn(x))).reduce((p,q)=>q<p?q:p):ym(f.date);m<=ym(V);m=addM(m,1))got+=wowReal(m)??wowSum(m,V);const left=f.amount-got,b=$('wwb');$('wwt').textContent=left>0?`이미 낸 연회비 ${won(f.amount)} 중 ${won(got)}을 캐시로 돌려받아요`:`이미 낸 연회비 ${won(f.amount)}을 캐시로 다 돌려받고 ${won(-left)} 더 받아요`;
     b.firstElementChild.style.width=Math.min(100,got/f.amount*100)+'%';b.setAttribute('aria-label',`연회비의 ${Math.min(100,Math.floor(got/f.amount*100))}%`);
-    $('wwu').textContent=`${f.date.slice(2,4)}년 ${md(f.date)}에 낸 연회비예요.${left>0&&W.r1>0?` 쿠팡에서 ${won(Math.ceil(left/W.r1)*100)} 더 쓰면 채워져요. 채우려고 더 사면 손해예요.`:''}${nx?` 다음 연회비는 ${nx.date.slice(2,4)}년 ${md(nx.date)}이에요.`:''}`}
+    $('wwu').textContent=`${f.date.slice(2,4)}년 ${md(f.date)}에 냈고, 통장에서 또 빠지지 않아요.${left>0&&W.r1>0?` 쿠팡에서 ${won(Math.ceil(left/W.r1)*100)} 더 쓰면 본전이에요. 본전을 찾으려고 더 사면 손해예요.`:''}${nx?` 다음 연회비는 ${nx.date.slice(2,4)}년 ${md(nx.date)}이에요.`:''}`}
   $('wwl').innerHTML=L.map(x=>`<li><div>${esc(x.item)}<span class="s">${md(x.on)} · ${won(x.amount)}${payOf(x)==='o'?' · 다른 곳':''}${x.fx?' · 매달':''}</span></div><span class="num">+${won(wowOf(x))}</span><button class="t" data-ed="${x.fx?`fix:${esc(x.fx)}`:`mv:${x.doc}/${esc(x.id)}`}" aria-label="${esc(x.item)} 고치기">고치기</button></li>`).join('');
   const a=num($('wx1').value),o=num($('wx2').value),c=Math.min(W.cap,wowOf({w:'c',amount:a})),d=wowOf({w:'o',amount:o});$('wxr').textContent=a||o?`쿠팡캐시가 약 ${won(c+d)} 쌓여요`:'';$('wxs').textContent=a&&c===W.cap?`쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요.`:''});
 $('wx1').oninput=$('wx2').oninput=()=>redraw();
