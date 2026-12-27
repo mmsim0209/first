@@ -83,7 +83,7 @@ window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename
 .now{background:var(--mint);padding:clamp(18px,3vw,40px) max(16px,3.4vw)}
 .now h1{font-size:17px}.now .big{font-size:clamp(38px,6vw,70px);line-height:1.05;margin:4px 0 0}
 .now form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.w{grid-column:1/-1}
-.now label,.now .s{color:var(--ink)}
+.now label,.now .s{color:var(--ink)}.now .fold>summary{border-color:var(--ink)}.now .fold+.fold>summary{border-top:0}
 .sc{overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;scrollbar-width:thin;border-block:1.5px solid var(--ink);padding-right:8px}
 [data-past]{align-self:flex-start;margin-left:-7px}[data-past][hidden]{display:none}.stb{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;max-width:440px;margin:10px 0 14px}.stb button{border:0;border-radius:0;padding:0 4px;font-size:15px;font-weight:500;white-space:nowrap}.stb button+button{border-left:1px solid var(--line)}.stb button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}.tg{font-style:normal;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;margin-left:4px;white-space:nowrap;border:1.5px solid var(--line);color:var(--soft)}.tg[data-s='진행 중']{background:var(--mint);border-color:var(--mint);color:var(--ink)}.tg[data-s='완료']{background:var(--on);border-color:var(--on);color:var(--onink)}
 .one{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin:10px 0 4px;max-width:420px}.one[hidden]{display:none}.one button{padding:0}.one button:disabled{opacity:.35}
@@ -192,7 +192,7 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
   <div class="now"><h1 class="big2" id="sh">오늘 할 일</h1>
     <div class="day" id="sym"><select id="syy" aria-label="연도"></select><select id="smm" aria-label="월"></select><select id="sd" aria-label="일"></select></div>
     <div class="day"><button id="sp" aria-label="전날">‹</button><button id="sx" aria-label="다음 날">›</button><button id="s0">오늘</button></div>
-    <p class="s" id="si" style="margin-top:8px"></p><p class="s" id="sx1" style="margin-top:4px"></p><ul id="sl"></ul>
+    <p class="s" id="si" style="margin-top:8px"></p><p class="s" id="sx1" style="margin-top:4px"></p><ul id="sl"></ul><details class="fold" id="slz" data-fold hidden><summary><div><b id="slt"></b><span class="s" id="slu"></span></div></summary><ul id="sll" aria-label="밀린 것 목록"></ul></details><details class="fold" id="sdz" data-fold hidden><summary><div><b id="sdt"></b><span class="s" id="sdu"></span></div></summary><ul id="sdl" aria-label="다 한 것 목록"></ul></details>
     <form id="sf"><label class="w">할 일 추가<input id="sn" data-keep maxlength="300"></label><label>과목<select id="ss"></select></label><button style="align-self:end">추가</button></form></div>
   <div class="fut"><div class="hd"><h2>시험까지</h2><button data-ed="exam:">+ 추가</button></div><p class="s" id="exn"></p><button class="t" id="exp" data-past="ex" hidden></button><div class="dd sc" id="ex" tabindex="0" role="region" aria-label="시험까지 남은 날 목록" style="max-height:236px;margin:8px 0 26px"></div><h2>단계별 진행률</h2><p class="s" id="stn"></p><button class="t" id="stgp" data-past="stg" hidden></button><ul id="stg" class="rows sc" tabindex="0" aria-label="단계별 진행률 목록" style="max-height:286px;margin-top:8px"></ul></div>
 </section>
@@ -317,7 +317,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>지출과 수입 나눠 보기</b>돈 탭의 "들어오고 나간 돈"을 펼치면 지출은 빨간색, 수입은 초록색이에요. 단추를 누르면 한쪽만 보여요.</li>
 <li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
 <li><b>늘 이번 달</b>껐다 켜거나 새로고침하면 늘 이번 달과 오늘이 먼저 보여요. 폰에서 1분 넘게 내려 뒀다가 다시 열어도 그래요. 적던 것이 있으면 지워지지 않게 그대로 둬요.</li>
-<li><b>접어 둔 목록</b>돈 탭의 통장 내역, 들어오고 나간 돈, 매달 나가는 돈, 쿠팡 와우카드, 근무 기간과 시급, 공휴일, 주5일 비교의 달마다 잔액, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요. 매달 내는 할부는 산 달부터 "나중에 갚을 돈"에 남은 금액이 나와요.</li>
+<li><b>접어 둔 목록</b>공부 탭의 밀린 것과 다 한 것, 돈 탭의 통장 내역, 들어오고 나간 돈, 매달 나가는 돈, 쿠팡 와우카드, 근무 기간과 시급, 공휴일, 주5일 비교의 달마다 잔액, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요. 매달 내는 할부는 산 달부터 "나중에 갚을 돈"에 남은 금액이 나와요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 단추를 누르면 나와요.</li>
 <li><b>과목</b>과목 단추를 누르면 그 과목만 나오고, 다시 누르면 닫혀요. 모두 보려면 "전체"를 눌러요. 고른 것은 이 기기에서 기억해요.</li>
 <li><b>잘못 지웠을 때</b>화면 아래에 나오는 "되돌리기"를 누르면 그대로 돌아와요.</li>
@@ -800,7 +800,10 @@ views.push(()=>{if($('study').hidden)return;const now=today(),P=S.plan||{exams:[
   {const m=ym(T),e=$('sd');if(e.dataset.v!==m){e.dataset.v=m;e.innerHTML=Array.from({length:last(m)},(_,i)=>`<option value="${m}-${p2(i+1)}">${i+1}일 (${wd(m+'-'+p2(i+1))})</option>`).join('')}e.value=T}$('si').textContent=[D[T]?.s,D[T]?.y,D[T]?.m].filter(Boolean).join(' · ');
   {const e=P.exams.filter(e=>e.d>=T).sort((a,b)=>a.d<b.d?-1:1)[0],n=e&&dayGap(T,e.d),i=e&&subInfo().find(x=>x.end&&(examName(e.n)===x.s||examName(e.n).startsWith(x.s+' ')||x.s.startsWith(examName(e.n).split(' ')[0])));
     $('sx1').textContent=!e?'':(n?`다음 시험은 ${examName(e.n)}, ${T===now?'':'이날부터 '}${n}일 남았어요.`:`${examName(e.n)} 시험 날이에요.`)+(i?.a>T?` 공부는 ${ymdk(i.a)}부터 시작해요.`:'')}
-  $('sl').innerHTML=mine.map(x=>row(x)).join('')+(late.length?`<li class="s"><b>밀린 것 ${late.length}개</b></li>`+late.map(x=>row(x,1)).join(''):'');
+  /* 남은 것만 바로 보이고, 밀린 것과 다 한 것은 접어 둔다. 과목마다 몇 개인지는 접어도 보인다 */
+  const did=mine.filter(x=>x.d==='Y'),cntS=L=>{const c={};L.forEach(x=>{const k=x.s||'기타';c[k]=(c[k]||0)+1});return Object.entries(c).map(([k,n])=>`${k} ${n}개`).join(' · ')};$('sl').innerHTML=mine.filter(x=>x.d!=='Y').map(x=>row(x)).join('');
+  $('slz').hidden=!late.length;$('slt').textContent=`밀린 것 ${late.length}개`;$('slu').textContent=late.length?`${md(late[0].date)}부터 · ${cntS(late)}`:'';$('sll').innerHTML=late.map(x=>row(x,1)).join('');
+  $('sdz').hidden=!did.length;$('sdt').textContent=`다 한 것 ${did.length}개`;$('sdu').textContent=cntS(did);$('sdl').innerHTML=did.map(x=>row(x)).join('');
   {const n=P.exams.filter(e=>e.d<now).length;pastBtn('ex',n);if(!n)past.ex=0}$('ex').innerHTML=P.exams.map((e,i)=>({...e,i})).filter(e=>past.ex||e.d>=now).sort((a,b)=>a.d<b.d?-1:1).map(e=>{const n=dayGap(now,e.d);return `<div><span class="num">${n>0?'D-'+n:n?'끝남':'오늘'}</span><span class="s">${esc(e.n)} ${ymdk(e.d)}</span>${act('exam',e.i,e.n)}</div>`}).join('')||'<p class="s">남은 시험이 없어요.</p>';
   const st={};for(const d of Object.keys(D).sort()){const s=st[D[d].s]??={n:0,y:0,a:d,z:d};s.z=d;tasks(d).forEach(x=>{if(x.d){s.n++;if(x.d==='Y')s.y++}})}
   const SE=Object.entries(st).filter(([,s])=>past.stg||s.z>=now);pastBtn('stg',Object.values(st).filter(s=>s.z<now).length);$('stg').innerHTML=SE.map(([k,s])=>`<li><div>${esc(k)} <span class="s" style="display:inline">${ymdk(s.a)} ~ ${s.a.slice(0,4)===s.z.slice(0,4)?md(s.z):ymdk(s.z,1)}</span><div class="bar"><i style="width:${s.n?s.y/s.n*100:0}%"></i></div></div><span class="num">${s.y}/${s.n}</span></li>`).join('');
@@ -828,7 +831,7 @@ views.push(()=>{if($('study').hidden)return;const now=today(),P=S.plan||{exams:[
   {const e=$('td'),go=L+PK.td.v,i=tv.findIndex(x=>x.d!=='Y'),c=!$('tdh').checked&&e.children[i];if(e.clientHeight&&e.dataset.go!==go){e.dataset.go=go;e.scrollTop=0;if(c)e.scrollTop=c.getBoundingClientRect().top-e.getBoundingClientRect().top-2}}
 });
 const flip=(d,k,v)=>put('days',{i:{[d]:{t:{[k]:{d:v}}}}}).catch(()=>{});
-$('sl').onclick=e=>{const c=e.target.dataset.c;if(c){const[d,i]=c.split('/');flip(d,i,e.target.checked?'Y':'N')}};
+$('sl').onclick=$('sll').onclick=$('sdl').onclick=e=>{const c=e.target.dataset.c;if(c){const[d,i]=c.split('/');flip(d,i,e.target.checked?'Y':'N')}};
 RM.task=r=>{const[d,i]=r.split('/');return drop(S.days.i[d].t[i].t,['days',{i:{[d]:{t:{[i]:null}}}}])};
 ED.task=r=>{const[d,i]=r.split('/'),x=S.days.i[d].t[i];openDlg('할 일 고치기',area('ta','할 일',x.t,'maxlength="400" required')+`<div class="r">${inp('tb','날짜',d,'type="date" required')}${inp('tc','과목',x.s,'list="tcl" maxlength="30"')}</div>`+dl1('tcl',subsOn(d)),async()=>{const t=val1('ta'),n=$('tb').value,s=val1('tc')||x.s;if(!t||!n)return'할 일과 날짜를 적어 주세요.';
     if(n===d)await put('days',{i:{[d]:{t:{[i]:{t,s}}}}});else await put('days',{i:{[d]:{t:{[i]:null}},[n]:{...(S.days.i[n]?{}:{s:'추가',y:'',m:''}),t:{[S.days.i[n]?.t?.[i]?newId():i]:{...x,t,s}}}}})},()=>RM.task(r))};
