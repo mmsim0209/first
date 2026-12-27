@@ -322,7 +322,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>분류와 과목 목록</b>고르는 칸에서 맨 아래 "목록 고치기"를 누르면 이름을 바꾸거나 새로 넣을 수 있어요.</li>
 <li><b>페이머니</b>통장 잔액 옆에 따로 보이고, 둘을 더한 금액도 같이 나와요. 달을 넘기면 그 달 말 금액이 나와요. 교통비 환급금은 학교 가는 날을 세어 예상해요. 실제 교통비는 "+ 교통비"에 적고, 환급금이 들어오면 "들어왔어요"를 눌러요. 페이머니로 쓴 돈은 "고치기"에서 줄여요.</li>
 <li><b>낸 방법</b>지출은 저절로 와우카드로, 교통비는 국민 체크카드로 표시돼요. 계좌로 준 것만 "무엇으로 냈나요?"에서 계좌이체를 골라요. 이미 적은 지출은 "고치기"에서 바꿔요. "들어오고 나간 돈"을 펼치면 줄마다 표시되고, 낸 방법별 합계도 나와요.</li>
-<li><b>쿠팡 와우카드</b>돈 탭 아래에 그 달 쌓일 쿠팡캐시와 연회비를 얼마나 채웠는지 나와요. 쿠팡이츠와 쿠팡플레이는 "쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)"를 골라야 비율이 맞아요. 쿠팡캐시는 통장 잔액에 더하지 않아요.</li>
+<li><b>쿠팡 와우카드</b>돈 탭 아래에 그 달 쌓일 쿠팡캐시와 연회비를 얼마나 채웠는지 나와요. 쿠팡이츠와 쿠팡플레이는 "쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)"를 골라야 비율이 맞아요. 매달 나가는 돈도 같이 계산하고, 할부와 이자는 빼요. 쿠팡 앱의 적립 예정 금액과 다르면 "적립 조건"에 그 금액을 적어 주세요. 쿠팡캐시는 통장 잔액에 더하지 않아요.</li>
 <li><b>통장 잔액</b>적은 지출과 수입, 월급, 교통비, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
 <li><b>장기</b>집 사는 순서는 "내 집 계획" 표에 모아 뒀어요. 연봉이나 상승률, 가정한 값을 고치면 뒤의 해와 집 계획이 모두 다시 계산돼요.</li>
 <li><b>프로젝트</b>한 일을 적으면 수업이 있는 주에는 그 주차에, 아니면 기록에 들어가요. 기록은 단추를 누르면 그 프로젝트 것만 나와요. PDF로 정리하려면 "AI에게 줄 글"을 복사해서 써요.</li>
@@ -437,13 +437,15 @@ const RULES=[['자격증',['응시료','정처기','리눅스','ADsP','토익','
 /* 낸 방법 : 'a' 계좌이체, 'k' 국민 체크카드, 'c'와 'o'는 쿠팡 와우카드. 고른 것만 지출에 w로 적어 두고, 안 고르면 교통비는 체크카드, 나머지는 와우카드로 본다 */
 const PAYW={a:'계좌이체',k:'국민 체크카드',c:'와우카드',o:'와우카드'},payOf=x=>x.w||(x.cat==='교통비'||x.item==='교통비'?'k':/쿠팡/.test(x.item)?'c':'o'),isWow=x=>'co'.includes(payOf(x));
 /* 카드로 내도 캐시가 안 쌓이는 것 */
-const noCash=x=>/연회비|등록금|계절학기|상품권|이자|세금|수수료/.test(x.item||'');
+const noCash=x=>/연회비|등록금|계절학기|상품권|이자|할부|세금|수수료/.test(x.item||'');
 /* 쿠팡 와우카드 : 'c'는 쿠팡에서, 'o'는 다른 곳에서 쓴 것. 비율(%)과 한 달 한도는 store/plan의 wow에서 고친다 */
-const wowSet=()=>({r1:2,r2:.2,cap:20000,...Object.fromEntries(Object.entries(S.plan?.wow||{}).filter(x=>x[1]!=null))}),wowOf=x=>noCash(x)?0:Math.floor(x.amount*(payOf(x)==='c'?wowSet().r1:wowSet().r2)/100+1e-6);
+const wowSet=()=>({r1:2,r2:.2,cap:20000,...Object.fromEntries(Object.entries(S.plan?.wow||{}).filter(x=>x[1]!=null&&x[0]!=='real'))}),wowOf=x=>noCash(x)?0:Math.floor(x.amount*(payOf(x)==='c'?wowSet().r1:wowSet().r2)/100+1e-6);
 /* 산 날 : 카드로 산 것은 메모에 "12/23 결제"처럼 적혀 있고 날짜는 돈이 빠지는 날이다. 캐시는 산 날의 달에 쌓인다 */
 const buyOn=x=>{const m=/^(\d+)\/(\d+) 결제/.exec(x.memo||'');if(!m)return x.date;const y=+x.date.slice(0,4),d=`${p2(+m[1])}-${p2(+m[2])}`;return(y-(d>x.date.slice(5)?1:0))+'-'+d};
-/* 지출 목록에서 쌓일 캐시. 쿠팡에서 쌓이는 것은 달마다 한도까지만 */
-const wowSum=L=>{const by={};let o=0;for(const x of L){if(payOf(x)==='c'){const m=ym(buyOn(x));by[m]=(by[m]||0)+wowOf(x)}else if(isWow(x))o+=wowOf(x)}const c=Object.values(by).reduce((t,v)=>t+Math.min(v,wowSet().cap),0);return{c,o,sum:c+o}};
+/* 그 달에 와우카드로 산 것 : 지출과 매달 나가는 돈. d까지만 */
+const wowList=(m,d='9')=>[...items('expenses').filter(x=>isWow(x)&&!noCash(x)&&ym(buyOn(x))===m).map(x=>({...x,on:buyOn(x)})),...items('fixed').flatMap(f=>outDays(f,m).map(on=>({item:f.name,amount:f.amount,on,fx:f.id}))).filter(x=>isWow(x)&&!noCash(x))].filter(x=>x.on<=d);
+/* 그 달에 쌓일 캐시. 쿠팡에서 쌓이는 것은 한 달 한도까지만. real은 쿠팡 앱에 나온 금액을 직접 적은 것이고, 있으면 그 금액을 쓴다 */
+const wowReal=m=>S.plan?.wow?.real?.[m],wowSum=(m,d)=>{let c=0,o=0;for(const x of wowList(m,d))payOf(x)==='c'?c+=wowOf(x):o+=wowOf(x);return Math.min(c,wowSet().cap)+o};
 const isFee=x=>/연회비/.test(x.item)&&/쿠팡|와우/.test(x.item);
 const guess=n=>RULES.find(r=>r[1].some(w=>n.includes(w)))?.[0]||'기타';
 /* 그 날짜의 근무 기간. 요일(wd)을 정해 둔 기간이 먼저이고, 없으면 그 날짜를 감싸는 보통 기간 */
@@ -651,19 +653,19 @@ document.querySelectorAll('[name=fqv]').forEach(e=>e.onchange=()=>{J.v=e.value;t
 $('fqw').onchange=()=>{const n=num($('fqw').value);J.w=n?n.toLocaleString():'';$('fqw').value=J.w;try{localStorage.setItem(KJ+'w',J.w)}catch{}redraw()};
 $('fqx').onchange=()=>{J.x=$('fqx').value;try{localStorage.setItem(KJ+'x',J.x)}catch{}redraw()}}
 /* 쿠팡 와우카드 : 고른 달에 쌓일 캐시와, 연회비를 얼마나 채웠는지 */
-views.push(()=>{if($('money').hidden)return;const W=wowSet(),E=items('expenses'),L=E.filter(x=>isWow(x)&&!noCash(x)&&ym(buyOn(x))===M).sort((a,b)=>buyOn(a)<buyOn(b)?1:-1),t=wowSum(L),raw=L.filter(x=>payOf(x)==='c').reduce((q,x)=>q+wowOf(x),0),am=k=>L.filter(x=>payOf(x)===k).reduce((q,x)=>q+x.amount,0);
-  $('wwm').textContent=`${+M.slice(5)}월에 산 것으로 쌓일 쿠팡캐시`;$('wwn').textContent=(L.length?'약 ':'')+won(t.sum);
-  $('wwd').textContent=L.length?[am('c')&&`쿠팡에서 ${won(am('c'))}의 ${W.r1}%`,am('o')&&`다른 곳에서 ${won(am('o'))}의 ${W.r2}%`].filter(Boolean).join(' · ')+(raw>W.cap?` · 쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요`:''):'이 달에 와우카드로 산 것이 없어요.';
-  /* 연회비 : 지출에 적은 "쿠팡(연회비)" 중 보고 있는 날보다 앞의 마지막 것부터 다음 연회비 전까지 */
-  const V=M===ym(today())?today():M+'-'+last(M),fees=E.filter(isFee).sort((a,b)=>a.date<b.date?-1:1),f=fees.filter(x=>x.date<=V).at(-1),nx=fees.find(x=>x.date>V);$('wwf').hidden=!f;
-  if(f){const from=f===fees[0]?'':f.date,got=wowSum(E.filter(x=>isWow(x)&&buyOn(x)>=from&&buyOn(x)<=V)).sum,left=f.amount-got,b=$('wwb');$('wwt').textContent=left>0?`연회비 ${won(f.amount)} 중 ${won(got)}을 채웠어요`:`연회비 ${won(f.amount)}을 다 채우고 ${won(-left)} 남았어요`;
+views.push(()=>{if($('money').hidden)return;const W=wowSet(),L=wowList(M).sort((a,b)=>a.on<b.on?1:-1),R=wowReal(M),t=wowSum(M),raw=L.filter(x=>payOf(x)==='c').reduce((q,x)=>q+wowOf(x),0),am=k=>L.filter(x=>payOf(x)===k).reduce((q,x)=>q+x.amount,0);
+  $('wwm').textContent=`${+M.slice(5)}월에 산 것으로 쌓일 쿠팡캐시`;$('wwn').textContent=R!=null?won(R):(L.length?'약 ':'')+won(t);
+  $('wwd').textContent=R!=null?`쿠팡 앱에 나온 금액이에요 · 적은 지출로 계산하면 약 ${won(t)}`:L.length?[am('c')&&`쿠팡에서 ${won(am('c'))}의 ${W.r1}%`,am('o')&&`다른 곳에서 ${won(am('o'))}의 ${W.r2}%`].filter(Boolean).join(' · ')+(raw>W.cap?` · 쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요`:''):'이 달에 와우카드로 산 것이 없어요.';
+  /* 연회비 : 지출에 적은 "쿠팡(연회비)" 중 보고 있는 날보다 앞의 마지막 것. 그 달부터 다음 연회비 전달까지 쌓인 캐시로 채운다. 첫 연회비는 카드를 만든 뒤에 청구되니 그 전에 산 것도 센다 */
+  const V=M===ym(today())?today():M+'-'+last(M),E=items('expenses'),fees=E.filter(isFee).sort((a,b)=>a.date<b.date?-1:1),f=fees.filter(x=>x.date<=V).at(-1),nx=fees.find(x=>x.date>V);$('wwf').hidden=!f;
+  if(f){let got=0;for(let m=f===fees[0]?E.map(x=>ym(buyOn(x))).reduce((p,q)=>q<p?q:p):ym(f.date);m<=ym(V);m=addM(m,1))got+=wowReal(m)??wowSum(m,V);const left=f.amount-got,b=$('wwb');$('wwt').textContent=left>0?`연회비 ${won(f.amount)} 중 ${won(got)}을 채웠어요`:`연회비 ${won(f.amount)}을 다 채우고 ${won(-left)} 남았어요`;
     b.firstElementChild.style.width=Math.min(100,got/f.amount*100)+'%';b.setAttribute('aria-label',`연회비의 ${Math.min(100,Math.floor(got/f.amount*100))}%`);
     $('wwu').textContent=`${f.date.slice(2,4)}년 ${md(f.date)}에 낸 연회비예요.${left>0&&W.r1>0?` 쿠팡에서 ${won(Math.ceil(left/W.r1)*100)} 더 쓰면 채워져요. 채우려고 더 사면 손해예요.`:''}${nx?` 다음 연회비는 ${nx.date.slice(2,4)}년 ${md(nx.date)}이에요.`:''}`}
-  $('wwl').innerHTML=L.map(x=>`<li><div>${esc(x.item)}<span class="s">${md(buyOn(x))} · ${won(x.amount)}${payOf(x)==='o'?' · 다른 곳':''}</span></div><span class="num">+${won(wowOf(x))}</span><button class="t" data-ed="mv:${x.doc}/${esc(x.id)}" aria-label="${esc(x.item)} 고치기">고치기</button></li>`).join('');
+  $('wwl').innerHTML=L.map(x=>`<li><div>${esc(x.item)}<span class="s">${md(x.on)} · ${won(x.amount)}${payOf(x)==='o'?' · 다른 곳':''}${x.fx?' · 매달':''}</span></div><span class="num">+${won(wowOf(x))}</span><button class="t" data-ed="${x.fx?`fix:${esc(x.fx)}`:`mv:${x.doc}/${esc(x.id)}`}" aria-label="${esc(x.item)} 고치기">고치기</button></li>`).join('');
   const a=num($('wx1').value),o=num($('wx2').value),c=Math.min(W.cap,wowOf({w:'c',amount:a})),d=wowOf({w:'o',amount:o});$('wxr').textContent=a||o?`쿠팡캐시가 약 ${won(c+d)} 쌓여요`:'';$('wxs').textContent=a&&c===W.cap?`쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요.`:''});
 $('wx1').oninput=$('wx2').oninput=()=>redraw();
-ED.wow=()=>{const W=wowSet(),n='type="number" min="0" max="20" step="0.01" inputmode="decimal" required';openDlg('와우카드 적립 조건',`<div class="r">${inp('wo1','쿠팡에서 (%)',W.r1,n)}${inp('wo2','다른 곳에서 (%)',W.r2,n)}</div>`+inp('wo3','쿠팡 적립 한 달 한도(원)',W.cap.toLocaleString(),'inputmode="numeric" required')+'<p class="s">기본은 쿠팡·쿠팡이츠·쿠팡플레이 2%, 다른 곳 0.2%예요. 추가 적립 행사를 할 때만 바꿔 주세요. 한도는 쿠팡 앱에서 확인한 금액으로 고쳐 주세요. 무이자 할부, 상품권, 등록금, 세금은 쌓이지 않으니 표시하지 마세요.</p>',
-  async()=>{const a=+$('wo1').value,b=+$('wo2').value,c=num($('wo3').value);if(!(a>=0&&a<=20&&b>=0&&b<=20)||!c)return'비율과 한도를 적어 주세요.';before=null;await put('plan',{wow:{r1:a,r2:b,cap:c}})})};
+ED.wow=()=>{const W=wowSet(),m=M,n='type="number" min="0" max="20" step="0.01" inputmode="decimal" required';openDlg('와우카드 적립 조건',`<div class="r">${inp('wo1','쿠팡에서 (%)',W.r1,n)}${inp('wo2','다른 곳에서 (%)',W.r2,n)}</div>`+inp('wo3','쿠팡 적립 한 달 한도(원)',W.cap.toLocaleString(),'inputmode="numeric" required')+inp('wo4',`${+m.slice(5)}월 적립 예정, 쿠팡 앱에 나온 금액(원) · 모르면 비움`,wowReal(m)?.toLocaleString()??'','inputmode="numeric" placeholder="예: 12,824"')+'<p class="s">기본은 쿠팡·쿠팡이츠·쿠팡플레이 2%, 다른 곳 0.2%예요. 추가 적립 행사로 더 쌓이면 바꿔 주세요. 쿠팡 앱의 적립 예정에 나온 금액을 적으면 그 달은 그 금액으로 보여요. 무이자 할부, 상품권, 등록금, 세금은 쌓이지 않으니 표시하지 마세요.</p>',
+  async()=>{const a=+$('wo1').value,b=+$('wo2').value,c=num($('wo3').value);if(!(a>=0&&a<=20&&b>=0&&b<=20)||!c)return'비율과 한도를 적어 주세요.';before=null;await put('plan',{wow:{r1:a,r2:b,cap:c,real:{[m]:/\d/.test($('wo4').value)?num($('wo4').value):null}}})})};
 /* 펼쳐 둔 목록을 이 기기에 기억한다 */
 document.querySelectorAll('[data-fold]').forEach(d=>{const k='my-manage-note:open-'+d.id;try{d.open=localStorage.getItem(k)==='1'}catch{}d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'')}catch{}})});
 $('f').onsubmit=async e=>{e.preventDefault();if(!db||!ready)return;const k=$('kI').checked?'incomes':'expenses',item=$('fn').value.trim(),amount=num($('fa').value),date=$('fd').value,memo=$('fm').value.trim();
