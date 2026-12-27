@@ -109,7 +109,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
       <label>날짜<input id="fd" data-keep type="date" required></label>
       <label id="catL">분류<select id="fc"></select></label>
       <label id="memoL">메모<input id="fm" data-keep maxlength="100"></label>
-      <label id="wowL" class="w">쿠팡 와우카드로 냈나요?<select id="fw"><option value="">아니요</option><option value="c">네, 쿠팡·쿠팡이츠·쿠팡플레이에서</option><option value="o">네, 다른 곳에서</option></select></label>
+      <label id="wowL" class="w">무엇으로 냈나요?<select id="fw"><option value="">안 적기</option><option value="a">계좌이체</option><option value="k">카드</option><option value="c">쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)</option><option value="o">쿠팡 와우카드 (다른 곳에서)</option></select></label>
       <button class="go w" id="add" disabled>적기</button>
       <button class="w" id="cancel" type="button" hidden>고치기 취소</button>
     </form>
@@ -151,7 +151,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div>
     <div class="hd"><h2>들어오고 나간 돈</h2><button id="lia">+ 추가</button></div>
-    <details class="fold" id="lid" data-fold><summary><div><b class=num id="lit"></b><span class="s" id="liu"></span></div></summary><div id="lio" class="pk" role="group" aria-label="지출과 수입 고르기"></div><ul id="li" class="lim" tabindex="0" aria-label="들어오고 나간 돈 목록"></ul></details>
+    <details class="fold" id="lid" data-fold><summary><div><b class=num id="lit"></b><span class="s" id="liu"></span></div></summary><div id="lio" class="pk" role="group" aria-label="지출과 수입 고르기"></div><p class="s" id="lip" hidden></p><ul id="li" class="lim" tabindex="0" aria-label="들어오고 나간 돈 목록"></ul></details>
     <div class="hd" style="margin-top:28px"><h2>갚을 돈</h2><button data-ed="debt:">+ 추가</button></div><p class="s" id="dbs"></p><ul id="dbl" class="lim" tabindex="0" aria-label="갚을 돈 목록"></ul><details class="fold" id="dbzd" data-fold hidden><summary><div><b id="dbzt"></b><span class="s" id="dbzu"></span></div></summary><ul id="dbz" class="lim" tabindex="0" aria-label="나중에 갚을 돈 목록"></ul></details><details class="fold" id="ltd" data-fold hidden><summary><div><b id="ltt"></b><span class="s" id="ltu"></span></div></summary><p class="s" id="lts" style="margin:10px 0 2px"></p><ul id="ltl"></ul><button class="t" data-ed="lt:">+ 대출 추가</button></details>
   </div>
   <div>
@@ -322,7 +322,8 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>잘못 지웠을 때</b>화면 아래에 나오는 "되돌리기"를 누르면 그대로 돌아와요.</li>
 <li><b>분류와 과목 목록</b>고르는 칸에서 맨 아래 "목록 고치기"를 누르면 이름을 바꾸거나 새로 넣을 수 있어요.</li>
 <li><b>페이머니</b>통장 잔액 옆에 따로 보이고, 둘을 더한 금액도 같이 나와요. 달을 넘기면 그 달 말 금액이 나와요. 교통비 환급금은 학교 가는 날을 세어 예상해요. 실제 교통비는 "+ 교통비"에 적고, 환급금이 들어오면 "들어왔어요"를 눌러요. 페이머니로 쓴 돈은 "고치기"에서 줄여요.</li>
-<li><b>쿠팡 와우카드</b>지출을 적을 때 "쿠팡 와우카드로 냈나요?"를 고르면 돈 탭 아래에 그 달 쌓일 쿠팡캐시와 연회비를 얼마나 채웠는지 나와요. 이미 적은 쿠팡 지출은 "와우카드로 샀어요"를 눌러요. 쿠팡캐시는 통장 잔액에 더하지 않아요.</li>
+<li><b>낸 방법</b>지출을 적을 때 "무엇으로 냈나요?"에서 계좌이체나 카드를 골라요. "들어오고 나간 돈"을 펼치면 줄마다 표시되고, 낸 방법별 합계도 나와요. 이미 적은 지출은 "고치기"에서 골라요.</li>
+<li><b>쿠팡 와우카드</b>"무엇으로 냈나요?"에서 쿠팡 와우카드를 고르면 돈 탭 아래에 그 달 쌓일 쿠팡캐시와 연회비를 얼마나 채웠는지 나와요. 이미 적은 쿠팡 지출은 "와우카드로 샀어요"를 눌러요. 쿠팡캐시는 통장 잔액에 더하지 않아요.</li>
 <li><b>통장 잔액</b>적은 지출과 수입, 월급, 교통비, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
 <li><b>장기</b>집 사는 순서는 "내 집 계획" 표에 모아 뒀어요. 연봉이나 상승률, 가정한 값을 고치면 뒤의 해와 집 계획이 모두 다시 계산돼요.</li>
 <li><b>프로젝트</b>한 일을 적으면 수업이 있는 주에는 그 주차에, 아니면 기록에 들어가요. 기록은 단추를 누르면 그 프로젝트 것만 나와요. PDF로 정리하려면 "AI에게 줄 글"을 복사해서 써요.</li>
@@ -434,12 +435,14 @@ async function connect(){
 /* 돈 : 근로·지출. 계산 규칙은 엑셀, SQL의 v_forecast와 같다 */
 const CATS=['폰비','대출이자','교통비','병원비','쿠팡 멤버십','약값','미용실','식비','쇼핑','선물','교육','자격증','기타'];
 const RULES=[['자격증',['응시료','정처기','리눅스','ADsP','토익','빅분기','SQLD','자격증']],['교육',['계절학기','CBT','강의','교재','인강','등록금']],['선물',['생일','선물','축의금']],['쇼핑',['쿠팡','노트북','마우스','옷','신발','네이버','무신사','다이소']],['교통비',['버스','지하철','택시','기차','교통']],['병원비',['병원','치과','안과']],['약값',['약국','약값']],['식비',['빵','찜닭','치킨','피자','커피','카페','편의점','점심','저녁','아침','밥','식당','음식','배달']]];
-/* 쿠팡 와우카드 : 지출에 w를 적어 둔다. 'c'는 쿠팡에서, 'o'는 다른 곳에서 쓴 것. 비율(%)과 한 달 한도는 store/plan의 wow에서 고친다 */
+/* 낸 방법 : 지출에 w를 적어 둔다. 'a' 계좌이체, 'k' 카드, 'c'와 'o'는 쿠팡 와우카드 */
+const PAYW={a:'계좌이체',k:'카드',c:'와우카드',o:'와우카드'},isWow=x=>x.w==='c'||x.w==='o';
+/* 쿠팡 와우카드 : 'c'는 쿠팡에서, 'o'는 다른 곳에서 쓴 것. 비율(%)과 한 달 한도는 store/plan의 wow에서 고친다 */
 const wowSet=()=>({r1:2,r2:.2,cap:20000,...Object.fromEntries(Object.entries(S.plan?.wow||{}).filter(x=>x[1]!=null))}),wowOf=x=>Math.floor(x.amount*(x.w==='c'?wowSet().r1:wowSet().r2)/100+1e-6);
 /* 산 날 : 카드로 산 것은 메모에 "12/23 결제"처럼 적혀 있고 날짜는 돈이 빠지는 날이다. 캐시는 산 날의 달에 쌓인다 */
 const buyOn=x=>{const m=/^(\d+)\/(\d+) 결제/.exec(x.memo||'');if(!m)return x.date;const y=+x.date.slice(0,4),d=`${p2(+m[1])}-${p2(+m[2])}`;return(y-(d>x.date.slice(5)?1:0))+'-'+d};
 /* 지출 목록에서 쌓일 캐시. 쿠팡에서 쌓이는 것은 달마다 한도까지만 */
-const wowSum=L=>{const by={};let o=0;for(const x of L){if(x.w==='c'){const m=ym(buyOn(x));by[m]=(by[m]||0)+wowOf(x)}else if(x.w)o+=wowOf(x)}const c=Object.values(by).reduce((t,v)=>t+Math.min(v,wowSet().cap),0);return{c,o,sum:c+o}};
+const wowSum=L=>{const by={};let o=0;for(const x of L){if(x.w==='c'){const m=ym(buyOn(x));by[m]=(by[m]||0)+wowOf(x)}else if(isWow(x))o+=wowOf(x)}const c=Object.values(by).reduce((t,v)=>t+Math.min(v,wowSet().cap),0);return{c,o,sum:c+o}};
 const isFee=x=>/연회비/.test(x.item)&&/쿠팡|와우/.test(x.item);
 const guess=n=>RULES.find(r=>r[1].some(w=>n.includes(w)))?.[0]||'기타';
 /* 그 날짜의 근무 기간. 요일(wd)을 정해 둔 기간이 먼저이고, 없으면 그 날짜를 감싸는 보통 기간 */
@@ -534,7 +537,9 @@ views.push(()=>{if($('money').hidden)return;
   {const g=k=>rows.reduce((t,x)=>t+((x.k==='incomes'||x.k==='pay')===k?x.amount:0),0);$('lit').textContent=`나간 돈 ${won(g(false))}`;$('liu').textContent=`들어온 돈 ${won(g(true))} · 모두 ${rows.length}개`}
   /* 지출은 빨간 글씨에 −, 수입은 초록 글씨에 +. 단추로 한쪽만 볼 수 있다 */
   const isO=x=>x.k!=='incomes'&&x.k!=='pay',cnt=k=>rows.filter(x=>!k||isO(x)===(k==='o')).length;$('lio').innerHTML=[['','전체'],['o','지출'],['i','수입']].map(([k,t])=>`<button type="button" data-io="${k}" aria-pressed="${k===io}">${t}<span class="num">${cnt(k)}</span></button>`).join('');
-  const late=s?.wait||[];$('li').innerHTML=rows.filter(x=>!io||isO(x)===(io==='o')).map(x=>{const q=isO(x),cl=q?'var(--red)':'var(--in)';return `<li><div>${esc(x.item)}<span class="s"><b style="color:${cl}">${q?'지출':'수입'}</b> · ${x.k==='debt'?'이 달에 갚아요':+x.date.slice(8)+'일'}${x.k==='expenses'?' · '+esc(x.cat||'기타')+(late.includes(x.id)&&x.date<=s.date?' · 통장 잔액에서 뺐어요':'')+(x.w?` · 쿠팡캐시 +${won(wowOf(x))}`:''):''}${x.k==='int'?' · 통장 잔액에 따라 저절로 계산':''}${x.k==='trip'?(S.balances?.pay?.in?.[x.m]?.u?' · 페이머니 칸에 적은 금액':` · 학교 가는 날 ${tripDays(x.m)}일 × ${won(payFare()*2)}`):''}${x.memo?' · '+esc(x.memo):''}</span></div><span class="num" style="color:${cl}">${q?'−':'+'}${won(x.amount)}</span>${x.k==='pay'||x.k==='int'?'':x.k==='trip'?`<button class="t" data-ed="trip:${x.m}" aria-label="교통비 고치기">고치기</button>`:x.k==='debt'?act('debt',x.id,x.item):act('mv',x.doc+'/'+x.id,x.item)}</li>`}).join('')||`<li class="s">이 달에 적은 ${io==='o'?'지출이':io==='i'?'수입이':'것이'} 없어요.</li>`;
+  /* 낸 방법마다 더한 금액. 하나도 안 적은 달에는 숨긴다 */
+  {const P={};rows.filter(x=>x.k==='expenses').forEach(x=>{const k=PAYW[x.w]||'안 적음';P[k]=(P[k]||0)+x.amount});const K=['계좌이체','카드','와우카드','안 적음'].filter(k=>P[k]);$('lip').hidden=io==='i'||!K.some(k=>k!=='안 적음');$('lip').textContent=K.map(k=>`${k} ${won(P[k])}`).join(' · ')}
+  const late=s?.wait||[];$('li').innerHTML=rows.filter(x=>!io||isO(x)===(io==='o')).map(x=>{const q=isO(x),cl=q?'var(--red)':'var(--in)';return `<li><div>${esc(x.item)}<span class="s"><b style="color:${cl}">${q?'지출':'수입'}</b> · ${x.k==='debt'?'이 달에 갚아요':+x.date.slice(8)+'일'}${x.k==='expenses'?' · '+esc(x.cat||'기타')+(late.includes(x.id)&&x.date<=s.date?' · 통장 잔액에서 뺐어요':'')+(PAYW[x.w]?` · ${PAYW[x.w]}${isWow(x)?`(캐시 +${won(wowOf(x))})`:''}`:''):''}${x.k==='int'?' · 통장 잔액에 따라 저절로 계산':''}${x.k==='trip'?(S.balances?.pay?.in?.[x.m]?.u?' · 페이머니 칸에 적은 금액':` · 학교 가는 날 ${tripDays(x.m)}일 × ${won(payFare()*2)}`):''}${x.memo?' · '+esc(x.memo):''}</span></div><span class="num" style="color:${cl}">${q?'−':'+'}${won(x.amount)}</span>${x.k==='pay'||x.k==='int'?'':x.k==='trip'?`<button class="t" data-ed="trip:${x.m}" aria-label="교통비 고치기">고치기</button>`:x.k==='debt'?act('debt',x.id,x.item):act('mv',x.doc+'/'+x.id,x.item)}</li>`}).join('')||`<li class="s">이 달에 적은 ${io==='o'?'지출이':io==='i'?'수입이':'것이'} 없어요.</li>`;
   const w=work(M),days=S.shifts?.i?.[M]||{},H=S.work?.holidays||{},[Y,A]=M.split('-').map(Number);
   $('ct').textContent=`근무 ${w.n}일${w.x?`, 결근 ${w.x}일`:''}`;$('cs').textContent=w.n?`${w.h}시간, ${won(w.pay)} · ${+addM(M,1).slice(5)}월 15일에 들어와요 (세금 떼기 전)${work(M,!O).pay!==w.pay?`. ${O?'교외':'교내'}면 ${won(work(M,!O).pay)}이에요`:''}`:'이 달에는 근무가 없어요.';
   let h=[...'일월화수목금토'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(new Date(Y,A-1,1).getDay());
@@ -645,12 +650,12 @@ document.querySelectorAll('[name=fqv]').forEach(e=>e.onchange=()=>{J.v=e.value;t
 $('fqw').onchange=()=>{const n=num($('fqw').value);J.w=n?n.toLocaleString():'';$('fqw').value=J.w;try{localStorage.setItem(KJ+'w',J.w)}catch{}redraw()};
 $('fqx').onchange=()=>{J.x=$('fqx').value;try{localStorage.setItem(KJ+'x',J.x)}catch{}redraw()}}
 /* 쿠팡 와우카드 : 고른 달에 쌓일 캐시와, 연회비를 얼마나 채웠는지 */
-views.push(()=>{if($('money').hidden)return;const W=wowSet(),E=items('expenses'),L=E.filter(x=>x.w&&ym(buyOn(x))===M).sort((a,b)=>buyOn(a)<buyOn(b)?1:-1),t=wowSum(L),raw=L.filter(x=>x.w==='c').reduce((q,x)=>q+wowOf(x),0),am=k=>L.filter(x=>x.w===k).reduce((q,x)=>q+x.amount,0);
+views.push(()=>{if($('money').hidden)return;const W=wowSet(),E=items('expenses'),L=E.filter(x=>isWow(x)&&ym(buyOn(x))===M).sort((a,b)=>buyOn(a)<buyOn(b)?1:-1),t=wowSum(L),raw=L.filter(x=>x.w==='c').reduce((q,x)=>q+wowOf(x),0),am=k=>L.filter(x=>x.w===k).reduce((q,x)=>q+x.amount,0);
   $('wwm').textContent=`${+M.slice(5)}월에 산 것으로 쌓일 쿠팡캐시`;$('wwn').textContent=(L.length?'약 ':'')+won(t.sum);
-  $('wwd').textContent=L.length?[am('c')&&`쿠팡에서 ${won(am('c'))}의 ${W.r1}%`,am('o')&&`다른 곳에서 ${won(am('o'))}의 ${W.r2}%`].filter(Boolean).join(' · ')+(raw>W.cap?` · 쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요`:''):'위에서 지출을 적을 때 "쿠팡 와우카드로 냈나요?"를 고르면 여기에 나와요.';
+  $('wwd').textContent=L.length?[am('c')&&`쿠팡에서 ${won(am('c'))}의 ${W.r1}%`,am('o')&&`다른 곳에서 ${won(am('o'))}의 ${W.r2}%`].filter(Boolean).join(' · ')+(raw>W.cap?` · 쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요`:''):'위에서 지출을 적을 때 "무엇으로 냈나요?"에서 쿠팡 와우카드를 고르면 여기에 나와요.';
   /* 연회비 : 지출에 적은 "쿠팡(연회비)" 중 보고 있는 날보다 앞의 마지막 것부터 다음 연회비 전까지 */
   const V=M===ym(today())?today():M+'-'+last(M),fees=E.filter(isFee).sort((a,b)=>a.date<b.date?-1:1),f=fees.filter(x=>x.date<=V).at(-1),nx=fees.find(x=>x.date>V);$('wwf').hidden=!f;
-  if(f){const got=wowSum(E.filter(x=>x.w&&buyOn(x)>=f.date&&buyOn(x)<=V)).sum,left=f.amount-got,b=$('wwb');$('wwt').textContent=left>0?`연회비 ${won(f.amount)} 중 ${won(got)}을 채웠어요`:`연회비 ${won(f.amount)}을 다 채우고 ${won(-left)} 남았어요`;
+  if(f){const from=f===fees[0]?'':f.date,got=wowSum(E.filter(x=>isWow(x)&&buyOn(x)>=from&&buyOn(x)<=V)).sum,left=f.amount-got,b=$('wwb');$('wwt').textContent=left>0?`연회비 ${won(f.amount)} 중 ${won(got)}을 채웠어요`:`연회비 ${won(f.amount)}을 다 채우고 ${won(-left)} 남았어요`;
     b.firstElementChild.style.width=Math.min(100,got/f.amount*100)+'%';b.setAttribute('aria-label',`연회비의 ${Math.min(100,Math.floor(got/f.amount*100))}%`);
     $('wwu').textContent=`${f.date.slice(2,4)}년 ${md(f.date)}에 낸 연회비예요.${left>0&&W.r1>0?` 쿠팡에서 ${won(Math.ceil(left/W.r1)*100)} 더 쓰면 채워져요. 채우려고 더 사면 손해예요.`:''}${nx?` 다음 연회비는 ${nx.date.slice(2,4)}년 ${md(nx.date)}이에요.`:''}`}
   $('wwl').innerHTML=L.map(x=>`<li><div>${esc(x.item)}<span class="s">${md(buyOn(x))} · ${won(x.amount)}${x.w==='o'?' · 다른 곳':''}</span></div><span class="num">+${won(wowOf(x))}</span><button class="t" data-ed="wwx:${x.doc}/${esc(x.id)}" aria-label="${esc(x.item)} 와우카드 표시 빼기">빼기</button></li>`).join('');
@@ -670,7 +675,7 @@ $('f').onsubmit=async e=>{e.preventDefault();if(!db||!ready)return;const k=$('kI
   /* 적으면 날짜와 상관없이 통장에서 빠지고 들어온다. 통장 잔액 날짜보다 앞이면 wait에 넣어 그 잔액에서 뺀다 */
   if(old1&&!(s0.wait||[]).includes(id))jobs.push(put('balances',{i:{[s0.date]:{wait:[...(s0.wait||[]),id]}}}));if(was&&was.doc!==doc)jobs.push(put(was.doc,{i:{[id]:null}}));
   before=B.map(x=>x.bal);
-  try{await Promise.all(jobs);$('msg').textContent=`${item} ${won(amount)}을 ${was?'고쳤어요':'적었어요'}.`+(body.w?` 쿠팡캐시는 약 ${won(wowOf(body))} 쌓여요.`:'')+(()=>{const T=today(),v=date<=T?live():live(ym(date)+'-'+last(ym(date)));return !v?'':date<=T?` 지금 통장 잔액은 ${won(v.bal)}이에요.`:` ${lab(ym(date))} 말 통장 잔액은 ${won(v.bal)}이 돼요.`})();
+  try{await Promise.all(jobs);$('msg').textContent=`${item} ${won(amount)}을 ${was?'고쳤어요':'적었어요'}.`+(isWow(body)?` 쿠팡캐시는 약 ${won(wowOf(body))} 쌓여요.`:'')+(()=>{const T=today(),v=date<=T?live():live(ym(date)+'-'+last(ym(date)));return !v?'':date<=T?` 지금 통장 잔액은 ${won(v.bal)}이에요.`:` ${lab(ym(date))} 말 통장 잔액은 ${won(v.bal)}이 돼요.`})();
     if(old1){const b=document.createElement('button');b.type='button';b.textContent=k==='expenses'?'이미 빠져 있던 돈이면 누르기':'이미 들어와 있던 돈이면 누르기';b.style.marginTop='8px';b.onclick=async()=>{await put('balances',{i:{[s0.date]:{wait:(S.balances.i[s0.date].wait||[]).filter(x=>x!==id)}}});$('msg').textContent='통장 잔액에서는 다시 빼지 않을게요. 기록은 남아 있어요.'};$('msg').append(document.createElement('br'),b)}
     M=ym(date);clear()}catch{$('msg').textContent='저장하지 못했어요. 적은 내용은 그대로 있으니 다시 눌러 주세요.'}finally{$('add').disabled=false;redraw()}};
 function clear(){edit=null;$('add').textContent='적기';$('cancel').hidden=true;$('fn').value=$('fa').value=$('fm').value='';$('fc').value=$('fw').value=''}
