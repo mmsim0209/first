@@ -116,9 +116,9 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
   <div class="fut"><h2 id="wjc"></h2><p class="s" id="wjd"></p><svg id="wch" class="ch" role="img" aria-label="해마다 모은 돈 그래프"></svg></div>
 </section>
 <section class="cols" id="wjg" style="border-top:1.5px solid var(--ink)">
-  <div><div class="hd"><h2>한 달 돈</h2><button id="wje" type="button">고치기</button></div><ul id="wj1"></ul></div>
-  <div><div class="hd"><h2>1년 돈</h2></div><ul id="wj2"></ul><div class="hd" style="margin-top:28px"><h2>남은 돈을 넣는 곳</h2></div><ul id="wj3"></ul></div>
-  <div><div class="hd"><h2>달마다</h2></div><p class="s" id="wj5"></p><ul id="wj4" class="lim" style="max-height:620px" tabindex="0" aria-label="직장인 달마다 돈"></ul></div>
+  <div><details class="fold" id="wf1" data-fold="1"><summary><div><h2>한 달 돈</h2><span class="s" id="wu1"></span></div></summary><ul id="wj1"></ul><button id="wje" type="button" style="margin-top:10px">연봉·생활비 고치기</button></details></div>
+  <div><details class="fold" id="wf2" data-fold=""><summary><div><h2>1년 돈</h2><span class="s" id="wu2"></span></div></summary><ul id="wj2"></ul></details><details class="fold" id="wf3" data-fold=""><summary><div><h2>남은 돈을 넣는 곳</h2><span class="s" id="wu3"></span></div></summary><ul id="wj3"></ul></details></div>
+  <div><details class="fold" id="wf4" data-fold=""><summary><div><h2>달마다</h2><span class="s" id="wu4"></span></div></summary><p class="s" id="wj5" style="margin-top:10px"></p><ul id="wj4" class="lim" style="max-height:620px" tabindex="0" aria-label="직장인 달마다 돈"></ul></details></div>
 </section>
 </div>
 <div id="mnS">
@@ -198,9 +198,9 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
     <details class="fold" id="wwa" data-fold><summary><div><b id="wwat"></b><span class="s" id="wwau"></span></div></summary><ul id="wwal" class="lim" tabindex="0" aria-label="달마다 쌓인 쿠팡캐시"></ul></details>
     <details class="fold" id="wwc" data-fold><summary><div><b>긁기 전에 미리 계산하기</b><span class="s">적어도 저장되지 않아요</span></div></summary><div class="in"><label>쿠팡에서 쓸 돈(원)<input id="wx1" inputmode="numeric" placeholder="100,000"></label><label>다른 곳에서 쓸 돈(원)<input id="wx2" inputmode="numeric" placeholder="0"></label><label>편의점·카페·해외에서 쓸 돈(원)<input id="wx3" inputmode="numeric" placeholder="0"></label></div><p id="wxr" role="status" style="font-weight:700;margin-top:10px"></p><p class="s" id="wxs"></p></details>
     <div class="hd" style="margin-top:28px"><h2>모두의 카드 + 쿠팡캐시</h2><button data-ed="kc:">조건</button></div>
-    <p class="s" id="kct"></p><div id="kcb"><p class="num" id="kcn" style="font-size:30px;line-height:1.2;margin-top:4px"></p><ul id="kcs"></ul>
+    <details class="fold" id="kcz" data-fold><summary><div><b class="num" id="kcn"></b><span class="s" id="kct"></span></div></summary><div id="kcb"><ul id="kcs"></ul>
     <details class="fold" id="kcd" data-fold><summary><div><b>해마다 얼마씩 들어오는지</b><span class="s">안 쓰고 모을 때</span></div></summary><ul id="kcl" class="lim" tabindex="0" aria-label="해마다 들어오는 페이머니와 쿠팡캐시"></ul></details>
-    <details class="fold" id="kcw" data-fold><summary><div><b>어떻게 계산했는지</b><span class="s" id="kcu"></span></div></summary><p class="s" id="kce" style="margin-top:10px"></p></details></div>
+    <details class="fold" id="kcw" data-fold><summary><div><b>어떻게 계산했는지</b><span class="s" id="kcu"></span></div></summary><p class="s" id="kce" style="margin-top:10px"></p></details></div></details>
   </div>
 </section>
 </div>
@@ -353,7 +353,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
 <li><b>공부 시간</b>공부 탭 맨 위에 그날 남은 할 일이 몇 시간 걸리는지 나와요. 이번 주 탭에도 날마다 나와요. 할 일에 (30분), (1시간 20분)처럼 괄호로 적은 시간을 더한 거예요. 체크하면 그만큼 줄어요. 아래 "전체 공부 시간"에는 계획이 시작한 달부터 끝나는 달까지 달마다 몇 시간인지 나와요. 달을 누르면 날마다 나오고, 날짜를 누르면 그날 할 일로 가요.</li>
 <li><b>늘 이번 달</b>껐다 켜거나 새로고침하면 늘 이번 달과 오늘이 먼저 보여요. 폰에서 1분 넘게 내려 뒀다가 다시 열어도 그래요. 적던 것이 있으면 지워지지 않게 그대로 둬요.</li>
-<li><b>접어 둔 목록</b>공부 탭의 할 일과 밀린 것과 다 한 것, 전체 공부 시간, 돈 탭의 통장 내역, 근무 달력, 들어오고 나간 돈, 매달 나가는 돈, 쿠팡 와우카드, 근무 기간과 시급, 공휴일, 주5일 비교의 달마다 잔액, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요. 매달 내는 할부는 산 달부터 "나중에 갚을 돈"에 남은 금액이 나와요.</li>
+<li><b>접어 둔 목록</b>공부 탭의 할 일과 밀린 것과 다 한 것, 전체 공부 시간, 돈 탭의 통장 내역, 근무 달력, 들어오고 나간 돈, 매달 나가는 돈, 쿠팡 와우카드, 모두의 카드 + 쿠팡캐시, 직장인 돈, 근무 기간과 시급, 공휴일, 주5일 비교의 달마다 잔액, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요. 매달 내는 할부는 산 달부터 "나중에 갚을 돈"에 남은 금액이 나와요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 단추를 누르면 나와요.</li>
 <li><b>과목</b>과목 단추를 누르면 그 과목만 나오고, 다시 누르면 닫혀요. 모두 보려면 "전체"를 눌러요. 고른 것은 이 기기에서 기억해요.</li>
 <li><b>잘못 지웠을 때</b>화면 아래에 나오는 "되돌리기"를 누르면 그대로 돌아와요.</li>
@@ -754,7 +754,7 @@ ED.wow=()=>{const W=wowSet(),m=M,n='type="number" min="0" max="20" step="0.01" i
   async()=>{const v=i=>+$(i).value,c=i=>num($(i).value),P=['wo1','wo2','wn1','wn2'].map(v),C=['wo3','wo4','wn3','wn4'].map(c),u=$('wou').value.trim(),R=$('wo0').value;const P3=['wo5','wn5'].map(i=>$(i).value.trim()===''?0:v(i)),C3=['wo6','wn6'].map(c),X=['wox','wnx'].map(i=>/\d/.test($(i).value)?num($(i).value):null);if(P.some(x=>!(x>=0&&x<=20))||C.some(x=>!x)||P3.some(x=>!(x>=0&&x<=20)))return'비율과 한도를 적어 주세요.';if(u&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(u))return'끝나는 달은 2027-04처럼 적어 주세요.';
     before=null;await put('plan',{wow:{r1:P[0],r2:P[1],cap:C[0],cap2:C[1],r3:P3[0],cap3:C3[0],until:u||null,n1:P[2],n2:P[3],ncap:C[2],ncap2:C[3],n3:P3[1],ncap3:C3[1],ex:X[0],nex:X[1],real:{[m]:/\d/.test(R)?num(R):null}}});if(/\d/.test(R))await put('plan',{wow:{base:{[m]:wowSum(m,wowCut(m))}}})})};
 /* 모두의 카드 + 쿠팡캐시 : 청년이 끝날 때까지 모으면 얼마인지 */
-views.push(()=>{if($('money').hidden)return;const R=kcPlan();$('kcb').hidden=!R;if(!R){$('kct').textContent=kcBirth()?'청년 환급을 받는 나이가 지났어요.':'"조건"에 태어난 해를 적으면 청년이 끝날 때까지 얼마를 받는지 나와요.';return}
+views.push(()=>{if($('money').hidden)return;const R=kcPlan();$('kcb').hidden=!R;if(!R){$('kcn').textContent='';$('kct').textContent=kcBirth()?'청년 환급을 받는 나이가 지났어요.':'"조건"에 태어난 해를 적으면 청년이 끝날 때까지 얼마를 받는지 나와요.';return}
   const{K,z,E}=R,j=addM(E,1),R4=K.age>34?kcPlan(34):null;$('kct').textContent=`만 ${K.age}세가 끝나는 ${lab(z)}까지 안 쓰고 모으면`;$('kcn').textContent=`약 ${won(R.pay+R.cash)}`;
   $('kcs').innerHTML=`<li><div>페이머니<span class="s">모두의 카드 교통비 환급${R.a?` · 지금 있는 ${won(R.a)} 포함`:''}</span></div><b class="num">약 ${won(R.pay)}</b></li><li><div>쿠팡캐시<span class="s">와우카드 적립${R.got?` · 이미 들어온 ${won(R.got)} 포함`:''}</span></div><b class="num">약 ${won(R.cash)}</b></li>`;
   let p=R.a,c=R.got;$('kcl').innerHTML=R.Y.map(x=>{p+=x.p;c+=x.c;return`<li><div>${x.y}년<span class="s">페이머니 +${won(x.p)}<br>쿠팡캐시 +${won(x.c)}</span></div><span style="text-align:right;flex:none;line-height:1.35"><b class="num" style="display:block;color:light-dark(#12733f,#b8f5d0)">+${won(x.p+x.c)}</b><span class="s num" style="display:block">모두 ${won(p+c)}</span></span></li>`}).join('');
@@ -1596,6 +1596,7 @@ views.push(()=>{if($('money').hidden)return;const A=S.asset,E=A?.endMonth||'2029
   $('wj2').innerHTML=W('남는 돈 12달','',sg(left*12))+(y.b>0?W('성과급','세금 뗀 돈','+'+won(Math.round(y.b))):'')+(y.t>0?W('대학원 등록금','','−'+won(Math.round(y.t))):'')+W('<b>1년에 남는 돈</b>','',sg(x.F0),B);
   $('wj3').innerHTML=[['학자금 등 대출 갚기','',x.p1],['청약','',x.sub],['연금저축','',x.pen],['ISA',x.rf>0?`작년에 돌려받은 세금 ${won(Math.round(x.rf))} 포함`:'',x.isa],['일반 계좌','',x.gen]].filter(q=>q[2]>=1).map(q=>W(q[0],q[1],won(Math.round(q[2])))).join('')||'<li class="s">이 해에는 넣을 돈이 없어요.</li>';
   if(x.nd>0)$('wj3').innerHTML+=W('집 사는 데 쓰기',x.yr===s['입주 연도']?'입주할 때 필요한 돈':'계약금','−'+won(Math.round(x.nd)));
+  $('wu1').textContent=`${left<0?'모자라는 돈':'남는 돈'} ${won(Math.abs(Math.round(left)))}`;$('wu2').textContent=`${x.F0<0?'모자라는 돈':'남는 돈'} ${won(Math.abs(Math.round(x.F0)))}`;$('wu3').textContent=[['대출',x.p1],['청약',x.sub],['연금저축',x.pen],['ISA',x.isa],['일반 계좌',x.gen]].filter(q=>q[1]>=1).map(q=>q[0]).join(', ')||'넣을 돈이 없어요';$('wu4').textContent=`${lab(m0)} ~ ${lab(m1)}`;
   /* 달마다 : 등록금은 8월과 2월에, 성과급은 나오는 달을 몰라서 2월에 넣는다 */
   const d=aidN(s,aid()),t1=semFee(s,2*n,d),t2=semFee(s,2*n+1,d),h=t1+t2>0?t1/(t1+t2):.5,K=kcPlan();let c=0,pb=0;const rows=[];
   for(let i=0;i<12;i++){const m=addM(m0,i),t=i===5?y.t*h:i===11?y.t*(1-h):0,b=i===11?y.b:0,q=left-t+b,e=K?.by[addM(m,-1)],w=e?e.p+e.c:0;c+=q;pb+=w;
