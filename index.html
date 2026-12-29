@@ -83,7 +83,7 @@ button.mv{width:26px;min-height:28px;height:28px;border:0;background:none;paddin
 </section>
 <div id="wks" class="pk" role="group" aria-label="보고 싶은 과목" hidden></div>
 <p class="s" id="wkmv" style="padding:12px max(16px,3.4vw)">할 일 옆의 점 여섯 개를 끌면 다른 날로 옮겨져요. 누르면 날짜를 골라요.</p><section id="wkg" aria-label="요일별"></section><section id="mo" aria-label="한 달 달력" hidden><div id="mog"></div><div id="mod" aria-label="고른 날"></div></section>
-<style>.pk{display:flex;flex-wrap:wrap;gap:8px}.pk[hidden]{display:none}.pk button{width:auto;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:500}.pk button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}.pk .num{font-size:15px;margin-left:5px;opacity:.75}#wks{padding:12px max(16px,3.4vw);border-bottom:1px solid var(--line)}#ols,#lio,#prr{gap:6px;margin:12px 0 6px}#ols button,#lio button,#prr button{min-height:40px;padding:0 13px;font-size:15px}#li{--in:light-dark(#12733f,#b8f5d0)}#prr i{font-style:normal;color:light-dark(#b45309,#f0b35a)}#prr [aria-pressed=true] i{color:inherit}#ols i{font-style:normal;font-size:13px;margin-left:4px;color:light-dark(#b45309,#f0b35a)}#ols [aria-pressed=true] i{color:inherit}#course .cols details.fold{border:0;padding:0}#course .fold+.fold>summary{border-top:0}</style>
+<style>.pk{display:flex;flex-wrap:wrap;gap:8px}.pk[hidden]{display:none}.pk button{width:auto;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:500}.pk button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}.pk .num{font-size:15px;margin-left:5px;opacity:.75}#wks{padding:12px max(16px,3.4vw);border-bottom:1px solid var(--line)}#ols,#lio,#wjf,#prr{gap:6px;margin:12px 0 6px}#ols button,#lio button,#wjf button,#prr button{min-height:40px;padding:0 13px;font-size:15px}#money{--in:light-dark(#12733f,#b8f5d0)}#prr i{font-style:normal;color:light-dark(#b45309,#f0b35a)}#prr [aria-pressed=true] i{color:inherit}#ols i{font-style:normal;font-size:13px;margin-left:4px;color:light-dark(#b45309,#f0b35a)}#ols [aria-pressed=true] i{color:inherit}#course .cols details.fold{border:0;padding:0}#course .fold+.fold>summary{border-top:0}</style>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div><h2>오가는 돈</h2><p class="s" id="wkm"></p><ul id="wkw" class="lim" style="max-height:300px" tabindex="0" aria-label="오가는 돈 목록"></ul></div>
   <div><h2>다가오는 일정</h2><p class="s" id="wku"></p><ul id="wke" class="lim" style="max-height:300px" tabindex="0" aria-label="다가오는 일정 목록"></ul></div>
@@ -111,14 +111,16 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 <div style="padding:14px max(16px,3.4vw);border-bottom:1.5px solid var(--ink)"><fieldset class="kind" style="max-width:560px" aria-label="볼 돈 고르기"><label><input type="radio" name="mnv" value="s" id="mnv1" checked><span id="mnl1">학교 돈</span></label><label><input type="radio" name="mnv" value="w" id="mnv2"><span id="mnl2">직장인 돈</span></label></fieldset></div>
 <div id="mnW" hidden>
 <section class="top">
-  <div class="now"><h1 id="wjh" style="font-weight:500"></h1><div class="one" id="wjo" style="grid-template-columns:44px minmax(0,1fr) 44px"><button type="button" id="wjp" aria-label="앞 해">‹</button><select id="wjy" aria-label="볼 해"></select><button type="button" id="wjn" aria-label="다음 해">›</button></div>
-    <p style="margin-top:12px;font-weight:700" id="wjl"></p><p class="big num" id="wjb"></p><p id="wjs" style="margin-top:8px"></p></div>
-  <div class="fut"><h2 id="wjc"></h2><p class="s" id="wjd"></p><svg id="wch" class="ch" role="img" aria-label="해마다 모은 돈 그래프"></svg></div>
+  <div class="now"><h1 id="wjh" style="font-weight:500"></h1><p class="big num" id="wjb"></p><p id="wjl" style="margin-top:8px;font-weight:700"></p><p id="wjs"></p><p id="wjk"></p></div>
+  <div class="fut"><h2 id="wjc"></h2><p class="s" id="wjd"></p><svg id="wch" class="ch" role="img" aria-label="직장인 월말 예상 잔액 그래프"></svg></div>
 </section>
-<section class="cols" id="wjg" style="border-top:1.5px solid var(--ink)">
-  <div><details class="fold" id="wf1" data-fold="1"><summary><div><h2>한 달 돈</h2><span class="s" id="wu1"></span></div></summary><ul id="wj1"></ul><button id="wje" type="button" style="margin-top:10px">연봉·생활비 고치기</button></details></div>
-  <div><details class="fold" id="wf2" data-fold=""><summary><div><h2>1년 돈</h2><span class="s" id="wu2"></span></div></summary><ul id="wj2"></ul></details><details class="fold" id="wf3" data-fold=""><summary><div><h2>남은 돈을 넣는 곳</h2><span class="s" id="wu3"></span></div></summary><ul id="wj3"></ul></details></div>
-  <div><details class="fold" id="wf4" data-fold=""><summary><div><h2>달마다</h2><span class="s" id="wu4"></span></div></summary><p class="s" id="wj5" style="margin-top:10px"></p><ul id="wj4" class="lim" style="max-height:620px" tabindex="0" aria-label="직장인 달마다 돈"></ul></details></div>
+<div class="mon" id="wjo"><button type="button" id="wjp" aria-label="이전 달">‹</button><select id="wjy" aria-label="볼 달"></select><button type="button" id="wjn" aria-label="다음 달">›</button><p class="s" id="cms"></p></div>
+<section class="cols" id="wjg">
+  <div><div class="hd"><h2>들어오고 나간 돈</h2></div><details class="fold" id="wf1" data-fold="1"><summary><div><b class="num" id="wt1"></b><span class="s" id="wu1"></span></div></summary><div id="wjf" class="pk" role="group" aria-label="지출과 수입 고르기"></div><ul id="wj1" class="lim" tabindex="0" aria-label="이 달에 들어오고 나갈 돈"></ul></details>
+    <div class="hd" style="margin-top:28px"><h2>갚을 돈</h2></div><ul id="wj6"></ul></div>
+  <div><div class="hd"><h2>달마다 예상 잔액</h2><select id="wjz" aria-label="얼마나 볼지" style="width:auto"><option value="12">1년</option><option value="36">3년</option><option value="999">끝까지</option></select></div><details class="fold" id="wf4" data-fold="1"><summary><div><b class="num" id="wt4"></b><span class="s" id="wu4"></span></div></summary><p class="s" id="wj5" style="margin-top:10px"></p><ul id="wj4" class="lim" tabindex="0" aria-label="직장인 달마다 예상 잔액"></ul></details></div>
+  <div><div class="hd"><h2>매달 나가는 돈</h2><button id="wje" type="button">고치기</button></div><details class="fold" id="wf2" data-fold=""><summary><div><b class="num" id="wt2"></b><span class="s" id="wu2"></span></div></summary><ul id="wj2" class="lim" tabindex="0" aria-label="매달 나가는 돈"></ul></details>
+    <div class="hd" style="margin-top:28px"><h2>남은 돈을 넣는 곳</h2></div><details class="fold" id="wf3" data-fold=""><summary><div><b class="num" id="wt3"></b><span class="s" id="wu3"></span></div></summary><ul id="wj3"></ul></details></div>
 </section>
 </div>
 <div id="mnS">
@@ -222,8 +224,8 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
   <div class="now"><h1 class="big2" id="sh">오늘 할 일</h1>
     <div class="day" id="sym"><select id="syy" aria-label="연도"></select><select id="smm" aria-label="월"></select><select id="sd" aria-label="일"></select></div>
     <div class="day"><button id="sp" aria-label="전날">‹</button><button id="sx" aria-label="다음 날">›</button><button id="s0">오늘</button></div>
-    <p id="stm" style="margin-top:10px;font-size:20px;font-weight:700" hidden></p><p class="s" id="stx" hidden></p><p class="s" id="si" style="margin-top:8px"></p><p class="s" id="sx1" style="margin-top:4px"></p><details class="fold" id="snz" data-fold="1" hidden style="margin-top:10px"><summary><div><b id="snt"></b><span class="s" id="snu"></span></div></summary><ul id="sl" aria-label="할 일 목록"></ul></details><details class="fold" id="slz" data-fold hidden><summary><div><b id="slt"></b><span class="s" id="slu"></span></div></summary><ul id="sll" aria-label="밀린 것 목록"></ul></details><details class="fold" id="sdz" data-fold hidden><summary><div><b id="sdt"></b><span class="s" id="sdu"></span></div></summary><ul id="sdl" aria-label="다 한 것 목록"></ul></details>
-    <form id="sf"><label class="w">할 일 추가<input id="sn" data-keep maxlength="300" placeholder="예: SQL 복습 (30분)"></label><label>과목<select id="ss"></select></label><button style="align-self:end">추가</button></form></div>
+    <form id="sf"><label class="w">할 일 추가<input id="sn" data-keep maxlength="300" placeholder="예: SQL 복습 (30분)"></label><label>과목<select id="ss"></select></label><button style="align-self:end">추가</button></form>
+    <p id="stm" style="margin-top:10px;font-size:20px;font-weight:700" hidden></p><p class="s" id="stx" hidden></p><p class="s" id="si" style="margin-top:8px"></p><p class="s" id="sx1" style="margin-top:4px"></p><details class="fold" id="snz" data-fold="1" hidden style="margin-top:10px"><summary><div><b id="snt"></b><span class="s" id="snu"></span></div></summary><ul id="sl" aria-label="할 일 목록"></ul></details><details class="fold" id="slz" data-fold hidden><summary><div><b id="slt"></b><span class="s" id="slu"></span></div></summary><ul id="sll" aria-label="밀린 것 목록"></ul></details><details class="fold" id="sdz" data-fold hidden><summary><div><b id="sdt"></b><span class="s" id="sdu"></span></div></summary><ul id="sdl" aria-label="다 한 것 목록"></ul></details></div>
   <div class="fut"><div class="hd"><h2>시험까지</h2><button data-ed="exam:">+ 추가</button></div><p class="s" id="exn"></p><button class="t" id="exp" data-past="ex" hidden></button><div class="dd sc" id="ex" tabindex="0" role="region" aria-label="시험까지 남은 날 목록" style="max-height:236px;margin:8px 0 26px"></div><h2>단계별 진행률</h2><p class="s" id="stn"></p><button class="t" id="stgp" data-past="stg" hidden></button><ul id="stg" class="rows sc" tabindex="0" aria-label="단계별 진행률 목록" style="max-height:286px;margin-top:8px"></ul></div>
 </section>
 <style>#tma{border-top:1.5px solid var(--ink);padding:14px max(16px,3.4vw) 18px}#tma>details{max-width:860px}#tmb details{border-bottom:1px solid var(--line)}#tmb summary{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:9px 0;min-height:44px;list-style:none}#tmb summary::-webkit-details-marker{display:none}#tmb summary .num{font-weight:700}#tmb summary .s{font-weight:400}#tmb li{display:grid;grid-template-columns:minmax(92px,auto) 1fr auto;gap:12px;align-items:baseline;padding:5px 0}#tmb li button{width:auto;min-height:32px;padding:0;border:0;background:none;text-decoration:underline;text-align:left;font-weight:500}#tmb ul{padding:0 0 10px}</style>
@@ -361,7 +363,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>페이머니</b>통장 잔액 옆에 따로 보이고, 둘을 더한 금액도 같이 나와요. 달을 넘기면 그 달 말 금액이 나와요. 교통비 환급금은 학교 가는 날을 세어 예상해요. 실제 교통비는 "+ 교통비"에 적고, 환급금이 들어오면 "들어왔어요"를 눌러요. 페이머니로 쓴 돈은 지출에 적고 "무엇으로 냈나요?"에서 페이머니를 골라요. 통장에서는 안 빠지고 페이머니에서만 빠져요.</li>
 <li><b>낸 방법</b>지출은 저절로 와우카드로, 교통비는 국민 체크카드로 표시돼요. 계좌로 준 것과 페이머니로 낸 것만 "무엇으로 냈나요?"에서 골라요. 이미 적은 지출은 "고치기"에서 바꿔요. "들어오고 나간 돈"을 펼치면 줄마다 표시되고, 낸 방법별 합계도 나와요.</li>
 <li><b>쿠팡 와우카드</b>돈 탭 아래에 지금까지 쌓인 쿠팡캐시가 나와요. 쓸 때마다 얼마가 더해지고 모두 얼마인지 줄마다 보여요. "지금까지 모두"를 펼치면 달마다 쌓인 금액도 나와요. 연회비는 돈으로 낸 것이라 캐시에서 빼지 않아요. 행사 비율이 끝나는 달을 "적립 조건"에 적어 두면 그 뒤에는 줄어든 비율로 계산해요. 쌓인 캐시는 5년 안에 써야 해요. 쿠팡이츠와 쿠팡플레이는 "쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)"를 골라야 비율이 맞아요. 매달 나가는 돈도 같이 계산하고, 할부와 이자는 빼요. 쿠팡 앱의 적립 예정 금액과 다르면 "적립 조건"에 그 금액을 적어 주세요. 그 뒤에 쓴 것은 저절로 더해져요. 쿠팡캐시는 통장 잔액에 더하지 않아요. 캐시는 쓴 달의 다음 달 15일에 들어와요(주말·휴일이면 다음 평일). 그래서 달마다 "12월 15일 들어와요"처럼 들어오는 날이 같이 나오고, "…까지 모두" 아래에 그 달 말에 실제로 들어와 있는 금액도 나와요. 편의점·카페·해외에서 실물 카드로 낸 것은 "쿠팡 와우카드 (편의점·카페·해외에서 실물 카드로)"를 고르면 행사 중에 1%를 더 받아 2%로 계산해요(추가분은 한 달 1만 원까지). 쿠팡 앱 금액이 계산보다 많게 나오는 달이 있으면, 그 차이의 평균을 "가끔 더 들어오는 캐시 (예상)"로 앞으로의 달에 더해요. 행사가 끝난 뒤에는 다른 곳 비율이 줄어든 만큼 줄여요. 직접 정하고 싶으면 "적립 조건"에 금액을 적어요. 긁기 전에 미리 계산하기에도 편의점·카페·해외 칸이 있어요.</li>
-<li><b>학교 돈과 직장인 돈</b>돈 탭 맨 위 단추로 바꿔요. 학교 돈은 지금까지 쓰던 화면이고, 직장인 돈은 장기 탭의 해마다 계획을 한 달 돈과 달마다로 풀어서 보여 줘요. 연봉이나 생활비를 고치면 장기 탭도 같이 바뀌어요.</li>
+<li><b>학교 돈과 직장인 돈</b>돈 탭 맨 위 단추로 바꿔요. 학교 돈은 지금까지 쓰던 화면이고, 직장인 돈은 장기 탭의 해마다 계획을 달마다로 풀어서 학교 돈처럼 달을 골라 봐요. 연봉이나 생활비를 고치면 장기 탭도 같이 바뀌어요.</li>
 <li><b>모두의 카드 + 쿠팡캐시</b>돈 탭의 학교 돈 맨 아래에서 청년이 끝날 때까지(경기도는 만 39세) 페이머니와 쿠팡캐시를 얼마나 받는지 보여요. 취업 전은 지금 예상을 그대로 쓰고, 취업한 뒤는 "조건"에 적은 한 달 교통비와 쿠팡캐시로 계산해요. 태어난 달을 적으면 끝나는 달이 정확해져요. 통장 잔액과 장기 탭의 순자산에는 더하지 않아요.</li>
 <li><b>통장 잔액</b>적은 지출과 수입, 월급, 교통비, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
 <li><b>학기 중에만</b>매달 나가는 돈을 고칠 때 "학기 중인 달에만"을 체크하면 캡스톤과 전공심화 학기(2027·2028년 3~6월, 9~12월)에만 빠지고 방학인 달에는 빠지지 않아요. 유독처럼 학기 중에만 쓰는 구독에 써요. 통장 예상 잔액, 쿠팡캐시, 컴퓨터로 보내는 계산에도 같이 맞춰져요.</li>
@@ -523,6 +525,8 @@ function kcPlan(age){const K=kcSet(),z=kcEnd(age),cur=ym(today());if(!z||z<cur)r
   let cap=0;for(let m=cur;m<=z;m=addM(m,1)){L.push({m,p:pm(m),c:m<=e0?C[m]||0:jobC});const w=wowRate(m);cap+=w.cap+w.cap2+w.cap3}
   const a=S.balances?.pay?payAt('9'):0,Y={};for(const x of L){const y=addM(x.m,1).slice(0,4);(Y[y]??={y,p:0,c:0});Y[y].p+=x.p;Y[y].c+=x.c}
   const sum=k=>L.reduce((t,x)=>t+x[k],0);return{K,z,E,u,by:Object.fromEntries(L.map(x=>[x.m,x])),jobV,jobC,avg,a,got,pay:a+sum('p'),cash:got+sum('c'),cap:got+cap,Y:Object.values(Y).sort((p,q)=>p.y<q.y?-1:1),job:E<z}}
+/* 들어온 돈은 초록, 나간 돈은 빨강 */
+const inC=t=>`<span style="color:var(--in)">${t}</span>`,outC=t=>`<span style="color:var(--red)">${t}</span>`;
 const isFee=x=>/연회비/.test(x.item)&&/쿠팡|와우/.test(x.item);
 const guess=n=>RULES.find(r=>r[1].some(w=>n.includes(w)))?.[0]||'기타';
 /* 그 날짜의 근무 기간. 요일(wd)을 정해 둔 기간이 먼저이고, 없으면 그 날짜를 감싸는 보통 기간 */
@@ -609,14 +613,14 @@ views.push(()=>{if($('money').hidden)return;
   {/* 달 고르기 : 기록이 있는 첫 달부터 계획의 마지막 달까지 해마다 묶는다 */
   const all=[...Object.keys(S.shifts?.i||{}),...items('expenses').map(x=>ym(x.date)),...items('incomes').map(x=>ym(x.date)),cur,M],a=all.reduce((p,q)=>q<p?q:p),z=[S.asset?.endMonth||addM(cur,24),cur,M].reduce((p,q)=>q>p?q:p),e=$('mt'),key=a+z;
   if(e.dataset.v!==key){e.dataset.v=key;let h='',y='';for(let m=a;m<=z;m=addM(m,1)){if(m.slice(0,4)!==y){h+=(y?'</optgroup>':'')+`<optgroup label="${m.slice(0,4)}년">`;y=m.slice(0,4)}h+=`<option value="${m}">${lab(m)}${m===cur?' (이번 달)':''}</option>`}e.innerHTML=h+'</optgroup>'}e.value=M}const f=F.find(x=>x.m===M);
-  $('ms').textContent=f?`들어올 돈 ${won(f.in)} · 나갈 돈 ${won(f.out)} · 월말 잔액 ${won(f.bal)}${inn(M,f.bal)?` (${alt} ${won(FI[M])})`:''}${M===ym(s.date)?` (${md(s.date)} 잔액 뒤로 오가는 돈만)`:''}`:'통장 잔액을 맞춘 날보다 앞이거나 계획이 없는 달이에요.';
+  $('ms').innerHTML=f?`들어올 돈 ${inC(won(f.in))} · 나갈 돈 ${outC(won(f.out))} · 월말 잔액 ${won(f.bal)}${inn(M,f.bal)?` (${alt} ${won(FI[M])})`:''}${M===ym(s.date)?` (${md(s.date)} 잔액 뒤로 오가는 돈만)`:''}`:'통장 잔액을 맞춘 날보다 앞이거나 계획이 없는 달이에요.';
   const rows=[...items('expenses').map(x=>({...x,k:'expenses'})),...items('incomes').map(x=>({...x,k:'incomes'}))].filter(x=>ym(x.date)===M),pm=addM(M,-1),pw=work(pm);
   if(pw.pay)rows.push({date:M+'-15',item:`월급 (${+pm.slice(5)}월에 ${pw.n}일 일한 돈)`,amount:pw.pay,k:'pay'});
   debtsOf(S.asset).filter(x=>x.m===M&&x.a).forEach(x=>rows.push({date:M+'-'+last(M),item:x.n+' 갚기',amount:x.a,k:'debt',id:x.id}));
   autoInt().filter(x=>ym(x.date)===M).forEach(x=>rows.push({date:x.date,item:x.n,amount:-x.v,k:'int'}));
   autoTrip().filter(x=>x.m===M).forEach(x=>rows.push({date:x.date,item:x.n,amount:-x.v,k:'trip',m:x.m}));
   rows.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
-  {const g=k=>rows.reduce((t,x)=>t+((x.k==='incomes'||x.k==='pay')===k?x.amount:0),0);$('lit').textContent=`나간 돈 ${won(g(false))}`;$('liu').textContent=`들어온 돈 ${won(g(true))} · 모두 ${rows.length}개`}
+  {const g=k=>rows.reduce((t,x)=>t+((x.k==='incomes'||x.k==='pay')===k?x.amount:0),0);$('lit').innerHTML=`나간 돈 ${outC(won(g(false)))}`;$('liu').innerHTML=`들어온 돈 ${inC(won(g(true)))} · 모두 ${rows.length}개`}
   /* 지출은 빨간 글씨에 −, 수입은 초록 글씨에 +. 단추로 한쪽만 볼 수 있다 */
   const isO=x=>x.k!=='incomes'&&x.k!=='pay',cnt=k=>rows.filter(x=>!k||isO(x)===(k==='o')).length;$('lio').innerHTML=[['','전체'],['o','지출'],['i','수입']].map(([k,t])=>`<button type="button" data-io="${k}" aria-pressed="${k===io}">${t}<span class="num">${cnt(k)}</span></button>`).join('');
   /* 낸 방법마다 더한 금액 */
@@ -628,11 +632,11 @@ views.push(()=>{if($('money').hidden)return;
   for(let d=1;d<=last(M);d++){const k=M+'-'+p2(d),v=days[p2(d)]||'',o=v==='O'||v==='P';h+=`<button data-s="${p2(d)}" class="${o?'on ':v==='X'?'x ':''}${H[k]?'h ':''}${k===today()?'now1':''}" aria-pressed="${o}" title="${esc(H[k]||'')}" aria-label="${d}일 ${o?'근무':v==='X'?'결근':'쉼'} ${esc(H[k]||'')}">${d}${v==='X'?'<small>결근</small>':v==='P'?'<small>추가</small>':''}</button>`}
   const foc=document.activeElement?.dataset?.s;$('cal').innerHTML=h;if(foc)$('cal').querySelector(`[data-s="${foc}"]`)?.focus();
   const fx=items('fixed').filter(x=>!x.end||x.end>=M).sort((a,b)=>runs(b,M)-runs(a,M)||a.start.localeCompare(b.start));
-  const fm=fx.filter(x=>runs(x,M));$('fxt').textContent=won(fm.reduce((t,x)=>t+outSum(x,M),0));$('fxu').textContent=`${+M.slice(5)}월에 나가는 돈 ${fm.length}개`;
+  const fm=fx.filter(x=>runs(x,M));$('fxt').innerHTML=outC(won(fm.reduce((t,x)=>t+outSum(x,M),0)));$('fxu').textContent=`${+M.slice(5)}월에 나가는 돈 ${fm.length}개`;
   /* 이번 달 것이 벌써 나갔는지. 잔액을 적을 때 '이미 나갔어요'로 고른 것과 나가는 날이 지난 것 */
   const gone=x=>{const t=today();if(M!==ym(t)||!runs(x,M))return'';const sn=snapOf(),d=x.w?outDays(x,M):x.day?[M+'-'+p2(Math.min(x.day,last(M)))]:[];
     const p=!x.w&&sn&&ym(sn.date)===M&&(sn.paid||[]).includes(x.id)||d.length>0&&d.every(q=>q<t);return p?' · <b>이미 나갔어요</b>':d.includes(t)?' · <b>오늘 나가요</b>':''};
-  $('fx').innerHTML=fm.map(x=>`<li style="${runs(x,M)?'':'color:var(--soft)'}"><div>${esc(x.name)}<span class="s">${x.w?`${x.w===7?'매주':'2주마다'} ${won(x.amount)}씩 ${outDays(x,M).length}번 (${outDays(x,M).map(d=>+d.slice(8)+'일').join(', ')})`:(x.every==2?'두 달마다':'매달')+(x.day?` ${x.day}일`:'')} · ${x.w?md(x.d0):lab(x.start)}부터${x.end?` ${lab(x.end)}까지`:''}${x.t?' · 학기 중에만':''}${gone(x)}</span></div><span class="num">${won(outSum(x,M))}</span>${act('fix',x.id,x.name)}</li>`).join('')||'<li class="s">이 달에 나가는 돈이 없어요.</li>';
+  $('fx').innerHTML=fm.map(x=>`<li style="${runs(x,M)?'':'color:var(--soft)'}"><div>${esc(x.name)}<span class="s">${x.w?`${x.w===7?'매주':'2주마다'} ${won(x.amount)}씩 ${outDays(x,M).length}번 (${outDays(x,M).map(d=>+d.slice(8)+'일').join(', ')})`:(x.every==2?'두 달마다':'매달')+(x.day?` ${x.day}일`:'')} · ${x.w?md(x.d0):lab(x.start)}부터${x.end?` ${lab(x.end)}까지`:''}${x.t?' · 학기 중에만':''}${gone(x)}</span></div><span class="num" style="color:var(--red)">−${won(outSum(x,M))}</span>${act('fix',x.id,x.name)}</li>`).join('')||'<li class="s">이 달에 나가는 돈이 없어요.</li>';
   /* 갚을 돈 : 고른 달에 남아 있는 돈. 이번 달이면 오늘, 다른 달이면 그 달 말 기준이다. fx는 매달 조금씩 갚는 '매달 나가는 돈'이라, 한 번에 갚기 전까지 낼 때마다 줄어든다. st는 할부로 산 달이고, 그 전 달에는 아직 안 산 것이라 보이지 않는다 */
   const V=M===cur?today():M+'-'+last(M),E=S.asset?.endMonth,D=debtsOf(S.asset).filter(x=>!(x.fx&&x.st>ym(V))).map(x=>{const z=x.m?x.m+'-'+last(x.m):'',done=!!z&&V>=z,f1=x.fx&&items('fixed').find(y=>y.id===x.fx);let rest=0;if(f1&&!done)for(let m=ym(V);m<=(f1.end||x.m||E);m=addM(m,1))if((runs(f1,m)||x.st&&m>=x.st&&m<f1.start)&&m+'-'+p2(Math.min(f1.day||1,last(m)))>V)rest+=f1.amount;return{...x,done,f1,rest,left:done?0:x.a+rest}}).sort((a,b)=>a.done-b.done||((a.m||'9')<(b.m||'9')?-1:(a.m||'9')>(b.m||'9')?1:0)),sum=D.reduce((t,x)=>t+x.left,0);
   /* 갚는 달과 그 전달에만 보여 준다. 다 갚은 달이 지나면 안 보이고, 더 나중 것은 접어 둔다. 기록은 지우지 않는다(잔액 계산에 쓴다) */
@@ -644,11 +648,11 @@ views.push(()=>{if($('money').hidden)return;
     $('ltl').innerHTML=LT.map(x=>`<li><div>${esc(x.n)}<span class="s">${x.t?esc(x.t):'취업하면 갚아요'}</span></div><span class="num">${won(x.a)}</span>${x.id==='l0'?'<button class="t" data-ed="later:" aria-label="취업 후 갚을 대출 고치기">고치기</button>':act('lt',x.id,x.n)}</li>`).join('')}
   $('dbzd').hidden=!later.length;$('dbzt').textContent=`나중에 갚을 돈 ${later.length}개`;$('dbzu').textContent=won(ls);
   /* 금액이 0이고 매달 나가는 돈과 이어진 것(할부)은 한 번에 갚지 않고 끝나는 달까지 매달 낸다 */
-  const dr=x=>`<li><div>${esc(x.n)}<span class="s">${!x.a&&x.f1?x.m===M?'이 달에 내면 끝나요':`매달 ${won(x.f1.amount)}씩 내고, ${lab(x.m)}에 끝나요`:x.m===M?'이 달에 갚아요':x.f1&&x.rest?`매달 ${won(x.f1.amount)}씩 줄고, ${lab(x.m)}에 남은 ${won(x.a)}을 한 번에 갚아요`:x.m?lab(x.m)+'에 갚아요':`갚는 달을 안 정했어요${E?`. ${lab(E)}에 한 번에 빼요`:''}`}${x.r?`<br>이자 연 ${+(x.r*100).toFixed(3)}% · 매달 ${x.d||26}일 · 통장에 있는 돈만큼 빼고 계산해요`:''}</span></div><span class="num">${won(x.m===M?x.a||x.f1?.amount||0:x.left)}</span>${act('debt',x.id,x.n)}</li>`;$('dbl').innerHTML=near.map(dr).join('')||(D.length?`<li class="s">${M===cur?'이번 달과 다음 달':+M.slice(5)+'월과 '+ +addM(M,1).slice(5)+'월'}에는 갚을 돈이 없어요.</li>`:'');$('dbz').innerHTML=later.map(dr).join('');
+  const dr=x=>`<li><div>${esc(x.n)}<span class="s">${!x.a&&x.f1?x.m===M?'이 달에 내면 끝나요':`매달 ${won(x.f1.amount)}씩 내고, ${lab(x.m)}에 끝나요`:x.m===M?'이 달에 갚아요':x.f1&&x.rest?`매달 ${won(x.f1.amount)}씩 줄고, ${lab(x.m)}에 남은 ${won(x.a)}을 한 번에 갚아요`:x.m?lab(x.m)+'에 갚아요':`갚는 달을 안 정했어요${E?`. ${lab(E)}에 한 번에 빼요`:''}`}${x.r?`<br>이자 연 ${+(x.r*100).toFixed(3)}% · 매달 ${x.d||26}일 · 통장에 있는 돈만큼 빼고 계산해요`:''}</span></div><span class="num"${x.m===M?' style="color:var(--red)"':''}>${x.m===M?'−':''}${won(x.m===M?x.a||x.f1?.amount||0:x.left)}</span>${act('debt',x.id,x.n)}</li>`;$('dbl').innerHTML=near.map(dr).join('')||(D.length?`<li class="s">${M===cur?'이번 달과 다음 달':+M.slice(5)+'월과 '+ +addM(M,1).slice(5)+'월'}에는 갚을 돈이 없어요.</li>`:'');$('dbz').innerHTML=later.map(dr).join('');
   $('bl').innerHTML=items('balances').sort((a,b)=>a.id<b.id?1:-1).slice(0,6).map(b=>`<li><div>${b.id.slice(2,4)}년 ${md(b.id)}</div><span class="num">${won(b.amount)}</span>${act('bal',b.id,md(b.id)+' 잔액')}</li>`).join('');
-  {const N=F.filter(x=>x.m>=(M>cur?M:cur)),U=upTo('u2',N.map(x=>x.m),2),L=N.filter(x=>x.m<=U);$('bf').innerHTML=L.map((x,i)=>`<li${x.m===cur?' style="font-weight:700"':''}><div>${lab(x.m)} 말${x.m===cur?' (이번 달)':''}<span class="s" style="font-weight:400">들어올 돈 ${won(x.in)} · 나갈 돈 ${won(x.out)}${inn(x.m,x.bal)?`<br>${alt} <b>${won(FI[x.m])}</b>`:''}</span></div><span class="num"${x.bal<0?' style="color:var(--red)"':''}>${won(x.bal)}</span></li>`).join('')||'<li class="s">통장 잔액을 맞추면 나와요.</li>';
+  {const N=F.filter(x=>x.m>=(M>cur?M:cur)),U=upTo('u2',N.map(x=>x.m),2),L=N.filter(x=>x.m<=U);$('bf').innerHTML=L.map((x,i)=>`<li${x.m===cur?' style="font-weight:700"':''}><div>${lab(x.m)} 말${x.m===cur?' (이번 달)':''}<span class="s" style="font-weight:400">들어올 돈 ${inC(won(x.in))} · 나갈 돈 ${outC(won(x.out))}${inn(x.m,x.bal)?`<br>${alt} <b>${won(FI[x.m])}</b>`:''}</span></div><span class="num"${x.bal<0?' style="color:var(--red)"':''}>${won(x.bal)}</span></li>`).join('')||'<li class="s">통장 잔액을 맞추면 나와요.</li>';
     /* 마지막 달에 일한 돈은 다음 달 15일에 들어온다. 모아 둘 돈에 들어가는 돈이라 끝에 한 줄로 보여 준다 */
-    const e=S.asset?.endMonth,z=L.at(-1),p=e?work(e).pay:0,p1=e?work(e,!O).pay:0;if(z&&z.m===e&&p)$('bf').innerHTML+=`<li style="font-weight:700"><div>${lab(addM(e,1))} 15일<span class="s" style="font-weight:400">${+e.slice(5)}월에 일한 돈 +${won(p)}${savings(F)===z.bal+p?' · 여기까지가 모아 둘 돈이에요':''}${inn(z.m,z.bal)?`<br>${alt} <b>${won(FI[z.m]+p1)}</b>`:''}</span></div><span class="num">${won(z.bal+p)}</span></li>`}
+    const e=S.asset?.endMonth,z=L.at(-1),p=e?work(e).pay:0,p1=e?work(e,!O).pay:0;if(z&&z.m===e&&p)$('bf').innerHTML+=`<li style="font-weight:700"><div>${lab(addM(e,1))} 15일<span class="s" style="font-weight:400">${+e.slice(5)}월에 일한 돈 ${inC('+'+won(p))}${savings(F)===z.bal+p?' · 여기까지가 모아 둘 돈이에요':''}${inn(z.m,z.bal)?`<br>${alt} <b>${won(FI[z.m]+p1)}</b>`:''}</span></div><span class="num">${won(z.bal+p)}</span></li>`}
   $('pl').innerHTML=(S.work?.periods||[]).map((p,i)=>({...p,i})).filter(p=>p.end>=M+'-01'&&p.start<=M+'-'+last(M)).sort((a,b)=>a.start<b.start?-1:1).map(p=>`<li><div>${esc(p.name)}<span class="s">${lab(p.start)} ${+p.start.slice(8)}일 ~ ${lab(p.end)} ${+p.end.slice(8)}일 · ${p.wd?`매주 ${wdName(p.wd)} · `:''}하루 ${p.hours}시간 · ${O?'교내':esc(p.type||'교내')}${p.type==='교외'?`<br>${O?'교외':'교내'}면 시급 <b>${won(O?p.wage:inWage(+M.slice(0,4)))}</b>`:''}</span></div><span class="num">${won(O&&p.type==='교외'?inWage(+M.slice(0,4)):p.wage)}</span>${act('per',p.i,p.name)}</li>`).join('')||'<li class="s">이 달에는 근무 기간이 없어요.</li>';
   {const R=(S.work?.periods||[]).filter(p=>p.end>=M+'-01'&&p.start<=M+'-'+last(M)).sort((a,b)=>a.start<b.start?-1:1);$('plt').textContent=R.length?'시급 '+[...new Set(R.map(p=>won(O&&p.type==='교외'?inWage(+M.slice(0,4)):p.wage)))].join(', '):'이 달에는 없어요';$('plu').textContent=R.length?`${R.length}개 · ${R.map(p=>p.name).join(', ')}`:'다른 달을 고르면 나와요';
     const Z=Object.keys(H).filter(d=>H[d]&&ym(d)===M).sort();$('hlt').textContent=Z.length?`${+M.slice(5)}월 공휴일 ${Z.length}개`:'이 달에는 없어요';$('hlu').textContent=Z.map(d=>`${+d.slice(8)}일 ${H[d]}`).join(', ')}
@@ -757,7 +761,7 @@ ED.wow=()=>{const W=wowSet(),m=M,n='type="number" min="0" max="20" step="0.01" i
 views.push(()=>{if($('money').hidden)return;const R=kcPlan();$('kcb').hidden=!R;if(!R){$('kcn').textContent='';$('kct').textContent=kcBirth()?'청년 환급을 받는 나이가 지났어요.':'"조건"에 태어난 해를 적으면 청년이 끝날 때까지 얼마를 받는지 나와요.';return}
   const{K,z,E}=R,j=addM(E,1),R4=K.age>34?kcPlan(34):null;$('kct').textContent=`만 ${K.age}세가 끝나는 ${lab(z)}까지 안 쓰고 모으면`;$('kcn').textContent=`약 ${won(R.pay+R.cash)}`;
   $('kcs').innerHTML=`<li><div>페이머니<span class="s">모두의 카드 교통비 환급${R.a?` · 지금 있는 ${won(R.a)} 포함`:''}</span></div><b class="num">약 ${won(R.pay)}</b></li><li><div>쿠팡캐시<span class="s">와우카드 적립${R.got?` · 이미 들어온 ${won(R.got)} 포함`:''}</span></div><b class="num">약 ${won(R.cash)}</b></li>`;
-  let p=R.a,c=R.got;$('kcl').innerHTML=R.Y.map(x=>{p+=x.p;c+=x.c;return`<li><div>${x.y}년<span class="s">페이머니 +${won(x.p)}<br>쿠팡캐시 +${won(x.c)}</span></div><span style="text-align:right;flex:none;line-height:1.35"><b class="num" style="display:block;color:light-dark(#12733f,#b8f5d0)">+${won(x.p+x.c)}</b><span class="s num" style="display:block">모두 ${won(p+c)}</span></span></li>`}).join('');
+  let p=R.a,c=R.got;$('kcl').innerHTML=R.Y.map(x=>{p+=x.p;c+=x.c;return`<li><div>${x.y}년<span class="s">페이머니 ${inC('+'+won(x.p))}<br>쿠팡캐시 ${inC('+'+won(x.c))}</span></div><span style="text-align:right;flex:none;line-height:1.35"><b class="num" style="display:block;color:light-dark(#12733f,#b8f5d0)">+${won(x.p+x.c)}</b><span class="s num" style="display:block">모두 ${won(p+c)}</span></span></li>`}).join('');
   $('kcu').textContent=R.job?`취업 뒤 한 달 페이머니 ${won(R.jobV)}, 캐시 ${won(R.jobC)}`:'';
   $('kce').innerHTML=(R.job?`${lab(E)}까지는 위의 페이머니와 와우카드 예상을 그대로 써요. ${lab(j)}부터는 한 달 교통비를 ${won(R.u)}으로 보고, 교통비의 ${K.r}%와 ${won(K.base)}을 넘은 금액 중 큰 쪽인 <b>${won(R.jobV)}</b>을 돌려받는 걸로 계산해요. 쿠팡캐시는 한 달 <b>${won(R.jobC)}</b>${K.c==null?' (취업 전 예상의 평균)':''}이에요. 모두 가정이라 "조건"에서 고칠 수 있어요.<br>`:'')+`한 달에 15번 이상 타야 환급돼요. 청년이 끝나도 환급은 계속되지만 비율이 20%로 줄어요.${R4?` 만 39세까지는 경기도(The 경기패스) 혜택이에요. 다른 지역으로 이사해서 만 34세까지만 치면 ${lab(R4.z)}까지 약 ${won(R4.pay+R4.cash)}이에요.`:''}${kcSet().bm?'':` 태어난 달을 안 적어서 ${z.slice(0,4)}년 12월까지만 셌어요.`}<br>와우카드 한도를 매달 꽉 채우면 쿠팡캐시는 최대 ${won(R.cap)}이에요. 쿠팡캐시는 5년 안에 써야 하고, 카드 연회비는 빼지 않았어요.`});
 ED.kc=()=>{const K=kcSet(),R=kcPlan(),n='inputmode="numeric"',f=v=>v==null?'':(+v).toLocaleString();openDlg('모두의 카드 + 쿠팡캐시 조건',`<div class="r">${inp('kc1','태어난 해',kcBirth()||'',n+' maxlength="4" placeholder="예: 2003" required')}${inp('kc2','태어난 달',K.bm??'','type="number" min="1" max="12" inputmode="numeric" placeholder="예: 5"')}</div>`+inp('kc3','청년으로 치는 마지막 나이 (만)',K.age,'type="number" min="19" max="39" inputmode="numeric" required')+`<b>취업한 뒤</b>`+inp('kc4',`한 달 교통비(원) · 비우면 자동 ${won(21*2*payFare())}`,f(K.u),n+' placeholder="자동"')+`<div class="r">${inp('kc5','환급 비율 (%)',K.r,'type="number" min="0" max="100" step="0.1" inputmode="decimal" required')}${inp('kc6','환급 기준금액(원)',f(K.base),n+' required')}</div>`+inp('kc7',`한 달 쿠팡캐시(원) · 비우면 자동${R?' '+won(R.avg):''}`,f(K.c),n+' placeholder="자동"')+'<p class="s">전국 기준은 만 34세까지인데, 경기도민은 The 경기패스로 만 39세까지예요. 청년 환급 비율은 30%예요. 기준금액은 2026년 10월부터 한 번 요금이 3,000원보다 적은 교통(일반형)일 때 수도권 55,000원, 일반 지방 50,000원이에요. 광역버스나 GTX를 타면 수도권 90,000원, 일반 지방 85,000원으로 바꿔 주세요.</p>',
@@ -1571,37 +1575,51 @@ $('bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!
 }
 </script>
 <script>
-/* 직장인 돈 : 장기 탭의 해마다 계획(assetPath)을 한 달 돈과 달마다로 풀어서 보여 준다. 새로 저장하는 값은 없고, 고른 근로 유형·감면·수익률도 장기 탭과 같다 */
+/* 직장인 돈 : 장기 탭의 해마다 계획(assetPath)을 달마다로 풀어서 학교 돈과 비슷한 화면으로 보여 준다. 새로 저장하는 값은 없고, 해마다 2월 말 잔액은 장기 탭의 금액(집값과 주택대출 빼고)과 같다 */
 {
-let v='',wy=1;HOME.push(()=>{v='';wy=1});
-const W=(t,sub,a,o='')=>`<li${o}><div>${t}${sub?`<span class="s">${sub}</span>`:''}</div><b class="num">${a}</b></li>`,sg=n=>(n<0?'−':'')+won(Math.abs(Math.round(n))),B=' style="background:var(--mint);padding-inline:8px"';
+let v='',wm='',wio='';HOME.push(()=>{v='';wm='';wio=''});
+const R0=Math.round,sg=n=>(n<0?'−':'')+won(Math.abs(R0(n))),CO=n=>n<0?outC(sg(n)):inC('+'+won(R0(n))),li=(t,sub,a,o='')=>`<li${o}><div>${t}${sub?`<span class="s">${sub}</span>`:''}</div><b class="num">${a}</b></li>`;
+/* 달마다 : 등록금은 8월과 2월에 나눠 내고, 성과급·투자 수익·집 사는 돈은 나오는 달을 몰라서 그 해의 마지막 달(2월)에 넣는다 */
+function workPlan(){const A=S.asset,L=A?.set&&A.years&&A.endMonth?savings():null;if(L==null||!Object.values(A.years).some(Boolean))return null;
+  const s=A.set,k=+(document.querySelector('[name=rt]:checked')?.value||1),R=s['수익률 '+k],{out,left,have}=assetPath(R,L,s['집값 상승률 '+$('ag').value],aid()),J=addM(A.endMonth,1),d=aidN(s,aid()),K=kcPlan(),Z=[];
+  /* 시작 금액 : 학교 돈에서 넘어온 돈에서 첫 등록금과 취업 후 갚을 대출을 뺀 것 */
+  const b0=Math.max(0,left)+Math.max(s['청약 잔액'],s['청약 목표 잔액'])-((A.later||0)-(have-left))+s['비상금'];let bal=b0,net=b0,sh=0,pm=0;
+  for(const x of out){const y=x.y,n=y.n,kk=stageOf(A,n),lv=livingOn(A,kk),home=kk===2&&lv?loanPay(s):0,cost=y.c/12,q=lv?livingOf(A,kk).filter(z=>z.a>0):[],sum=q.reduce((t,z)=>t+z.a,0),f=sum?(cost-home)/sum:0;
+    const fix=[...(home?[{n:'주택대출 갚기',a:home,s:'원금과 이자'}]:[]),...(q.length?q.map(z=>({n:z.n,a:z.a*f,s:'생활비'})):[{n:'생활비',a:cost,s:kk===2?'주택대출 갚는 돈까지':'항목은 장기 탭에서 적을 수 있어요'}])];
+    const t1=semFee(s,2*n,d),t2=semFee(s,2*n+1,d),h=t1+t2>0?t1/(t1+t2):.5,use=x.nd-(x.short-sh),gain=x.net-net-x.F0+use;
+    for(let i=0;i<12;i++){const m=addM(J,12*(n-1)+i),r=[{n:'월급',a:y.i/12,s:`연봉 ${won(y.s)} · 세금 뗀 돈`}];
+      if(i===11&&y.b>0)r.push({n:'성과급',a:y.b,s:'세금 뗀 돈'});if(i===11&&Math.abs(gain)>=1)r.push({n:gain<0?'투자 손실과 세금':'투자로 번 돈',a:gain,s:'1년치 · 이자와 돌려받은 세금까지'});
+      const t=i===5?y.t*h:i===11?y.t*(1-h):0;if(t>=1)r.push({n:'대학원 등록금',a:-t,s:'학기마다'});if(i===11&&use>=1)r.push({n:'집 사는 데 쓰기',a:-use,s:x.yr===s['입주 연도']?'입주할 때 필요한 돈':'계약금'});
+      r.push(...fix.map(z=>({...z,a:-z.a})));const I=r.reduce((t,z)=>t+Math.max(0,z.a),0),O=r.reduce((t,z)=>t+Math.max(0,-z.a),0),e=K?.by[addM(m,-1)];bal+=I-O;
+      Z.push({m,x,r,fix,I,O,bal,p:e?.p||0,c:e?.c||0,i})}
+    net=x.net;sh=x.short}
+  return{Z,A,L,R,b0,out,now1:have-left,K}}
 document.querySelectorAll('[name=mnv]').forEach(e=>e.onchange=()=>{v=e.value;redraw()});
-$('wjy').onchange=()=>{wy=+$('wjy').value;redraw()};
-const step=d=>{const o=[...$('wjy').options].map(x=>+x.value),i=o.indexOf(wy)+d;if(o[i]!=null){wy=o[i];redraw()}};$('wjp').onclick=()=>step(-1);$('wjn').onclick=()=>step(1);
-$('wje').onclick=()=>{if(db&&ready&&!VIEW)ED.yr(wy)};
-views.push(()=>{if($('money').hidden)return;const A=S.asset,E=A?.endMonth||'2029-02',on=v||(ym(today())>E?'w':'s'),J=addM(E,1);
+$('wjy').onchange=()=>{wm=$('wjy').value;redraw()};$('wjz').onchange=()=>redraw();
+const step=d=>{const o=[...$('wjy').options].map(x=>x.value),i=o.indexOf(wm)+d;if(o[i]){wm=o[i];redraw()}};$('wjp').onclick=()=>step(-1);$('wjn').onclick=()=>step(1);
+$('wjf').onclick=e=>{const b=e.target.closest('[data-wio]');if(b){wio=b.dataset.wio;redraw()}};
+let yn=1;$('wje').onclick=()=>{if(db&&ready&&!VIEW)ED.yr(yn)};
+views.push(()=>{if($('money').hidden)return;const E=S.asset?.endMonth||'2029-02',cur=ym(today()),on=v||(cur>E?'w':'s'),J=addM(E,1);
   $('mnv1').checked=on==='s';$('mnv2').checked=on==='w';$('mnl1').textContent=`학교 돈 (~${lab(E)})`;$('mnl2').textContent=`직장인 돈 (${lab(J)}~)`;$('mnS').hidden=on==='w';$('mnW').hidden=on!=='w';if(on!=='w')return;
-  const L=A&&A.set&&A.years?savings():null,no=L==null||!Object.values(A.years).some(Boolean);$('wjg').hidden=$('wjo').hidden=no;$('wje').hidden=!!VIEW;
-  if(no){$('wjh').textContent='통장 잔액과 장기 탭의 해마다 계획이 있어야 볼 수 있어요.';for(const i of['wjl','wjb','wjs','wjc','wjd'])$(i).textContent='';$('wch').innerHTML='';return}
-  const s=A.set,k=+(document.querySelector('[name=rt]:checked')?.value||1),R=s['수익률 '+k],{out}=assetPath(R,L,s['집값 상승률 '+$('ag').value],aid());if(!out.some(x=>x.y.n===wy))wy=out[0].y.n;
-  const ix=out.findIndex(x=>x.y.n===wy),x=out[ix],y=x.y,n=y.n,m0=addM(J,12*(n-1)),m1=addM(m0,11),kk=stageOf(A,n),lv=livingOn(A,kk),home=kk===2&&lv?loanPay(s):0,inM=y.i/12,outM=y.c/12,left=inM-outM;
-  $('wjy').innerHTML=out.map(o=>`<option value="${o.y.n}">${o.y.n}년차 (${lab(addM(J,12*(o.y.n-1)))}부터)</option>`).join('');$('wjy').value=n;$('wjp').disabled=ix===0;$('wjn').disabled=ix===out.length-1;
-  $('wjh').textContent=`직장인 ${n}년차 · ${lab(m0)} ~ ${lab(m1)}`;$('wjl').textContent=left<0?'한 달에 모자라는 돈':'한 달에 남는 돈';$('wjb').textContent=won(Math.abs(Math.round(left)));
-  $('wjs').textContent=`월급 ${won(Math.round(inM))}에서 생활비 ${won(Math.round(outM))}을 뺐어요.${y.t>0||y.b>0?` ${[y.t>0&&'등록금',y.b>0&&'성과급'].filter(Boolean).join('과 ')}은 아래 "1년 돈"에 따로 있어요.`:''}`;
-  $('wjc').textContent=`${lab(m1)}에는 ${won(Math.round(x.net))}`;$('wjd').textContent=`장기 탭의 계획과 같은 계산이에요. 연 ${+(R*100).toFixed(2)}%로 투자하고, 집값과 주택대출은 넣지 않은 금액이에요. 학교 돈에서 넘어온 ${sg(L)}에서 시작해요.`;
-  chart('wch',out.map(o=>o.net),out.map(o=>`${String(o.yr).slice(2)}년`));
-  /* 한 달 돈 : 생활비 항목은 장기 탭에 적은 비율대로 보여 준다 */
-  const li=lv?livingOf(A,kk).filter(q=>q.a>0):[],ls=li.reduce((t,q)=>t+q.a,0),f=ls?(outM-home)/ls:0;
-  $('wj1').innerHTML=W('월급 (세금 뗀 돈)',`연봉 ${won(y.s)} · 1년 세후 수입 ${won(y.i)}을 12로 나눈 금액`,'+'+won(Math.round(inM)))+(home?W('주택대출 갚기','원금과 이자','−'+won(Math.round(home))):'')+(li.length?li.map(q=>W(esc(q.n),'','−'+won(Math.round(q.a*f)))).join(''):W('생활비',kk===2?'주택대출 갚는 돈까지 · 항목은 장기 탭에서 적을 수 있어요':'항목은 장기 탭에서 적을 수 있어요','−'+won(Math.round(outM))))+W(left<0?'<b>모자라는 돈</b>':'<b>남는 돈</b>','',sg(left),B);
-  $('wj2').innerHTML=W('남는 돈 12달','',sg(left*12))+(y.b>0?W('성과급','세금 뗀 돈','+'+won(Math.round(y.b))):'')+(y.t>0?W('대학원 등록금','','−'+won(Math.round(y.t))):'')+W('<b>1년에 남는 돈</b>','',sg(x.F0),B);
-  $('wj3').innerHTML=[['학자금 등 대출 갚기','',x.p1],['청약','',x.sub],['연금저축','',x.pen],['ISA',x.rf>0?`작년에 돌려받은 세금 ${won(Math.round(x.rf))} 포함`:'',x.isa],['일반 계좌','',x.gen]].filter(q=>q[2]>=1).map(q=>W(q[0],q[1],won(Math.round(q[2])))).join('')||'<li class="s">이 해에는 넣을 돈이 없어요.</li>';
-  if(x.nd>0)$('wj3').innerHTML+=W('집 사는 데 쓰기',x.yr===s['입주 연도']?'입주할 때 필요한 돈':'계약금','−'+won(Math.round(x.nd)));
-  $('wu1').textContent=`${left<0?'모자라는 돈':'남는 돈'} ${won(Math.abs(Math.round(left)))}`;$('wu2').textContent=`${x.F0<0?'모자라는 돈':'남는 돈'} ${won(Math.abs(Math.round(x.F0)))}`;$('wu3').textContent=[['대출',x.p1],['청약',x.sub],['연금저축',x.pen],['ISA',x.isa],['일반 계좌',x.gen]].filter(q=>q[1]>=1).map(q=>q[0]).join(', ')||'넣을 돈이 없어요';$('wu4').textContent=`${lab(m0)} ~ ${lab(m1)}`;
-  /* 달마다 : 등록금은 8월과 2월에, 성과급은 나오는 달을 몰라서 2월에 넣는다 */
-  const d=aidN(s,aid()),t1=semFee(s,2*n,d),t2=semFee(s,2*n+1,d),h=t1+t2>0?t1/(t1+t2):.5,K=kcPlan();let c=0,pb=0;const rows=[];
-  for(let i=0;i<12;i++){const m=addM(m0,i),t=i===5?y.t*h:i===11?y.t*(1-h):0,b=i===11?y.b:0,q=left-t+b,e=K?.by[addM(m,-1)],w=e?e.p+e.c:0;c+=q;pb+=w;
-    rows.push(`<li><div>${lab(m)}<span class="s">월급 ${won(Math.round(inM))} − 생활비 ${won(Math.round(outM))}${t>0?`<br>등록금 −${won(Math.round(t))}`:''}${b>0?`<br>성과급 +${won(Math.round(b))}`:''}${w?`<br>${[e.p&&`페이머니 +${won(e.p)}`,e.c&&`쿠팡캐시 +${won(e.c)}`].filter(Boolean).join(' · ')}`:''}</span></div><span style="text-align:right;flex:none;line-height:1.35"><b class="num" style="display:block;color:${q<0?'var(--red)':'light-dark(#12733f,#b8f5d0)'}">${q<0?'':'+'}${sg(q)}</b><span class="s num" style="display:block">올해 ${sg(c)}</span></span></li>`)}
-  $('wj4').innerHTML=rows.join('');$('wj5').textContent=`"올해"는 ${lab(m0)}부터 더한 금액이에요.${pb?` 페이머니와 쿠팡캐시는 이 해에 모두 ${won(pb)}이고, 남는 돈에는 더하지 않았어요.`:''}${y.b>0?' 성과급은 나오는 달을 몰라서 2월에 넣었어요.':''}`});
+  const P=workPlan();$('wjg').hidden=$('wjo').hidden=!P;$('wje').hidden=!!VIEW;
+  if(!P){$('wjh').textContent='통장 잔액과 장기 탭의 해마다 계획이 있어야 볼 수 있어요.';for(const i of['wjb','wjl','wjs','wjk','wjc','wjd'])$(i).textContent='';$('wch').innerHTML='';return}
+  const{Z,A,R}=P;if(!Z.some(z=>z.m===wm))wm=Z.find(z=>z.m===cur)?.m||Z[0].m;const ix=Z.findIndex(z=>z.m===wm),z=Z[ix],x=z.x,mn=+wm.slice(5),last1=Z.at(-1),e=$('wjy'),key=Z[0].m+last1.m;yn=x.y.n;
+  if(e.dataset.v!==key){e.dataset.v=key;e.innerHTML=P.out.map(o=>`<optgroup label="직장인 ${o.y.n}년차">${Z.filter(q=>q.x===o).map(q=>`<option value="${q.m}">${lab(q.m)}</option>`).join('')}</optgroup>`).join('')}e.value=wm;$('wjp').disabled=!ix;$('wjn').disabled=ix===Z.length-1;
+  $('wjh').textContent=`${lab(wm)} 말 예상 잔액 · 직장인 ${yn}년차`;$('wjb').textContent=sg(z.bal);$('wjl').textContent=`이 달에 ${z.I<z.O?'모자라는':'남는'} 돈 ${won(Math.abs(R0(z.I-z.O)))}`;$('wjs').textContent='통장, 청약, 연금저축, ISA를 더하고 남은 대출을 뺀 금액이에요.';
+  let kp=0;if(P.K){kp=P.K.a+P.K.got;for(const m in P.K.by)if(addM(m,1)<=wm)kp+=P.K.by[m].p+P.K.by[m].c}$('wjk').textContent=z.p||z.c?`${[z.p&&`페이머니 +${won(z.p)}`,z.c&&`쿠팡캐시 +${won(z.c)}`].filter(Boolean).join(', ')}도 들어와요 (안 쓰고 모으면 모두 ${won(kp)})`:'';
+  $('wjc').textContent=`${lab(last1.m)} 말에는 ${sg(last1.bal)}`;$('wjd').textContent=`학교 돈에서 넘어온 ${sg(P.L)}에서 첫 등록금과 대출을 빼고 시작해요. 연 ${+(R*100).toFixed(2)}%로 투자하고, 집값과 주택대출은 넣지 않았어요.`;chart('wch',Z.map(q=>q.bal),Z.map(q=>lab(q.m)));
+  $('cms').innerHTML=`들어올 돈 ${inC(won(R0(z.I)))} · 나갈 돈 ${outC(won(R0(z.O)))} · 월말 잔액 ${sg(z.bal)}`;
+  $('wt1').innerHTML=`나갈 돈 ${outC(won(R0(z.O)))}`;$('wu1').innerHTML=`들어올 돈 ${inC(won(R0(z.I)))} · 모두 ${z.r.length}개`;
+  $('wjf').innerHTML=[['','전체'],['o','지출'],['i','수입']].map(([k,t])=>`<button type="button" data-wio="${k}" aria-pressed="${k===wio}">${t}<span class="num">${z.r.filter(q=>!k||(q.a<0)===(k==='o')).length}</span></button>`).join('');
+  $('wj1').innerHTML=z.r.filter(q=>!wio||(q.a<0)===(wio==='o')).map(q=>li(esc(q.n),`<b>${q.a<0?outC('지출'):inC('수입')}</b> · ${esc(q.s)}`,CO(q.a))).join('');
+  /* 갚을 돈 : 취업 후 갚을 대출. 모은 돈으로 먼저 갚고, 남은 것은 1년차에 갚는다. 예상 잔액에서는 처음부터 빼 두었다 */
+  const p1=P.out[0].p1,owe=(A.later||0)-P.now1;$('wj6').innerHTML=!A.later?'<li class="s">취업 후 갚을 대출이 없어요.</li>':li('취업 후 갚을 대출',[P.now1>=1&&`모은 돈으로 ${won(R0(P.now1))} 먼저 갚아요`,p1>=1&&`1년차에 ${won(R0(p1))} 갚아요`,owe-p1>=1&&`${won(R0(owe-p1))}이 남아요`].filter(Boolean).join('<br>')+'<br>예상 잔액에서 이미 뺐어요',won(A.later));
+  const N=Z.slice(ix,ix+ +$('wjz').value);$('wt4').textContent=`${lab(N.at(-1).m)} 말 ${sg(N.at(-1).bal)}`;$('wu4').textContent=`${lab(wm)}부터 ${N.length}달`;
+  $('wj4').innerHTML=N.map(q=>`<li${q.m===wm?' style="font-weight:700"':''}><div>${lab(q.m)} 말<span class="s" style="font-weight:400">들어올 돈 ${inC(won(R0(q.I)))} · 나갈 돈 ${outC(won(R0(q.O)))}</span></div><span class="num"${q.bal<0?' style="color:var(--red)"':''}>${sg(q.bal)}</span></li>`).join('');
+  $('wj5').textContent='등록금은 8월과 2월에, 성과급과 투자로 번 돈은 2월에 한 번에 넣었어요.';
+  $('wt2').innerHTML=outC(won(R0(z.fix.reduce((t,q)=>t+q.a,0))));$('wu2').textContent=`직장인 ${yn}년차 · ${z.fix.length}개`;$('wj2').innerHTML=z.fix.map(q=>li(esc(q.n),esc(q.s),CO(-q.a))).join('');
+  const G=[['대출 갚기','',x.p1],['청약','',x.sub],['연금저축','',x.pen],['ISA',x.rf>0?`작년에 돌려받은 세금 ${won(R0(x.rf))} 포함`:'',x.isa],['일반 계좌','',x.gen]].filter(q=>q[2]>=1);
+  $('wt3').textContent=`1년에 ${won(R0(G.reduce((t,q)=>t+q[2],0)))}`;$('wu3').textContent=G.map(q=>q[0]).join(', ')||'넣을 돈이 없어요';$('wj3').innerHTML=G.map(q=>li(q[0],q[1],won(R0(q[2])))).join('')||'<li class="s">이 해에는 넣을 돈이 없어요.</li>'});
 }
 </script>
 <script>connect()</script>
