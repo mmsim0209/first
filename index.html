@@ -485,7 +485,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 29일 21시 50분';let fresh=false;
+const VER='12월 29일 22시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1051,8 +1051,8 @@ $('td').onclick=e=>{const q=e.target.dataset.q;if(q)put('todos',{i:{[q]:{d:e.tar
 const OD=[['SQL 오답 114, 128, 132, 135번',' 또 틀린 것 먼저 (20분)'],['SQL 오답 1~19번',' 데이터 모델링 (40분)'],['SQL 오답 20~36번',' 키와 정규화 (40분)'],['SQL 오답 37~49번',' 반정규화 (30분)'],['SQL 오답 50~68번',' SQL 기초와 함수 (40분)'],['SQL 오답 69~87번',' 변환·날짜·JOIN (40분)'],['SQL 오답 88~105번',' 1단원 (40분)'],['SQL 오답 106~126번',' 2·3·6·7단원 (40분)'],['SQL 오답 127~144번',' 4·5단원 (40분)'],['SQL 오답 ★ 문제만',' 다시 풀기 (50분)'],['SQL 오답 개념',' 13쪽 모두 읽기 (40분)'],['SQL 오답 또 틀린 것만',' 마지막으로 풀기 (30분)']];
 /* 빈 달 채우기 : 고른 해의 목록에서 할 일이 하나도 없는 달을 찾아, 그 달의 공부 계획·시험·학교 일정으로 할 일을 만들어 보여 준다. 저장을 눌러야 들어간다 */
 const odLeft=()=>{const T=Object.values(S.days?.i||{}).flatMap(x=>Object.values(x?.t||{})).filter(Boolean).map(x=>x.t||'');return OD.filter(o=>!T.some(t=>t.startsWith(o[0])))};
-/* 넣을 날 고르기 : 내일부터 SQLD 시험 전날까지, 할 일이 하나도 없는 날에 고르게 놓는다. 빈 날이 모자라면 공부 시간이 가장 적은 날을 쓴다 */
-function odPlan(){const L=odLeft(),end=subEnd('SQLD'),a=addD(today(),1);if(!L.length||!end||end<=a)return[];const all=[];for(let d=a;d<end;d=addD(d,1)){const t=tasks(d);all.push({d,n:t.length,m:timeOf(t).m})}
+/* 넣을 날 고르기 : 내일부터 SQLD 시험 전날까지(계절학기 1월 11~22일은 빼고), 할 일이 하나도 없는 날에 고르게 놓는다. 빈 날이 모자라면 공부 시간이 가장 적은 날을 쓴다 */
+function odPlan(){const L=odLeft(),end=subEnd('SQLD'),a=addD(today(),1);if(!L.length||!end||end<=a)return[];const all=[];for(let d=a;d<end;d=addD(d,1)){if(d>='2027-01-11'&&d<='2027-01-22')continue;const t=tasks(d);all.push({d,n:t.length,m:timeOf(t).m})}
   const free=all.filter(x=>!x.n),k=L.length;let use;if(free.length>=k)use=L.map((_,i)=>free[k===1?0:Math.round(i*(free.length-1)/(k-1))]);
   else use=[...free,...all.filter(x=>x.n).sort((p,q)=>p.m-q.m||p.n-q.n||(p.d<q.d?-1:1)).slice(0,k-free.length)].sort((p,q)=>p.d<q.d?-1:1);
   return use.map((x,i)=>({...x,t:L[i][0]+L[i][1]}))}
@@ -1070,15 +1070,12 @@ function fillM(m){const n=+m.slice(5),z=m+'-'+last(m),nz=addM(m,1),D=liveDays(),
   /* 4. 방학 : 학기가 아닌 달에는 정리하고 준비할 것 */
   else{const c=(t,k,d)=>add(t,k,`~${day(m+'-'+p2(d))}`,m+'-'+p2(d));if(n===1||n===7)c('지난 학기 성적 확인하고 졸업 탭에 적기','학교',15);if(n===1||n===2||n===8)c('다음 학기 수강신청과 등록 날짜 확인하기','학교',20);c('방학 근무 일정 근무 달력에 적기','생활',10);c('이력서와 자기소개서에 지난 학기에 한 것 더하기','취업',25);if(!Object.keys(G).length)c('이 달에 공부할 것 정해서 공부 탭에 날짜별로 적기','공부',5)}
   return out.sort((a,b)=>a.o<b.o?-1:1).slice(0,12)}
-/* 강의 끝낸 계획으로 고치기 : 강의를 다 들었는데 계획에 남은 강의를 문제 풀이로 바꾸고, 12월 23~25일에 학교에서 하느라 PDF를 제대로 못 본 자바는 뒤의 주말 세 번에 한 번 더 보게 넣는다. 오늘부터의 체크 안 한 SQLD·정처기 할 일만 고친다 (ADsP·리눅스처럼 나중에 들을 강의는 그대로) */
-/* 강의에서 다시 볼 곳 : SQL 개념정리와 공부 탭에 적혀 있던 강의 번호, 시간, 교재 쪽수. [찾는 글, 다시 볼 곳, 기본문제 단원] */
-const LEC=[[/문자|숫자|REGEXP/i,'강의 9번 0:00~1:24:12, 교재 p.122~135','9'],[/변환|날짜|CASE|NULL|함수\s*2/i,'강의 9번 1:24:12~끝, 교재 p.135~145','10'],[/(?<!OUTER |CROSS |SELF )JOIN|조인/i,'강의 10번 0:00~1:11:30, 교재 p.158~171','11'],[/OUTER|CROSS|SELF|계층형|집합\s*연산/i,'강의 10번 1:11:30~끝, 교재 p.171~188','12'],[/서브쿼리|인라인|뷰/,'강의 12번, 교재 p.206~226','13'],[/집계|GROUP BY|HAVING/i,'강의 13번 0:00~1:01:39, 교재 p.234~243','14'],[/그룹\s*함수|ROLLUP|CUBE|GROUPING|PIVOT/i,'강의 13번 1:01:39~1:51:24, 교재 p.244~255','15'],[/윈도우|TOP-?N/i,'강의 13번 1:51:24~끝, 교재 p.255~268','16'],[/DDL|CREATE|ALTER|DROP|TRUNCATE|제약\s*조건/i,'강의 8번 0:00~1:44:43, 교재 p.288~309','17·18'],[/TCL|트랜잭션|COMMIT|ROLLBACK/i,'강의 11번 0:00~58:38, 교재 p.316~324',''],[/DCL|GRANT|REVOKE/i,'강의 11번 58:38~끝, 교재 p.324~329','']],
-  /* 아직 들을 강의 : 12월 31일에 몰아 듣기로 한 8번과 11번. [번호, 언제부터, 언제까지, 교재, 내용, 분] */
-  LTO=[[8,'0:00','26:40','288~293','DDL 개요·실습 테이블',27],[8,'26:40','1:04:36','293~301','테이블 생성',38],[8,'1:04:36','1:36:39','301~307','테이블 변경',32],[8,'1:36:39','끝','307~309','테이블 삭제',8],[11,'0:00','34:46','316~320','트랜잭션',35],[11,'34:46','58:38','321~324','TCL',24],[11,'58:38','끝','324~329','DCL',28]],
+/* 아직 들을 강의 : 12월 31일에 몰아 듣기로 한 8번과 11번. [번호, 언제부터, 언제까지, 교재, 내용, 분] */
+const LTO=[[8,'0:00','26:40','288~293','DDL 개요·실습 테이블',27],[8,'26:40','1:04:36','293~301','테이블 생성',38],[8,'1:04:36','1:36:39','301~307','테이블 변경',32],[8,'1:36:39','끝','307~309','테이블 삭제',8],[11,'0:00','34:46','316~320','트랜잭션',35],[11,'34:46','58:38','321~324','TCL',24],[11,'58:38','끝','324~329','DCL',28]],
   /* 한 강의는 한 줄로 : "강의 8번 끝까지 + 교재 p.288~309 DDL (1시간 45분)". 앞을 이미 들었으면 "1:04:36부터 끝까지" */
   LNM={8:'DDL 테이블 만들기·바꾸기·지우기',11:'트랜잭션·TCL·DCL'},lecLn=L=>`강의 ${L[0][0]}번 ${L[0][1]==='0:00'?'':L[0][1]+'부터 '}끝까지 + 교재 p.${L[0][3].split('~')[0]}~${L.at(-1)[3].split('~')[1]} ${LNM[L[0][0]]} (${hm(L.reduce((t,x)=>t+x[5],0))})`,
-  lecOf=t=>LEC.filter(x=>x[0].test(t)),/* "다시 볼 곳"은 쓰지 않는다. 걸리는 시간(괄호)만 남기고 지운다 */
-  lecIn=t=>t,noRef=t=>t.replace(', 틀린 것 ★ 표시, 정답은 p.229부터',', 틀린 것 ★').replace(/\s*·\s*다시 볼 곳:.*?(?=\s*\([^()]*(?:시간|분)[^()]*\)\s*$|$)/,'').trim();
+  /* "다시 볼 곳"은 쓰지 않는다. 걸리는 시간(괄호)만 남기고 지운다 */
+  noRef=t=>t.replace(', 틀린 것 ★ 표시, 정답은 p.229부터',', 틀린 것 ★').replace(/\s*·\s*다시 볼 곳:.*?(?=\s*\([^()]*(?:시간|분)[^()]*\)\s*$|$)/,'').trim();
 /* 노랭이(SQL 자격검정 실전문제) : 1과목 p.3~28, 2과목 p.31~132만 푼다. 3과목 고급활용·튜닝과 전문가 실기문제(p.133~228)는 풀지 않는다.
    YA 1월 4~8일에 크게, YS 계절학기(1월 11~22일)에는 짧은 개념·복습만, YZ 계절학기 뒤에 남은 장 */
 const YA=[['2027-01-04','노랭이 1과목 전부 p.3~28 풀고 채점, 틀린 것 ★ (2시간 40분)'],['2027-01-05','노랭이 2과목 1장 SQL 기본 p.31~49 풀고 채점, 틀린 것 ★ (2시간 40분)'],['2027-01-06','노랭이 2과목 1장 SQL 기본 p.50~64 풀고 채점, 틀린 것 ★ (2시간 20분)'],['2027-01-07','노랭이 2과목 2장 SQL 활용 p.65~87 풀고 채점, 틀린 것 ★ (3시간)'],['2027-01-08','노랭이 2과목 2장 SQL 활용 p.88~110 풀고 채점, 틀린 것 ★ (2시간 40분)']],
@@ -1086,30 +1083,6 @@ const YA=[['2027-01-04','노랭이 1과목 전부 p.3~28 풀고 채점, 틀린 �
   YZ=['노랭이 2과목 3장 관리 구문 p.111~121 풀고 채점, 틀린 것 ★ (1시간 30분)','노랭이 2과목 3장 관리 구문 p.122~132 풀고 채점, 틀린 것 ★ (1시간 30분)'],
   /* 다시 풀기 : [언제부터, 언제까지, 할 일, 시간] */
   YR=[['2027-01-25','2027-01-31','노랭이 ★만 다시 : 1과목 p.3~28',' (1시간)'],['2027-02-01','2027-02-07','노랭이 ★만 다시 : 2과목 1장 p.31~64',' (1시간)'],['2027-02-08','2027-02-14','노랭이 ★만 다시 : 2과목 2장 p.65~110',' (1시간 30분)'],['2027-02-15','2027-02-21','노랭이 ★만 다시 : 2과목 3장 p.111~132',' (1시간)'],['2027-03-01','2027-03-07','노랭이 두 번 틀린 것만 마지막으로',' (1시간 30분)']];
-const JV=['2026-12-23','2026-12-24','2026-12-25'],isJv=t=>/자바|java/i.test(t);
-function lecPlan(){const now=today(),D=liveDays(),A=[],B=[],C=[],all=Object.keys(D).filter(d=>d>=now).sort().flatMap(d=>tasks(d)).filter(x=>x.d!=='Y'&&/^(SQLD|정처기)/.test(x.s||'')&&x.date<(subEnd(x.s)||'9')),G={};
-  /* 1. 같은 단원의 강의가 며칠 이어지면 기본문제, 오답과 개념, 변형문제 순서로 나눈다 */
-  /* 강의 번호가 적힌 것은 시간이 살아 있으니 그대로 둔다 */
-  const R=[];all.filter(x=>/강의/.test(x.t)&&!/강의계획|강의\s*\d+번/.test(x.t)).forEach(x=>{const k=x.s+'|'+x.t.split(/\s*(?:남은\s*)?강의/)[0].trim();(G[k]??=[]).push(x)});
-  /* 1월 4~24일은 아래 yelPlan이 짠다. 그 뒤에 남은 강의는 노랭이 틀린 문제 다시 풀기로 */
-  const E=[],X=[];for(const k in G){G[k]=G[k].filter(x=>{if(x.s!=='SQLD'||x.date<'2027-01-04')return true;if(x.date>'2027-01-24')A.push({...x,to:'노랭이 틀린 문제 다시 풀기 (1시간)'});return false});if(!G[k].length)delete G[k]}
-  for(const[k,L]of Object.entries(G)){const n=k.split('|')[1],sql=k.startsWith('SQLD'),pre=n&&n!=='SQLD'?n+' ':'',st=!sql?['헷갈린 곳 다시 보고 문제 풀기','틀린 문제 다시 풀기']:L.length===1?['기본문제 30문제 풀고 틀린 개념 보기']:L.length===2?['기본문제 30문제 풀고 틀린 개념 보기','변형문제 30문제와 오답']:['기본문제 30문제 풀고 채점','틀린 문제 다시 풀고 개념정리 읽기','변형문제 30문제와 오답','틀린 문제만 한 번 더'];
-    const rf=sql?lecOf(n):[],un=rf.filter(q=>q[2]).map(q=>q[2]+'단원').join('·');L.forEach((x,i)=>{const h=x.t.match(/\s*\([^()]*(?:시간|분|h|m)[^()]*\)\s*$/)?.[0].trim();let to=pre+st[Math.min(i,st.length-1)];if(un)to=to.replace(/(기본문제|변형문제) 30문제/,`$1 ${un} 30문제`);A.push({...x,to:lecIn(to+(h?' '+h:''),rf)})})}
-  A.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-  /* 2. 자바 복습 : 그날 적어 둔 할 일을 그대로 가져온다. 3. 그 앞에 잡힌 자바 다시 보기는 뺀다 */
-  const T=Object.values(D).flatMap(x=>Object.values(x?.t||{})).filter(Boolean).map(x=>x.t||''),jt=d=>`자바 ${md(d)} 복습`,left=JV.filter(d=>!T.some(t=>t.startsWith(jt(d)))),end=subEnd('정처기 실기'),t1=addD(now,1);let sat='2027-01-16';if(sat<t1)sat=t1;while(new Date(sat+'T00:00:00Z').getUTCDay()!==6)sat=addD(sat,1);
-  /* 자바 PDF 다시 보기가 쪽수까지 적혀 이미 잡혀 있으면 겹쳐 넣지 않는다 */
-  const got=Object.keys(D).filter(d=>d>'2026-12-25').some(d=>tasks(d).some(x=>isJv(x.t)&&/다시\s*보기|복습/.test(x.t)&&/\d+-\d+/.test(x.t)&&!/헷갈/.test(x.t)));
-  if(left.length&&!got&&(!end||addD(sat,15)<end)){const old1=all.find(x=>isJv(x.t)&&/\d+-(\d+)\s*~\s*(?:\d+-)?(\d+)/.test(x.t)),r=old1?.t.match(/(\d+)-(\d+)\s*~\s*(?:\d+-)?(\d+)/);
-    left.forEach((d,i)=>{const j=JV.indexOf(d),W=[0,1].map(q=>addD(sat,i*7+q)).map(q=>({q,h:/병원|근무/.test([D[q]?.s,D[q]?.y,D[q]?.m].join(' '))?1:0,m:timeOf(tasks(q)).m})).sort((x,y)=>x.h-y.h||x.m-y.m||(x.q<y.q?-1:1)),was=tasks(d).filter(x=>isJv(x.t)).map(x=>x.t.replace(/\s*\([^()]*(?:시간|분|h)[^()]*\)/g,'').replace(/\s*강의(\s*듣기)?/g,'').trim()).filter(Boolean).join(', ');
-      let c=was;if(!c&&r){const f=+r[2],w=(+r[3]-f+1)/3;c=`${r[1]}-${Math.round(f+w*j)}~${r[1]}-${Math.round(f+w*(j+1))-1}`}C.push({d:W[0].q,t:`${jt(d)}: ${(c||'그날 공부한 곳').slice(0,150)} PDF 제대로 다시 보기 (1시간)`})})}
-  all.filter(x=>isJv(x.t)&&/헷갈|복습/.test(x.t)&&!/^자바 \d+월 \d+일 복습/.test(x.t)&&!A.some(y=>y.k===x.k&&y.date===x.date)&&(C.length||T.some(t=>/^자바 \d+월 \d+일 복습/.test(t)))).forEach(x=>B.push(x));
-  /* 4. 8번, 11번 강의 : 이미 하나라도 들어 있으면 그 번호는 넣지 않는다. 30일과 31일에 똑같이 잡힌 복습은 31일 것을 뺀다 */
-  const ld=now>'2026-12-31'?now:'2026-12-31',sec=t=>t==='끝'?1e6:t.split(':').reduce((a,b)=>a*60+ +b,0),LR=Object.keys(D).flatMap(d=>tasks(d)).flatMap(x=>[...x.t.matchAll(/강의\s*(\d+)번\s*(\d+(?::\d+)+)\s*~\s*(\d+(?::\d+)+|끝)/g)].map(m=>({n:+m[1],a:sec(m[2]),z:sec(m[3]),y:x.d==='Y',d:x.date}))),
-    NL=now>'2027-01-10'?[]:LTO.filter(x=>!LR.some(r=>r.n===x[0]&&(r.y||r.d>=now)&&r.a<=sec(x[1])+30&&r.z>=sec(x[2])-30)).filter(x=>!T.some(t=>new RegExp('^강의 '+x[0]+'번[^+]*끝까지').test(t))),N=[8,11].map(n=>NL.filter(x=>x[0]===n)).filter(L=>L.length).map(L=>({d:ld,t:lecLn(L)})),stem=t=>t.replace(/\s*\([^()]*(?:시간|분|h)[^()]*\)\s*$/,'').trim(),
-    M=N.length?all.filter(x=>x.date==='2026-12-31'&&x.s==='SQLD'&&tasks('2026-12-30').some(y=>stem(y.t)===stem(x.t))):[];
-  return{A,B:C.length?B:[],C,R:R.filter(x=>!M.some(y=>y.k===x.k&&y.date===x.date)),N:[...N,...E],M:[...M.map(x=>({...x,why:'30일에 똑같은 할 일이 있어서 빼요'})),...X]}}
-/* 처음 열었을 때 한 번 : 8·11번 강의를 넣고 1월 4일부터의 강의를 노랭이로 바꾸고 하루 시간표 글을 지운다. 화면 아래 "되돌리기"로 되돌릴 수 있고, 다시 저절로 바꾸지 않는다 */
 /* 여러 줄로 나뉘어 들어간 8번, 11번 강의를 한 줄로 합친다. 이미 체크한 부분은 그대로 두고 남은 것만 합친다 */
 const ONLYQ='서브쿼리·그룹 함수 문제만 풀기: SQL 기본문제 13·15단원 60개 + 그 단원 실전핵심문제 (2시간)';
 function lecJoin(){const i={},all=Object.keys(liveDays()).sort().flatMap(d=>tasks(d)).filter(x=>x.d!=='Y');let c=0;
@@ -1136,13 +1109,13 @@ function yelPlan(){const i={},id=newId(),now=today(),D=liveDays(),sq=subEnd('SQL
   /* 틀린 것 다시 : 아직 안 들어 있을 때만 */
   const A=Object.keys(D).flatMap(d=>tasks(d));if(!A.some(x=>x.t.startsWith('노랭이 ★만 다시'))&&A.filter(x=>x.s==='SQLD'&&x.d!=='Y'&&x.date>'2027-01-25'&&/노랭이/.test(x.t)).length<4)YR.forEach(q=>{const d=pick(q[0],q[1]);if(d)add(d,q[2]+q[3])});
   return i}
-/* 저절로 한 번 고치기. 화면 아래 "되돌리기"를 누르면 처음 상태로 돌아가고, 다시 저절로 바꾸지 않는다 */
-let fixing=false;async function lecAuto(){const FIX='1229d';if(fixing||!fresh||!db||VIEW||!S.days?.i||!S.plan||S.plan.fix===FIX)return;fixing=true;
-  try{const was=JSON.parse(JSON.stringify(S.days)),all={},go=async i=>{if(!i||!Object.keys(i).length)return;for(const d in i){const a=all[d]??={};for(const k in i[d])if(k==='t')a.t={...a.t,...i[d].t};else a[k]=i[d][k]}await put('days',{i})};
-    await go(lecJoin());
-    if(!['1229b','1229c'].includes(S.plan.fix)){const{A,N,M}=lecPlan(),i={},id=newId(),at=d=>i[d]??={...(S.days.i[d]?{}:{s:'복습',y:'',m:''}),t:{}};N.forEach((x,j)=>at(x.d).t[id+'n'+j]={s:'SQLD',t:x.t,d:'N'});M.forEach(x=>at(x.date).t[x.k]=null);A.forEach(x=>at(x.date).t[x.k]={t:x.to});await go(i)}
-    await go(yelPlan());
-    await put('plan',{fix:FIX});if(Object.keys(all).length)bar1('공부 계획을 다시 짰어요. 1월 4~8일은 노랭이, 계절학기에는 짧은 복습이에요.',[['days',old(was,{i:all})]])}catch(e){console.error(e);fixing=false}}
+/* 저절로 한 번 고치기. 화면 아래 "되돌리기"를 누르면 처음 상태로 돌아가고, 다시 저절로 바꾸지 않는다.
+   plan의 pv가 5면 다 고친 것이다. 예전 화면이 남은 기기가 fix를 바꾸고 옛 노랭이를 넣었으면, 그것만 치우고 나머지 계획은 건드리지 않는다 */
+const oldY=()=>{const i={};Object.keys(liveDays()).filter(d=>d>=today()).flatMap(d=>tasks(d)).filter(x=>x.d!=='Y'&&/^노랭이 (1과목 [12]장 데이터|2과목 [123]장 .*(앞부분|뒷부분|[①②③])).*풀고 채점|^노랭이 (처음부터|이어서) 30문제/.test(x.t)).forEach(x=>{((i[x.date]??={t:{}}).t)[x.k]=null});return i};
+let fixing=false;async function lecAuto(){const FIX='1229d',P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i||!P||P.fix===FIX&&P.pv>=5)return;fixing=true;
+  try{const was=JSON.parse(JSON.stringify(S.days)),all={},done=P.pv>=5||P.fix===FIX,go=async i=>{if(!i||!Object.keys(i).length)return;for(const d in i){const a=all[d]??={};for(const k in i[d])if(k==='t')a.t={...a.t,...i[d].t};else a[k]=i[d][k]}await put('days',{i})};
+    await go(oldY());if(P.fix!==FIX)await go(lecJoin());if(!done)await go(yelPlan());
+    await put('plan',{fix:FIX,pv:5});if(Object.keys(all).length)bar1(done?'예전 화면이 넣은 계획을 치웠어요.':'공부 계획을 다시 짰어요. 1월 4~8일은 노랭이, 계절학기에는 짧은 복습이에요.',[['days',old(was,{i:all})]]);fixing=false}catch(e){console.error(e)}}
 views.push(()=>{if(fresh&&!fixing)setTimeout(lecAuto,0)});
 $('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length;if(!L.length)return;
   openDlg('SQL 오답 다시 풀기 넣기',`<p class="s">SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}개는 공부 시간이 적은 날에 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+L.map((x,i)=>`<div style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="oc${i}" checked aria-label="${esc(x.t)} 넣기" style="width:24px;min-height:24px;height:24px;flex:none"><label style="flex:1">${esc(x.t)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label></div>`).join(''),
