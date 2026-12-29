@@ -114,7 +114,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
   <div class="now"><h1 id="wjh" style="font-weight:500"></h1><p class="big num" id="wjb"></p><p id="wjl" style="margin-top:8px;font-weight:700"></p><p id="wjs"></p><p id="wjk"></p><p id="wju" style="font-weight:700"></p><div id="wfh"></div></div>
   <div class="fut"><h2 id="wjc"></h2><p class="s" id="wjd"></p><svg id="wch" class="ch" role="img" aria-label="직장인 월말 예상 잔액 그래프"></svg></div>
 </section>
-<div class="mon" id="wjo"><button type="button" id="wjp" aria-label="이전 달">‹</button><select id="wjy" aria-label="볼 달"></select><button type="button" id="wjn" aria-label="다음 달">›</button><p class="s" id="wjm"></p></div>
+<div class="mon" id="wjo"><button type="button" id="wjp" aria-label="이전 달">‹</button><select id="wjy" aria-label="볼 해"></select><select id="wjx" aria-label="볼 달"></select><button type="button" id="wjn" aria-label="다음 달">›</button><p class="s" id="wjm"></p></div>
 <section class="cols" id="wjg">
   <div><div class="hd"><h2>들어오고 나간 돈</h2><button type="button" id="wja">+ 추가</button></div><details class="fold" id="wf1" data-fold="1"><summary><div><b class="num" id="wt1"></b><span class="s" id="wu1"></span></div></summary><div id="wjf" class="pk" role="group" aria-label="지출과 수입 고르기"></div><ul id="wj1" class="lim" tabindex="0" aria-label="이 달에 들어오고 나갈 돈"></ul></details>
     <div class="hd" style="margin-top:28px"><h2>갚을 돈</h2></div><ul id="wj6"></ul></div>
@@ -1681,8 +1681,9 @@ let fdM='';const wkDate=()=>{if($('cancel').hidden)$('fd').value=wm&&wm!==ym(tod
 window.wkGo=m=>{wm=m;fdM=m};window.wkMsg=m=>{const z=workPlan()?.Z.find(q=>q.m===m);return z?` ${lab(m)} 말 예상 잔액은 ${sg(z.bal)}이에요.`+(z.used?z.used<=z.bud?` 이 달 생활비는 ${won(R0(z.bud-z.used))} 남았어요.`:` 이 달 생활비를 ${won(R0(z.used-z.bud))} 넘게 썼어요.`:''):''};
 $('wja').onclick=()=>{if(VIEW)return;fClear();wkDate();$('fn').focus()};
 ED.wbal=()=>{const m=wm<=ym(today())?wm:ym(today()),B=S.balances?.work,z=workPlan()?.Z.find(q=>q.m===m);if(!z)return;openDlg(`${lab(m)} 말 잔액 맞추기`,inp('wb1','지금 모은 돈 전체(원) · 비우면 맞추기를 지워요',B?.m===m?B.a.toLocaleString():'',`inputmode="numeric" placeholder="예상 ${won(R0(z.bal))}"`)+'<p class="s">통장, 청약, 연금저축, ISA를 모두 더하고 남은 대출을 뺀 금액을 적어요. 그 달 말 잔액이 이 금액이 되고, 뒤의 달은 여기서부터 다시 계산해요. 마지막으로 맞춘 한 달만 기억해요.</p>',async()=>{const t=$('wb1').value.trim();if(t&&!/\d/.test(t))return'금액을 숫자로 적어 주세요.';await put('balances',{work:t?{m,a:num(t)*(/^[-−]/.test(t)?-1:1)}:null})})};
-$('wjy').onchange=()=>{wm=$('wjy').value;redraw()};$('wjz').onchange=()=>redraw();
-const step=d=>{const o=[...$('wjy').options].map(x=>x.value),i=o.indexOf(wm)+d;if(o[i]){wm=o[i];redraw()}};$('wjp').onclick=()=>step(-1);$('wjn').onclick=()=>step(1);
+/* 해와 달을 따로 고른다. 그 해에 없는 달이면 가장 가까운 달로 간다 */
+let WM=[];const pick=()=>{const m=$('wjy').value+'-'+$('wjx').value;wm=m<WM[0]?WM[0]:m>WM.at(-1)?WM.at(-1):m;redraw()};$('wjy').onchange=$('wjx').onchange=pick;$('wjz').onchange=()=>redraw();
+const step=d=>{const i=WM.indexOf(wm)+d;if(WM[i]){wm=WM[i];redraw()}};$('wjp').onclick=()=>step(-1);$('wjn').onclick=()=>step(1);
 $('wjf').onclick=e=>{const b=e.target.closest('[data-wio]');if(b){wio=b.dataset.wio;redraw()}};
 let yn=1;$('wje').onclick=()=>{if(db&&ready&&!VIEW)ED.yr(yn)};
 views.push(()=>{if($('money').hidden)return;const E=S.asset?.endMonth||'2029-02',cur=ym(today()),gone=cur>E,on=gone?'w':v||'s',J=addM(E,1);
@@ -1692,7 +1693,8 @@ views.push(()=>{if($('money').hidden)return;const E=S.asset?.endMonth||'2029-02'
   const P=workPlan();$('wjg').children[0].hidden=$('wjg').children[1].hidden=$('wjr').hidden=$('wjo').hidden=!P;$('wje').hidden=!!VIEW;
   if(!P){$('wjh').textContent='통장 잔액과 장기 탭의 해마다 계획이 있어야 볼 수 있어요.';for(const i of['wjb','wjl','wjs','wjk','wjc','wjd'])$(i).textContent='';$('wch').innerHTML='';return}
   const{Z,A,R}=P;if(!Z.some(z=>z.m===wm))wm=Z.find(z=>z.m===cur)?.m||Z[0].m;if(wkM!==wm){wkM=wm;redraw()}if(fdM!==wm){fdM=wm;wkDate()}const ix=Z.findIndex(z=>z.m===wm),z=Z[ix],x=z.x,mn=+wm.slice(5),last1=Z.at(-1),e=$('wjy'),key=Z[0].m+last1.m;yn=x.y.n;
-  if(e.dataset.v!==key){e.dataset.v=key;e.innerHTML=P.out.map(o=>`<optgroup label="직장인 ${o.y.n}년차">${Z.filter(q=>q.x===o).map(q=>`<option value="${q.m}">${lab(q.m)}</option>`).join('')}</optgroup>`).join('')}e.value=wm;$('wjp').disabled=!ix;$('wjn').disabled=ix===Z.length-1;
+  if(e.dataset.v!==key){e.dataset.v=key;WM=Z.map(q=>q.m);e.innerHTML=[...new Set(WM.map(m=>m.slice(0,4)))].map(y=>`<option value="${y}">${y.slice(2)}년</option>`).join('')}
+  {const y=wm.slice(0,4),q=$('wjx'),k=key+y;if(q.dataset.v!==k){q.dataset.v=k;q.innerHTML=WM.filter(m=>m.slice(0,4)===y).map(m=>`<option value="${m.slice(5)}">${+m.slice(5)}월</option>`).join('')}q.value=wm.slice(5)}e.value=wm.slice(0,4);$('wjp').disabled=!ix;$('wjn').disabled=ix===Z.length-1;
   $('wjh').textContent=`${lab(wm)} 말 예상 잔액 · 직장인 ${yn}년차`;$('wjb').textContent=sg(z.bal);$('wjl').textContent=`이 달에 ${z.I<z.O?'모자라는':'남는'} 돈 ${won(Math.abs(R0(z.I-z.O)))}`;$('wjs').textContent='통장, 청약, 연금저축, ISA를 더하고 남은 대출을 뺀 금액이에요.';
   let kp=0;if(P.K){kp=P.K.a+P.K.got;for(const m in P.K.by)if(addM(m,1)<=wm)kp+=P.K.by[m].p+P.K.by[m].c}$('wjk').textContent=z.p||z.c?`${[z.p&&`페이머니 +${won(z.p)}`,z.c&&`쿠팡캐시 +${won(z.c)}`].filter(Boolean).join(', ')}도 들어와요 (안 쓰고 모으면 모두 ${won(kp)})`:'';
   $('wju').textContent=z.used?z.used<=z.bud?`이 달 생활비 ${won(R0(z.bud))} 중 ${won(z.used)} 썼어요. ${won(R0(z.bud-z.used))} 남았어요.`:`이 달 생활비 ${won(R0(z.bud))}보다 ${won(R0(z.used-z.bud))} 더 썼어요.`:'';
