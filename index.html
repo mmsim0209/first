@@ -493,7 +493,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 29일 23시 10분';let fresh=false;
+const VER='12월 29일 23시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -642,7 +642,7 @@ pickEdit('fc','cats',CATS,'지출 분류 고치기');$('fd').value=today();
 views.push(()=>{if($('money').hidden)return;
   const F=forecast(),cur=ym(today()),c=F.find(x=>x.m===cur)||F[0],L=savings(F),s=snapOf();$('add').disabled=!db;setPick('fc',[...new Set([...listOf('cats',CATS),edit?.x.cat].filter(Boolean))],'자동으로 고르기');
   if(!F.length){$('end').textContent='–';$('msg').textContent='먼저 아래 "잔액 맞추기"를 해 주세요.'}
-  else{$('endL').textContent=`${+c.m.slice(5)}월 말 예상 잔액`;$('end').textContent=won(c.bal)}
+  else{/* 맨 위 큰 금액 : 아래에서 고른 달을 따라간다 */const g=M===cur?c:F.find(x=>x.m===M);$('endL').textContent=M===cur?`${+c.m.slice(5)}월 말 예상 잔액`:`${lab(M)} 말 ${M<cur?'통장':'예상'} 잔액`;$('end').textContent=g?won(g.bal):'–'}
   const bad=F.find(x=>x.m>=cur&&x.bal<0),z=F.at(-1);
   $('cht').textContent=!z?'앞으로의 잔액':bad?`${lab(bad.m)}에 잔액이 0원 아래로 내려가요`:`${lab(z.m)} 말에는 ${won(z.bal)}`;
   /* 고르지 않은 쪽(교내만 또는 교내 + 교외)으로 계산한 금액. 다른 달만 함께 보여 준다 */
@@ -702,13 +702,13 @@ views.push(()=>{if($('money').hidden)return;
     if(fo&&L!=null)$('pli').innerHTML=`<b>${O?`${lab(ym(fo))}부터 계속 교내로 일하면`:`${lab(ym(fo))}부터 교외로 일하면`}</b>${f&&inn(M,f.bal)?` ${+M.slice(5)}월 말 잔액은 <b>${won(f.bal)}</b>,`:''} ${lab(E)}까지 모아 둘 돈은 <b>${won(L)}</b>이에요. ${O?'교외까지 할 때보다':'교내만 할 때보다'} ${won(Math.abs(L-Li))} ${L<Li?'적어요':'많아요'}.`}
   $('hl').innerHTML=Object.keys(H).filter(d=>H[d]&&ym(d)===M).sort().map(d=>`<li><div>${md(d)} ${esc(H[d])}</div>${act('hol',d,H[d])}</li>`).join('')||'<li class="s">이 달에는 없어요.</li>';
   /* 페이머니 : 통장과 따로 둔다. 교통비 환급은 쓴 달의 다음 달 말에 들어온다. 월말 예상 잔액에는 넣지 않는다 */
-  {const P=S.balances?.pay,a=payAt(),W=P?payIn():[],N=live(),w1=W[0],mm=m=>+m.slice(5)+'월',why=x=>x.n?`${mm(x.m)}에 ${x.n}일 × ${won(payFare()*2)}`:`${mm(x.m)} 교통비 ${won(x.u)}`;$('nowp').hidden=!P;$('pm').hidden=M<cur||!P&&M!==cur;$('pmd').hidden=M<cur||W.length<2;
+  {const P=S.balances?.pay,a=payAt(),W=P?payIn():[],N=live(),w1=W[0],mm=m=>+m.slice(5)+'월',why=x=>x.n?`${mm(x.m)}에 ${x.n}일 × ${won(payFare()*2)}`:`${mm(x.m)} 교통비 ${won(x.u)}`;$('nowp').hidden=!P||M<cur;$('pm').hidden=M<cur||!P&&M!==cur;$('pmd').hidden=M<cur||W.length<2;
     $('nowp').textContent=P?`페이머니에는 ${won(a)}${w1?` (${mm(w1.to)} 말 ${won(w1.v)} 들어오면 ${won(a+w1.v)})`:''}`:'';
     /* 통장 + 페이머니 */
     const both=(t,v,p,q='')=>{$('bpt').hidden=v==null;if(v!=null)$('bpt').innerHTML=`<b>${t}통장 + 페이머니</b><b class="num">${q}${won(v+p)}</b><span class="s">${won(v)} + ${q}${won(p)}</span>`};both('지금 ',P&&M===cur&&N?N.bal:null,a);
     if(M===cur)$('pm').innerHTML=`<div class="hd"><b>페이머니</b><button class="t" data-ed="pay:" aria-label="페이머니 고치기">${P?'고치기':'적기'}</button></div>`+(P?`<b class="num">${won(a)}</b>`+W.slice(0,1).map(x=>`<div class="pr"><b>${mm(x.to)} 말 ${x.est?'약 ':''}+${won(x.v)}</b><span class="s">${why(x)}의 환급${x.est?' (예상)':''}</span><button class="t" data-ed="got:${x.m}">들어왔어요</button><button class="t" data-ed="trip:${x.m}" aria-label="${mm(x.m)} 교통비 고치기">고치기</button></div>`).join('')+'<button class="t" data-ed="trip:">+ 교통비</button>':'');
     /* 다른 달을 고르면 그 달 말까지 들어올 환급금을 더한 페이머니 */
-    else if(P){const G=W.filter(x=>x.to<=M),b=G.reduce((t,x)=>t+x.v,payAt(M+'-'+last(M))),q=G.some(x=>x.est)?'약 ':'',x=G.find(x=>x.to===M),E1=N&&live(M+'-'+last(M));both(`${mm(M)} 말 `,E1&&M>cur?E1.bal:null,b,q);
+    else if(P){const G=W.filter(x=>x.to<=M),b=G.reduce((t,x)=>t+x.v,payAt(M+'-'+last(M))),q=G.some(x=>x.est)?'약 ':'',x=G.find(x=>x.to===M),E1=N&&live(M+'-'+last(M));both(`${mm(M)} 말 `,E1&&M>cur?E1.bal:null,b,q);$('nowp').textContent=`${mm(M)} 말 페이머니는 ${q}${won(b)}`;
       $('pm').innerHTML=`<div class="hd"><b>${mm(M)} 말 페이머니</b></div><b class="num">${q}${won(b)}</b>`+(x?`<div class="pr"><b>${mm(M)} 말 ${x.est?'약 ':''}+${won(x.v)}</b><span class="s">${why(x)}의 환급${x.est?' (예상)':''}</span><button class="t" data-ed="trip:${x.m}" aria-label="${mm(x.m)} 교통비 고치기">고치기</button></div>`:`<div class="pr"><span class="s">${mm(M)}에 들어올 환급금은 아직 계산하지 않았어요.</span></div>`)}
     if(W.length>1){let b=0;const sum=W.reduce((t,x)=>t+x.v,0),lo=W.reduce((t,x)=>t+(x.est&&x.m>='2027-01'?Math.round(x.u*.3/10)*10:x.v),0),z=W.at(-1).to;
       $('pmh').textContent=`${lab(z)}까지 환급금 약 ${won(sum)}`;$('pms').textContent=`안 쓰고 모으면 페이머니 약 ${won(payAt('9')+sum)}`;
@@ -787,7 +787,7 @@ RM.wb=id=>{const x=buyAll()[id];if(!x)return;return drop(x.n,['plan',{wow:{buy:{
 ED.wb=id=>{const x=id?buyAll()[id]:{n:'',m:ym(today()),p:''};openDlg(id?`${x.n} 고치기`:'캐시로 살 책 추가',inp('vb1','이름',x.n,'maxlength="30" required')+inp('vb2','사는 달',x.m,'type="month" placeholder="2027-04" required')+inp('vb3','값(원)',x.p?x.p.toLocaleString():'','inputmode="numeric" required'),async()=>{const n=$('vb1').value.trim(),m=$('vb2').value.trim(),v=num($('vb3').value);if(!n||!v)return'이름과 값을 적어 주세요.';if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m))return'달은 2027-04처럼 적어 주세요.';if(m>addM(ym(today()),240))return'20년 안의 달로 적어 주세요.';before=null;await buyPut(id||newId(),{n,m,p:v})},id&&(()=>RM.wb(id)))};
 /* 쿠팡 와우카드 : 고른 달에 쌓일 캐시와, 연회비를 얼마나 채웠는지 */
 views.push(()=>{if($('money').hidden)return;const M=wowMon(),W=wowRate(M),L=wowList(M).sort((a,b)=>a.on<b.on?1:-1),R=wowReal(M),X=wowExtra(M),t=wowSum(M)+X,raw=L.reduce((q,x)=>q+wowPart(x)[0],0),raw2=L.reduce((q,x)=>q+wowPart(x)[1],0),raw3=L.reduce((q,x)=>q+wowPart(x)[2],0),am=k=>L.filter(x=>payOf(x)===k).reduce((q,x)=>q+x.amount,0);
-  const cur=ym(today()),now=M>cur?t:wowAt(M),all=wowMonths(M>cur?M:cur),end=M===cur?now+wowSum(M)-wowSum(M,today()):now;$('nowc').hidden=!all.length;{const x=wowMonths(cur).at(-1);if(x)$('nowc').textContent=`쿠팡캐시는 ${+cur.slice(5)}월에 ${won(x.v)}${x.t!==x.v?`, 모두 ${won(x.t)}`:''} 쌓였어요`}
+  const cur=ym(today()),now=M>cur?t:wowAt(M),all=wowMonths(M>cur?M:cur),end=M===cur?now+wowSum(M)-wowSum(M,today()):now;$('nowc').hidden=!all.length;{const x=wowMonths(M>cur?M:cur).find(q=>q.m===M);$('nowc').hidden=!x;if(x)$('nowc').textContent=`쿠팡캐시는 ${+M.slice(5)}월에 ${won(x.v)}${x.t!==x.v?`, 모두 ${won(x.t)}`:''} ${M>cur?'쌓일 거예요 (예상)':'쌓였어요'}`}
   {const n=addM(M,1),got=n+'-15'<=today();$('wwm').textContent=(M>cur?`${+M.slice(5)}월에 쌓일 쿠팡캐시 (예상)`:`${+M.slice(5)}월에 ${M===cur?'지금까지 ':''}쌓인 쿠팡캐시`)+` · ${+n.slice(5)}월 15일에 ${got?'들어왔어요':'들어와요'}`}$('wwn').textContent=(M>cur&&(L.length||X)?'약 ':'')+won(now);
   $('wwd').textContent=(end!==now?`이 달 말까지는 약 ${won(end)} · `:'')+(R!=null?now===R?'쿠팡 앱에 나온 금액에 맞췄어요. 새로 쓰면 여기에 더해져요':`쿠팡 앱에 나온 ${won(R)} ${now>R?'+':'−'} 그 뒤에 바뀐 ${won(Math.abs(now-R))}`:L.length?[am('c')&&`쿠팡에서 ${won(am('c'))}의 ${W.r1}%`,am('o')&&`다른 곳에서 ${won(am('o'))}의 ${W.r2}%`,am('v')&&`편의점·카페·해외에서 ${won(am('v'))}의 ${+(W.r2+W.r3).toFixed(2)}%`].filter(Boolean).join(' · ')+(raw>W.cap?` · 쿠팡은 한 달 한도 ${won(W.cap)}까지만 쌓여요`:'')+(raw2>W.cap2?` · 다른 곳은 한 달 한도 ${won(W.cap2)}까지만 쌓여요`:'')+(raw3>W.cap3?` · 편의점·카페·해외 추가분은 한 달 한도 ${won(W.cap3)}까지만 쌓여요`:''):X?'':'이 달에 와우카드로 산 것이 없어요')+(X?`${L.length?' · ':''}평소 쓰는 만큼의 예상 +${won(X)} 포함`:'')+(W.until?M<=W.until?`. 이 비율은 ${lab(W.until)}까지예요. 그 뒤에는 쿠팡 ${W.n1}%, 다른 곳 ${W.n2}%${W.n3?`, 편의점·카페·해외 ${+(W.n2+W.n3).toFixed(2)}%`:''}로 줄어요.`:`. 행사가 ${lab(W.until)}에 끝나서 줄어든 비율이에요.`:'');
   /* 연회비 : 지출에 적은 "쿠팡(연회비)" 중 보고 있는 날보다 앞의 마지막 것. 그 달부터 다음 연회비 전달까지 쌓인 캐시로 채운다. 첫 연회비는 카드를 만든 뒤에 청구되니 그 전에 산 것도 센다 */
@@ -1566,12 +1566,13 @@ views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff
   const un=T.length-y;if(rel<0){const a=timeOf(T.filter(x=>x.d==='Y')),b=timeOf(T.filter(x=>x.d!=='Y')).m;$('wkh').hidden=!a.m;$('wkh').textContent=`공부 시간은 모두 ${hm(a.m)} 했어요.${b?` ${hm(b)}은 못 했어요.`:''}`}
   else{const a=timeOf(T.filter(x=>x.d!=='Y'&&x.d2>=now)),b=timeOf(tasks(now).filter(x=>x.d==='N')).m;$('wkh').hidden=!a.m;$('wkh').textContent=rel>0?`공부 시간은 모두 ${hm(a.m)}이에요.`:`공부 시간은 ${b?`오늘 ${hm(b)}, `:''}${mo?'이달 말':'일요일'}까지 ${hm(a.m)} 남았어요.`}
   $('wkl').textContent=rel<0?(!T.length?'':un?`안 한 것이 ${un}개 있어요. 공부 탭의 밀린 것에서 볼 수 있어요.`:`이 ${U1}에 할 일은 다 했어요.`):rel?'':[tl?`오늘은 ${tl}개 남았어요.`:tasks(now).length?'오늘 할 일은 다 했어요.':'오늘은 적힌 할 일이 없어요.',late?`밀린 것이 ${late}개 있어요. 공부 탭에서 볼 수 있어요.`:''].filter(Boolean).join(' ');
-  /* 시험, 운동, 통장, 수업 */
-  const ex=(S.plan?.exams||[]).filter(e=>e.d>=now).sort((a,b)=>a.d<b.d?-1:1).slice(0,2),IT=S.plan?.items||[],on=(it,d)=>(!it.from||it.from<=d)&&(!it.to||d<it.to),bit=d=>S.workout?.i?.[ym(d)]?.[d.slice(8)]||'',full=days.filter(d=>{const k=IT.map((it,i)=>on(it,d)?i:-1).filter(i=>i>=0);return k.length&&k.every(i=>bit(d)[i]==='1')}).length;
-  const wd1=days.filter(d=>['O','P'].includes(S.shifts?.i?.[ym(d)]?.[d.slice(8)])).length,end=live(z),big=(n,t)=>`<div><span class="num">${n}</span><span class="s">${t}</span></div>`;
+  /* 시험, 운동, 통장, 수업 : 다른 달(주)을 보면 그달(주) 첫날을 기준으로 다음 시험과 남은 날을 센다. 운동은 앞으로의 달이면 할 날 수를 센다 */
+  const base=rel?mon:now,ymd=d=>d.slice(0,4)===now.slice(0,4)?md(d):`${lab(d)} ${+d.slice(8)}일`,ex=(S.plan?.exams||[]).filter(e=>e.d>=base).sort((a,b)=>a.d<b.d?-1:1).slice(0,2),IT=S.plan?.items||[],on=(it,d)=>(!it.from||it.from<=d)&&(!it.to||d<it.to),bit=d=>S.workout?.i?.[ym(d)]?.[d.slice(8)]||'',full=days.filter(d=>{const k=IT.map((it,i)=>on(it,d)?i:-1).filter(i=>i>=0);return k.length&&k.every(i=>bit(d)[i]==='1')}).length;
+  /* 학교가 끝난 뒤의 달은 돈 탭의 직장인 돈과 같은 잔액을 쓴다 */
+  const eM=S.asset?.endMonth,wz=eM&&ym(z)>eM&&typeof workPlan==='function'?workPlan()?.Z.find(q=>q.m===ym(z)):null;const wo1=days.filter(d=>IT.some(it=>on(it,d))).length,wd1=days.filter(d=>['O','P'].includes(S.shifts?.i?.[ym(d)]?.[d.slice(8)])).length,end=live(z),big=(n,t)=>`<div><span class="num">${n}</span><span class="s">${t}</span></div>`;
   /* 몇 주차인지는 한 주씩 볼 때만 */
   const cs=mo?[]:Object.entries(S.proj?.p||{}).filter(([id,x])=>x?.s&&!(x.up&&S.proj.p[x.up])).map(([id,x])=>({id,n:x.n,w:Math.floor(dayGap(x.s,z)/7)+1})).filter(x=>x.w>=1&&x.w<=15&&S.proj.p[x.id].s<=z);
-  draw('wkf',ex.map(e=>big(dayGap(now,e.d)?'D-'+dayGap(now,e.d):'오늘',`${esc(e.n)} ${md(e.d)}`)).join('')+big(`${full}일`,'운동을 다 한 날')+big(`${wd1}일`,'근무하는 날')+(end&&z>=end.s.date?big(won(end.bal),`${md(z)} 통장 잔액 (예상)`):'')
+  draw('wkf',ex.map(e=>big(dayGap(base,e.d)?'D-'+dayGap(base,e.d):rel?'그날':'오늘',`${esc(e.n)} ${ymd(e.d)}${rel?`<br>${md(base)}부터 세면`:''}`)).join('')+(rel>0?big(`${wo1}일`,'운동할 날'):big(`${full}일`,'운동을 다 한 날'))+(wz?'':big(`${wd1}일`,'근무하는 날'))+(wz?big((wz.bal<0?'−':'')+won(Math.abs(wz.bal)),`${lab(ym(z))} 말 잔액 (직장인 돈, 예상)`):end&&z>=end.s.date?big(won(end.bal),`${ymd(z)} 통장 잔액${z>=now?' (예상)':''}`):'')
     +cs.map(x=>big(`${x.w}주차`,`${esc(x.n)}${S.proj.w?.[x.id]?.[x.w]?.a?' · 기록했어요':' · 아직 기록 안 했어요'}`)).join(''));
   /* 일정 : 과목 탭의 시험과 일정, 날짜별 할 일, 공부 탭의 시험 */
   const EV=[...Object.values(S.courses?.ev||{}).filter(Boolean).map(e=>({a:e.a,z:e.z||e.a,t:e.t+(e.u==='E'?' (예상)':e.u==='Y'?' (미확정)':''),m:e.m})),...(S.plan?.exams||[]).filter(e=>!Object.values(S.courses?.ev||{}).some(v=>v?.a===e.d)).map(e=>({a:e.d,z:e.d,t:e.n+' 시험',m:''})),...Object.values(S.courses?.todo||{}).filter(x=>x&&x.d!=='Y').map(x=>({a:x.by,z:x.by,t:x.t,m:'이날까지'}))].sort((a,b)=>a.a<b.a?-1:1);
@@ -1599,8 +1600,8 @@ views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff
   const L=(end?.L||[]).filter(x=>x.date>=mon),go=L.filter(x=>x.date>now),sum=(A,k)=>A.filter(x=>k*x.v>0).reduce((t,x)=>t+Math.abs(x.v),0);
   $('wkm').textContent=!end?'먼저 돈 탭에서 잔액을 맞춰 주세요.':z<now?`지난 ${U1}에 오간 돈이에요.`:go.length?`앞으로 나갈 돈 ${won(sum(go,-1))}, 들어올 돈 ${won(sum(go,1))}이에요.`:`앞으로 이번 ${U1}에 오갈 돈은 없어요.`;if(rel>0&&!go.length)$('wkm').textContent=`이 ${U1}에 오갈 돈은 없어요.`;
   draw('wkw',[...L.filter(x=>x.date>=now),...L.filter(x=>x.date<now)].map(x=>`<li style="${x.date<now?'opacity:.6':''}"><div>${esc(x.n)}<span class="s">${md(x.date)} (${wd(x.date)})${x.date<now?' · 지났어요':x.date===now?' · <b>오늘</b>':''}</span></div><span class="num">${x.v>0?'+':'−'}${won(Math.abs(x.v))}</span></li>`).join(''));
-  const U=EV.filter(e=>e.z>=now);$('wku').textContent=U.length?`과목 탭과 공부 탭에 적은 일정 ${U.length}개예요. 가까운 것부터 나와요.`:'적힌 일정이 없어요.';
-  draw('wke',U.map(e=>{const n=dayGap(now,e.a);return `<li><div>${esc(e.t)}<span class="s">${lab(e.a)} ${+e.a.slice(8)}일${e.z!==e.a?` ~ ${md(e.z)}`:''}${e.m?' · '+esc(e.m):''}</span></div><span class="num">${n>0?'D-'+n:n?'진행 중':'오늘'}</span></li>`}).join(''));
+  const U=EV.filter(e=>e.z>=base);$('wku').textContent=U.length?`과목 탭과 공부 탭에 적은 일정 ${U.length}개예요. ${rel?`${ymd(base)}부터 센 날이에요.`:'가까운 것부터 나와요.'}`:'적힌 일정이 없어요.';
+  draw('wke',U.map(e=>{const n=dayGap(base,e.a);return `<li><div>${esc(e.t)}<span class="s">${lab(e.a)} ${+e.a.slice(8)}일${e.z!==e.a?` ~ ${md(e.z)}`:''}${e.m?' · '+esc(e.m):''}</span></div><span class="num">${n>0?'D-'+n:n?'진행 중':rel?'그날':'오늘'}</span></li>`}).join(''));
 });
 $('wks').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sj=b.dataset.s;try{localStorage.setItem(KS,sj)}catch{}redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>[...$('wks').children].find(x=>x.dataset.s===sj)?.focus()))};
 const step=n=>{mo?moff+=n:off+=n;redraw()};$('wkp').onclick=()=>step(-1);$('wkn').onclick=()=>step(1);$('wk0').onclick=()=>{mo?(moff=0,sel=''):off=0;redraw()};
