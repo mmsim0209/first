@@ -1513,7 +1513,7 @@ $('bpf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!
     skip.push(d);const Y=new Set(H.filter(([,t])=>t.d==='Y').map(([k])=>k)),t={};
     for(const[k,v]of H)if(!Y.has(k)){t[k]=null;gone++}
     for(const[k,v]of Object.entries(T))t[Y.has(k)?k+'-'+newId():k]=v;
-    keep+=Y.size;swap[d]={s:day.s,y:day.y,...(day.m?{m:day.m}:{}),t}}
+    keep+=Y.size;swap[d]={...day,t}}
   const L=Object.keys(add).sort(),R=skip.sort(),dk=d=>`${d.slice(2,4)}년 ${md(d)}`,cnt=o=>Object.values(o).reduce((a,x)=>a+Object.values(x.t).filter(Boolean).length,0);
   if(!L.length&&!R.length){$('bkm').textContent='파일에 더할 할 일이 없어요.';return}
   const all=[...L,...R].sort();
