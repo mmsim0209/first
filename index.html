@@ -108,6 +108,20 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
 
+<div style="padding:14px max(16px,3.4vw);border-bottom:1.5px solid var(--ink)"><fieldset class="kind" style="max-width:560px" aria-label="볼 돈 고르기"><label><input type="radio" name="mnv" value="s" id="mnv1" checked><span id="mnl1">학교 돈</span></label><label><input type="radio" name="mnv" value="w" id="mnv2"><span id="mnl2">직장인 돈</span></label></fieldset></div>
+<div id="mnW" hidden>
+<section class="top">
+  <div class="now"><h1 id="wjh" style="font-weight:500"></h1><div class="one" id="wjo" style="grid-template-columns:44px minmax(0,1fr) 44px"><button type="button" id="wjp" aria-label="앞 해">‹</button><select id="wjy" aria-label="볼 해"></select><button type="button" id="wjn" aria-label="다음 해">›</button></div>
+    <p style="margin-top:12px;font-weight:700" id="wjl"></p><p class="big num" id="wjb"></p><p id="wjs" style="margin-top:8px"></p></div>
+  <div class="fut"><h2 id="wjc"></h2><p class="s" id="wjd"></p><svg id="wch" class="ch" role="img" aria-label="해마다 모은 돈 그래프"></svg></div>
+</section>
+<section class="cols" id="wjg" style="border-top:1.5px solid var(--ink)">
+  <div><div class="hd"><h2>한 달 돈</h2><button id="wje" type="button">고치기</button></div><ul id="wj1"></ul></div>
+  <div><div class="hd"><h2>1년 돈</h2></div><ul id="wj2"></ul><div class="hd" style="margin-top:28px"><h2>남은 돈을 넣는 곳</h2></div><ul id="wj3"></ul></div>
+  <div><div class="hd"><h2>달마다</h2></div><p class="s" id="wj5"></p><ul id="wj4" class="lim" style="max-height:620px" tabindex="0" aria-label="직장인 달마다 돈"></ul></div>
+</section>
+</div>
+<div id="mnS">
 <section class="top">
   <div class="now">
     <h1 id="endL" style="font-weight:500">이번 달 말 예상 잔액</h1>
@@ -189,6 +203,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
     <details class="fold" id="kcw" data-fold><summary><div><b>어떻게 계산했는지</b><span class="s" id="kcu"></span></div></summary><p class="s" id="kce" style="margin-top:10px"></p></details></div>
   </div>
 </section>
+</div>
 
 </div>
 <style>
@@ -346,7 +361,8 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>페이머니</b>통장 잔액 옆에 따로 보이고, 둘을 더한 금액도 같이 나와요. 달을 넘기면 그 달 말 금액이 나와요. 교통비 환급금은 학교 가는 날을 세어 예상해요. 실제 교통비는 "+ 교통비"에 적고, 환급금이 들어오면 "들어왔어요"를 눌러요. 페이머니로 쓴 돈은 지출에 적고 "무엇으로 냈나요?"에서 페이머니를 골라요. 통장에서는 안 빠지고 페이머니에서만 빠져요.</li>
 <li><b>낸 방법</b>지출은 저절로 와우카드로, 교통비는 국민 체크카드로 표시돼요. 계좌로 준 것과 페이머니로 낸 것만 "무엇으로 냈나요?"에서 골라요. 이미 적은 지출은 "고치기"에서 바꿔요. "들어오고 나간 돈"을 펼치면 줄마다 표시되고, 낸 방법별 합계도 나와요.</li>
 <li><b>쿠팡 와우카드</b>돈 탭 아래에 지금까지 쌓인 쿠팡캐시가 나와요. 쓸 때마다 얼마가 더해지고 모두 얼마인지 줄마다 보여요. "지금까지 모두"를 펼치면 달마다 쌓인 금액도 나와요. 연회비는 돈으로 낸 것이라 캐시에서 빼지 않아요. 행사 비율이 끝나는 달을 "적립 조건"에 적어 두면 그 뒤에는 줄어든 비율로 계산해요. 쌓인 캐시는 5년 안에 써야 해요. 쿠팡이츠와 쿠팡플레이는 "쿠팡 와우카드 (쿠팡·쿠팡이츠·쿠팡플레이에서)"를 골라야 비율이 맞아요. 매달 나가는 돈도 같이 계산하고, 할부와 이자는 빼요. 쿠팡 앱의 적립 예정 금액과 다르면 "적립 조건"에 그 금액을 적어 주세요. 그 뒤에 쓴 것은 저절로 더해져요. 쿠팡캐시는 통장 잔액에 더하지 않아요. 캐시는 쓴 달의 다음 달 15일에 들어와요(주말·휴일이면 다음 평일). 그래서 달마다 "12월 15일 들어와요"처럼 들어오는 날이 같이 나오고, "…까지 모두" 아래에 그 달 말에 실제로 들어와 있는 금액도 나와요. 편의점·카페·해외에서 실물 카드로 낸 것은 "쿠팡 와우카드 (편의점·카페·해외에서 실물 카드로)"를 고르면 행사 중에 1%를 더 받아 2%로 계산해요(추가분은 한 달 1만 원까지). 쿠팡 앱 금액이 계산보다 많게 나오는 달이 있으면, 그 차이의 평균을 "가끔 더 들어오는 캐시 (예상)"로 앞으로의 달에 더해요. 행사가 끝난 뒤에는 다른 곳 비율이 줄어든 만큼 줄여요. 직접 정하고 싶으면 "적립 조건"에 금액을 적어요. 긁기 전에 미리 계산하기에도 편의점·카페·해외 칸이 있어요.</li>
-<li><b>모두의 카드 + 쿠팡캐시</b>돈 탭 맨 아래에서 청년이 끝날 때까지(경기도는 만 39세) 페이머니와 쿠팡캐시를 얼마나 받는지 보여요. 취업 전은 지금 예상을 그대로 쓰고, 취업한 뒤는 "조건"에 적은 한 달 교통비와 쿠팡캐시로 계산해요. 태어난 달을 적으면 끝나는 달이 정확해져요. 통장 잔액과 장기 탭의 순자산에는 더하지 않아요.</li>
+<li><b>학교 돈과 직장인 돈</b>돈 탭 맨 위 단추로 바꿔요. 학교 돈은 지금까지 쓰던 화면이고, 직장인 돈은 장기 탭의 해마다 계획을 한 달 돈과 달마다로 풀어서 보여 줘요. 연봉이나 생활비를 고치면 장기 탭도 같이 바뀌어요.</li>
+<li><b>모두의 카드 + 쿠팡캐시</b>돈 탭의 학교 돈 맨 아래에서 청년이 끝날 때까지(경기도는 만 39세) 페이머니와 쿠팡캐시를 얼마나 받는지 보여요. 취업 전은 지금 예상을 그대로 쓰고, 취업한 뒤는 "조건"에 적은 한 달 교통비와 쿠팡캐시로 계산해요. 태어난 달을 적으면 끝나는 달이 정확해져요. 통장 잔액과 장기 탭의 순자산에는 더하지 않아요.</li>
 <li><b>통장 잔액</b>적은 지출과 수입, 월급, 교통비, 매달 나가는 돈이 저절로 빠지고 들어와요. 실제 통장과 다를 때만 "잔액 맞추기"로 맞춰 주세요.</li>
 <li><b>학기 중에만</b>매달 나가는 돈을 고칠 때 "학기 중인 달에만"을 체크하면 캡스톤과 전공심화 학기(2027·2028년 3~6월, 9~12월)에만 빠지고 방학인 달에는 빠지지 않아요. 유독처럼 학기 중에만 쓰는 구독에 써요. 통장 예상 잔액, 쿠팡캐시, 컴퓨터로 보내는 계산에도 같이 맞춰져요.</li>
 <li><b>장기</b>집 사는 순서는 "내 집 계획" 표에 모아 뒀어요. 연봉이나 상승률, 가정한 값을 고치면 뒤의 해와 집 계획이 모두 다시 계산돼요.</li>
@@ -506,7 +522,7 @@ function kcPlan(age){const K=kcSet(),z=kcEnd(age),cur=ym(today());if(!z||z<cur)r
   for(const x of W)if(x.m<cur&&addM(x.m,1)+'-15'>today())L.push({m:x.m,p:0,c:x.v});
   let cap=0;for(let m=cur;m<=z;m=addM(m,1)){L.push({m,p:pm(m),c:m<=e0?C[m]||0:jobC});const w=wowRate(m);cap+=w.cap+w.cap2+w.cap3}
   const a=S.balances?.pay?payAt('9'):0,Y={};for(const x of L){const y=addM(x.m,1).slice(0,4);(Y[y]??={y,p:0,c:0});Y[y].p+=x.p;Y[y].c+=x.c}
-  const sum=k=>L.reduce((t,x)=>t+x[k],0);return{K,z,E,u,jobV,jobC,avg,a,got,pay:a+sum('p'),cash:got+sum('c'),cap:got+cap,Y:Object.values(Y).sort((p,q)=>p.y<q.y?-1:1),job:E<z}}
+  const sum=k=>L.reduce((t,x)=>t+x[k],0);return{K,z,E,u,by:Object.fromEntries(L.map(x=>[x.m,x])),jobV,jobC,avg,a,got,pay:a+sum('p'),cash:got+sum('c'),cap:got+cap,Y:Object.values(Y).sort((p,q)=>p.y<q.y?-1:1),job:E<z}}
 const isFee=x=>/연회비/.test(x.item)&&/쿠팡|와우/.test(x.item);
 const guess=n=>RULES.find(r=>r[1].some(w=>n.includes(w)))?.[0]||'기타';
 /* 그 날짜의 근무 기간. 요일(wd)을 정해 둔 기간이 먼저이고, 없으면 그 날짜를 감싸는 보통 기간 */
@@ -1552,6 +1568,39 @@ $('bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!
   if(j?.app!=='my-manage-note'||!isObj(j.data)||!Object.keys(j.data).length||!Object.values(j.data).every(isObj)){$('bkm').textContent='첫 프로젝트에서 받은 파일이 아니에요.';return}
   const P=Object.keys(j.data).map(k=>[k,diff(S[k],j.data[k])]).filter(x=>Object.keys(x[1]).length);if(!P.length){$('bkm').textContent='지금 기록과 같아요.';return}
   openDlg('파일에서 불러오기',`<p>${esc(md(j.date))} 파일의 기록으로 바꿀까요?</p><p class="s">폰과 컴퓨터에 있는 지금 기록이 이 파일의 기록으로 바뀌어요. 바꾼 뒤 바로 되돌릴 수 있어요.</p>`,async()=>{const b=P.map(([d,p])=>[d,old(S[d],p)]);await Promise.all(P.map(x=>put(...x)));bar1('파일의 기록으로 바꿨어요.',b)})};
+}
+</script>
+<script>
+/* 직장인 돈 : 장기 탭의 해마다 계획(assetPath)을 한 달 돈과 달마다로 풀어서 보여 준다. 새로 저장하는 값은 없고, 고른 근로 유형·감면·수익률도 장기 탭과 같다 */
+{
+let v='',wy=1;HOME.push(()=>{v='';wy=1});
+const W=(t,sub,a,o='')=>`<li${o}><div>${t}${sub?`<span class="s">${sub}</span>`:''}</div><b class="num">${a}</b></li>`,sg=n=>(n<0?'−':'')+won(Math.abs(Math.round(n))),B=' style="background:var(--mint);padding-inline:8px"';
+document.querySelectorAll('[name=mnv]').forEach(e=>e.onchange=()=>{v=e.value;redraw()});
+$('wjy').onchange=()=>{wy=+$('wjy').value;redraw()};
+const step=d=>{const o=[...$('wjy').options].map(x=>+x.value),i=o.indexOf(wy)+d;if(o[i]!=null){wy=o[i];redraw()}};$('wjp').onclick=()=>step(-1);$('wjn').onclick=()=>step(1);
+$('wje').onclick=()=>{if(db&&ready&&!VIEW)ED.yr(wy)};
+views.push(()=>{if($('money').hidden)return;const A=S.asset,E=A?.endMonth||'2029-02',on=v||(ym(today())>E?'w':'s'),J=addM(E,1);
+  $('mnv1').checked=on==='s';$('mnv2').checked=on==='w';$('mnl1').textContent=`학교 돈 (~${lab(E)})`;$('mnl2').textContent=`직장인 돈 (${lab(J)}~)`;$('mnS').hidden=on==='w';$('mnW').hidden=on!=='w';if(on!=='w')return;
+  const L=A&&A.set&&A.years?savings():null,no=L==null||!Object.values(A.years).some(Boolean);$('wjg').hidden=$('wjo').hidden=no;$('wje').hidden=!!VIEW;
+  if(no){$('wjh').textContent='통장 잔액과 장기 탭의 해마다 계획이 있어야 볼 수 있어요.';for(const i of['wjl','wjb','wjs','wjc','wjd'])$(i).textContent='';$('wch').innerHTML='';return}
+  const s=A.set,k=+(document.querySelector('[name=rt]:checked')?.value||1),R=s['수익률 '+k],{out}=assetPath(R,L,s['집값 상승률 '+$('ag').value],aid());if(!out.some(x=>x.y.n===wy))wy=out[0].y.n;
+  const ix=out.findIndex(x=>x.y.n===wy),x=out[ix],y=x.y,n=y.n,m0=addM(J,12*(n-1)),m1=addM(m0,11),kk=stageOf(A,n),lv=livingOn(A,kk),home=kk===2&&lv?loanPay(s):0,inM=y.i/12,outM=y.c/12,left=inM-outM;
+  $('wjy').innerHTML=out.map(o=>`<option value="${o.y.n}">${o.y.n}년차 (${lab(addM(J,12*(o.y.n-1)))}부터)</option>`).join('');$('wjy').value=n;$('wjp').disabled=ix===0;$('wjn').disabled=ix===out.length-1;
+  $('wjh').textContent=`직장인 ${n}년차 · ${lab(m0)} ~ ${lab(m1)}`;$('wjl').textContent=left<0?'한 달에 모자라는 돈':'한 달에 남는 돈';$('wjb').textContent=won(Math.abs(Math.round(left)));
+  $('wjs').textContent=`월급 ${won(Math.round(inM))}에서 생활비 ${won(Math.round(outM))}을 뺐어요.${y.t>0||y.b>0?` ${[y.t>0&&'등록금',y.b>0&&'성과급'].filter(Boolean).join('과 ')}은 아래 "1년 돈"에 따로 있어요.`:''}`;
+  $('wjc').textContent=`${lab(m1)}에는 ${won(Math.round(x.net))}`;$('wjd').textContent=`장기 탭의 계획과 같은 계산이에요. 연 ${+(R*100).toFixed(2)}%로 투자하고, 집값과 주택대출은 넣지 않은 금액이에요. 학교 돈에서 넘어온 ${sg(L)}에서 시작해요.`;
+  chart('wch',out.map(o=>o.net),out.map(o=>`${String(o.yr).slice(2)}년`));
+  /* 한 달 돈 : 생활비 항목은 장기 탭에 적은 비율대로 보여 준다 */
+  const li=lv?livingOf(A,kk).filter(q=>q.a>0):[],ls=li.reduce((t,q)=>t+q.a,0),f=ls?(outM-home)/ls:0;
+  $('wj1').innerHTML=W('월급 (세금 뗀 돈)',`연봉 ${won(y.s)} · 1년 세후 수입 ${won(y.i)}을 12로 나눈 금액`,'+'+won(Math.round(inM)))+(home?W('주택대출 갚기','원금과 이자','−'+won(Math.round(home))):'')+(li.length?li.map(q=>W(esc(q.n),'','−'+won(Math.round(q.a*f)))).join(''):W('생활비',kk===2?'주택대출 갚는 돈까지 · 항목은 장기 탭에서 적을 수 있어요':'항목은 장기 탭에서 적을 수 있어요','−'+won(Math.round(outM))))+W(left<0?'<b>모자라는 돈</b>':'<b>남는 돈</b>','',sg(left),B);
+  $('wj2').innerHTML=W('남는 돈 12달','',sg(left*12))+(y.b>0?W('성과급','세금 뗀 돈','+'+won(Math.round(y.b))):'')+(y.t>0?W('대학원 등록금','','−'+won(Math.round(y.t))):'')+W('<b>1년에 남는 돈</b>','',sg(x.F0),B);
+  $('wj3').innerHTML=[['학자금 등 대출 갚기','',x.p1],['청약','',x.sub],['연금저축','',x.pen],['ISA',x.rf>0?`작년에 돌려받은 세금 ${won(Math.round(x.rf))} 포함`:'',x.isa],['일반 계좌','',x.gen]].filter(q=>q[2]>=1).map(q=>W(q[0],q[1],won(Math.round(q[2])))).join('')||'<li class="s">이 해에는 넣을 돈이 없어요.</li>';
+  if(x.nd>0)$('wj3').innerHTML+=W('집 사는 데 쓰기',x.yr===s['입주 연도']?'입주할 때 필요한 돈':'계약금','−'+won(Math.round(x.nd)));
+  /* 달마다 : 등록금은 8월과 2월에, 성과급은 나오는 달을 몰라서 2월에 넣는다 */
+  const d=aidN(s,aid()),t1=semFee(s,2*n,d),t2=semFee(s,2*n+1,d),h=t1+t2>0?t1/(t1+t2):.5,K=kcPlan();let c=0,pb=0;const rows=[];
+  for(let i=0;i<12;i++){const m=addM(m0,i),t=i===5?y.t*h:i===11?y.t*(1-h):0,b=i===11?y.b:0,q=left-t+b,e=K?.by[addM(m,-1)],w=e?e.p+e.c:0;c+=q;pb+=w;
+    rows.push(`<li><div>${lab(m)}<span class="s">월급 ${won(Math.round(inM))} − 생활비 ${won(Math.round(outM))}${t>0?`<br>등록금 −${won(Math.round(t))}`:''}${b>0?`<br>성과급 +${won(Math.round(b))}`:''}${w?`<br>${[e.p&&`페이머니 +${won(e.p)}`,e.c&&`쿠팡캐시 +${won(e.c)}`].filter(Boolean).join(' · ')}`:''}</span></div><span style="text-align:right;flex:none;line-height:1.35"><b class="num" style="display:block;color:${q<0?'var(--red)':'light-dark(#12733f,#b8f5d0)'}">${q<0?'':'+'}${sg(q)}</b><span class="s num" style="display:block">올해 ${sg(c)}</span></span></li>`)}
+  $('wj4').innerHTML=rows.join('');$('wj5').textContent=`"올해"는 ${lab(m0)}부터 더한 금액이에요.${pb?` 페이머니와 쿠팡캐시는 이 해에 모두 ${won(pb)}이고, 남는 돈에는 더하지 않았어요.`:''}${y.b>0?' 성과급은 나오는 달을 몰라서 2월에 넣었어요.':''}`});
 }
 </script>
 <script>connect()</script>
