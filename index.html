@@ -485,7 +485,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 29일 22시 10분';let fresh=false;
+const VER='12월 29일 22시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1110,12 +1110,15 @@ function yelPlan(){const i={},id=newId(),now=today(),D=liveDays(),sq=subEnd('SQL
   const A=Object.keys(D).flatMap(d=>tasks(d));if(!A.some(x=>x.t.startsWith('노랭이 ★만 다시'))&&A.filter(x=>x.s==='SQLD'&&x.d!=='Y'&&x.date>'2027-01-25'&&/노랭이/.test(x.t)).length<4)YR.forEach(q=>{const d=pick(q[0],q[1]);if(d)add(d,q[2]+q[3])});
   return i}
 /* 저절로 한 번 고치기. 화면 아래 "되돌리기"를 누르면 처음 상태로 돌아가고, 다시 저절로 바꾸지 않는다.
-   plan의 pv가 5면 다 고친 것이다. 예전 화면이 남은 기기가 fix를 바꾸고 옛 노랭이를 넣었으면, 그것만 치우고 나머지 계획은 건드리지 않는다 */
+   plan의 pv가 6이면 다 고친 것이다. 예전 화면이 남은 기기가 fix를 바꾸고 옛 노랭이를 넣었으면, 그것만 치우고 나머지 계획은 건드리지 않는다 */
 const oldY=()=>{const i={};Object.keys(liveDays()).filter(d=>d>=today()).flatMap(d=>tasks(d)).filter(x=>x.d!=='Y'&&/^노랭이 (1과목 [12]장 데이터|2과목 [123]장 .*(앞부분|뒷부분|[①②③])).*풀고 채점|^노랭이 (처음부터|이어서) 30문제/.test(x.t)).forEach(x=>{((i[x.date]??={t:{}}).t)[x.k]=null});return i};
-let fixing=false;async function lecAuto(){const FIX='1229d',P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i||!P||P.fix===FIX&&P.pv>=5)return;fixing=true;
+/* 예전 노랭이 쪽 나누기("노랭이 과목II 2장 (p.81~88)")가 새 노랭이("p.65~87 풀고 채점")와 겹치면 예전 것을 뺀다. 새 것이 모든 쪽을 덮을 때만, 체크 안 한 것만 */
+const dupY=()=>{const i={},A=Object.keys(liveDays()).flatMap(d=>tasks(d)).filter(x=>/^노랭이/.test(x.t)),pg=new Set();A.forEach(x=>{const m=/^노랭이 [12]과목 .*p\.(\d+)~(\d+) 풀고 채점/.exec(x.t);if(m)for(let n=+m[1];n<=+m[2];n++)pg.add(n)});
+  A.filter(x=>x.d!=='Y'&&x.date>=today()).forEach(x=>{const m=/^노랭이 과목I{1,2} .*\(p\.(\d+)~(\d+)\)/.exec(x.t);if(!m)return;for(let n=+m[1];n<=+m[2];n++)if(!pg.has(n))return;((i[x.date]??={t:{}}).t)[x.k]=null});return i};
+let fixing=false;async function lecAuto(){const FIX='1229d',P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i||!P||P.fix===FIX&&P.pv>=6)return;fixing=true;
   try{const was=JSON.parse(JSON.stringify(S.days)),all={},done=P.pv>=5||P.fix===FIX,go=async i=>{if(!i||!Object.keys(i).length)return;for(const d in i){const a=all[d]??={};for(const k in i[d])if(k==='t')a.t={...a.t,...i[d].t};else a[k]=i[d][k]}await put('days',{i})};
-    await go(oldY());if(P.fix!==FIX)await go(lecJoin());if(!done)await go(yelPlan());
-    await put('plan',{fix:FIX,pv:5});if(Object.keys(all).length)bar1(done?'예전 화면이 넣은 계획을 치웠어요.':'공부 계획을 다시 짰어요. 1월 4~8일은 노랭이, 계절학기에는 짧은 복습이에요.',[['days',old(was,{i:all})]]);fixing=false}catch(e){console.error(e)}}
+    await go(oldY());if(P.fix!==FIX)await go(lecJoin());if(!done)await go(yelPlan());await go(dupY());
+    await put('plan',{fix:FIX,pv:6});if(Object.keys(all).length)bar1(done?'겹치는 예전 계획을 뺐어요.':'공부 계획을 다시 짰어요. 1월 4~8일은 노랭이, 계절학기에는 짧은 복습이에요.',[['days',old(was,{i:all})]]);fixing=false}catch(e){console.error(e)}}
 views.push(()=>{if(fresh&&!fixing)setTimeout(lecAuto,0)});
 $('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length;if(!L.length)return;
   openDlg('SQL 오답 다시 풀기 넣기',`<p class="s">SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}개는 공부 시간이 적은 날에 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+L.map((x,i)=>`<div style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="oc${i}" checked aria-label="${esc(x.t)} 넣기" style="width:24px;min-height:24px;height:24px;flex:none"><label style="flex:1">${esc(x.t)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label></div>`).join(''),
@@ -1565,8 +1568,10 @@ views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff
   /* 과목 단추 : 보고 있는 주(달)에 할 일이 있는 과목만 나온다. 고른 과목은 이 기기에 기억하고, 그 과목이 없는 주에는 전체를 보여 준다. 숫자는 남은 개수이고, 지난주는 그 주에 있던 할 일 개수다 */
   const W=days.flatMap(tasks),SJ=[...new Set(W.map(x=>x.s))].sort((a,b)=>W.filter(x=>x.s===b).length-W.filter(x=>x.s===a).length),pick=SJ.includes(sj)?sj:'',nl=s=>W.filter(x=>(!s||x.s===s)&&(rel<0?x.d:x.d==='N')).length;
   $('wks').hidden=SJ.length<2;draw('wks',['',...SJ].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===pick}">${esc(s||'전체')}<span class="num">${nl(s)}</span></button>`).join(''));
-  /* 모의고사 : 공부 탭 목록에서 볼 날짜가 이날인 것. 시험이 끝난 뒤의 것은 빼고, 점수를 적으면 다 본 것으로 나온다. 그날 할 일에 같은 이름이 이미 있으면 두 번 보여 주지 않는다. 공부 시간에는 더하지 않는다 */
-  const tsOf=d=>items('tests').filter(t=>t.d===d&&(!pick||t.e===pick)&&!(subEnd(t.e)&&d>subEnd(t.e))&&!tasks(d).some(x=>x.t.replace(/\s/g,'').includes(t.n.replace(/\s/g,'')))).map(t=>({...t,ok:t.e==='SQLD'?t.a!=null&&t.b!=null:t.s!=null})),
+  /* 할 일 글 속에 그 모의고사가 있는지 : 이름이 조금 달라도 "2025년 3회", "11회", "FINAL"이 같으면 같은 것이다. "6회(보통)·8회(보통)"처럼 한 줄에 여러 개여도 된다 */
+  const hasT=(x,n)=>{const f=v=>v.replace(/\s/g,''),a=f(x),b=f(n),q=/(20\d\d년)?(\d+)회/.exec(b);return a.includes(b)||/FINAL/i.test(b)&&/FINAL.*모의고사/i.test(a)||!!q&&/모의고사|기출|제\d+회/.test(a)&&new RegExp(q[1]?q[1]+'(\\d+회?[·,+~])*'+q[2]+'회':'(^|[^\\d])'+q[2]+'회').test(a)};
+  /* 모의고사 : 공부 탭 목록에서 볼 날짜가 이날인 것. 시험이 끝난 뒤의 것은 빼고, 점수를 적으면 다 본 것으로 나온다. 그날 할 일에 이미 적혀 있으면 두 번 보여 주지 않는다. 공부 시간에는 더하지 않는다 */
+  const tsOf=d=>items('tests').filter(t=>t.d===d&&(!pick||t.e===pick)&&!(subEnd(t.e)&&d>subEnd(t.e))&&!tasks(d).some(x=>x.s===t.e&&hasT(x.t,t.n))).map(t=>({...t,ok:t.e==='SQLD'?t.a!=null&&t.b!=null:t.s!=null})),
     tsBox=d=>{const L=tsOf(d);return L.length?`<ul>${L.map(t=>`<li><label class="tx${t.ok?' dn':''}" style="cursor:default"><span class="s">모의고사 · ${esc(t.e)}</span>${esc(t.n)}</label><button class="t" type="button" data-ed="test:${esc(t.id)}" aria-label="${esc(t.n)} 점수 적기">${t.ok?`${t.e==='SQLD'?(t.a+t.b)*2:t.s}점`:'점수'}</button></li>`).join('')}</ul>`:''};
   /* 하루 칸 : 주의 요일 칸과 달력에서 고른 날이 같이 쓴다 */
   const past=d=>mo?d<now:rel<0,hol=d=>S.work?.holidays?.[d]||wd(d)==='일',dayBox=(d,ti)=>{const h=S.work?.holidays?.[d],s=S.shifts?.i?.[ym(d)]?.[d.slice(8)],tag=[h,{O:'근무',P:'추가 근무',X:'결근'}[s],!h&&!s&&D[d]?.y].filter(Boolean).join(' · '),t=tasks(d).filter(x=>!pick||x.s===pick);
