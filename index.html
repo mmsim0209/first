@@ -232,7 +232,7 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
   <div class="now"><h1 class="big2" id="sh">오늘 할 일</h1>
     <div class="day" id="sym"><select id="syy" aria-label="연도"></select><select id="smm" aria-label="월"></select><select id="sd" aria-label="일"></select></div>
     <div class="day"><button id="sp" aria-label="전날">‹</button><button id="sx" aria-label="다음 날">›</button><button id="s0">오늘</button></div>
-    <form id="sf"><label class="w">할 일 추가<input id="sn" data-keep maxlength="300" placeholder="예: SQL 복습 (30분)"></label><label>과목<select id="ss"></select></label><button style="align-self:end">추가</button></form><button type="button" id="odb" hidden style="margin-top:10px;width:100%"></button>
+    <form id="sf"><label class="w">할 일 추가<input id="sn" data-keep maxlength="300" placeholder="예: SQL 복습 (30분)"></label><label>과목<select id="ss"></select></label><button style="align-self:end">추가</button></form><button type="button" id="lcb" class="go" hidden style="margin-top:10px;width:100%"></button><button type="button" id="odb" hidden style="margin-top:10px;width:100%"></button>
     <p id="stm" style="margin-top:10px;font-size:20px;font-weight:700" hidden></p><p class="s" id="stx" hidden></p><p class="s" id="si" style="margin-top:8px"></p><p class="s" id="sx1" style="margin-top:4px"></p><details class="fold" id="snz" data-fold="1" hidden style="margin-top:10px"><summary><div><b id="snt"></b><span class="s" id="snu"></span></div></summary><ul id="sl" aria-label="할 일 목록"></ul></details><details class="fold" id="slz" data-fold hidden><summary><div><b id="slt"></b><span class="s" id="slu"></span></div></summary><ul id="sll" aria-label="밀린 것 목록"></ul></details><details class="fold" id="sdz" data-fold hidden><summary><div><b id="sdt"></b><span class="s" id="sdu"></span></div></summary><ul id="sdl" aria-label="다 한 것 목록"></ul></details></div>
   <div class="fut"><div class="hd"><h2>시험까지</h2><button data-ed="exam:">+ 추가</button></div><p class="s" id="exn"></p><button class="t" id="exp" data-past="ex" hidden></button><div class="dd sc" id="ex" tabindex="0" role="region" aria-label="시험까지 남은 날 목록" style="max-height:236px;margin:8px 0 26px"></div><h2>단계별 진행률</h2><p class="s" id="stn"></p><button class="t" id="stgp" data-past="stg" hidden></button><ul id="stg" class="rows sc" tabindex="0" aria-label="단계별 진행률 목록" style="max-height:286px;margin-top:8px"></ul></div>
 </section>
@@ -379,6 +379,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>프로젝트</b>한 일을 적으면 수업이 있는 주에는 그 주차에, 아니면 기록에 들어가요. 기록은 단추를 누르면 그 프로젝트 것만 나와요. PDF로 정리하려면 "AI에게 줄 글"을 복사해서 써요.</li>
 <li><b>저장</b>적으면 바로 저장되고, 같은 계정으로 연 폰과 컴퓨터에 같이 나와요.</li>
 <li><b>다른 사람에게 보여 주기</b>맨 위 "공유"에 그 사람의 지메일을 적고 이 사이트 주소를 보내요. 그 계정으로 로그인하면 모든 기록이 보이고, 고칠 수는 없어요. 지메일을 지우면 다시 못 봐요.</li>
+<li><b>강의 끝낸 계획으로 고치기</b>강의를 다 들었는데 SQLD나 정처기 계획에 강의가 남아 있으면 공부 탭의 할 일 추가 아래에 단추가 나와요. 강의를 기본문제, 오답, 변형문제로 바꾸고, 12월 23~25일에 공부한 자바는 PDF를 볼 수 있는 뒤의 주말에 한 번 더 보게 넣어요. 저장하기 전에 하나씩 고르고 고칠 수 있고, 체크한 할 일은 건드리지 않아요.</li>
 <li><b>공부 계획 더하기</b>짜 둔 공부 계획 파일(…_공부계획.json)을 맨 아래 "공부 계획 더하기"로 고르면 날짜마다 단계와 할 일이 한꺼번에 들어가요. 할 일이 없는 날에는 그냥 들어가요. 이미 할 일이 있는 날은 처음엔 건드리지 않고, 창에서 "새 계획으로 바꾸기"를 체크하면 체크한 할 일은 남기고 체크 안 한 할 일만 새 계획으로 바꿔요. 더한 뒤 화면 아래 "되돌리기"를 누르면 모두 원래대로 돌아가요.</li>
 <li><b>엑셀과 SQL에 넣기</b>집 컴퓨터에서 맨 아래 "컴퓨터로 보내기"만 누르면 저절로 들어가요.</li></ul><button id="hx" class="go">닫기</button></dialog>
 <dialog id="dl"><form id="df"><h2 id="dt"></h2><div id="dbody" style="display:grid;gap:12px"></div><p id="de" class="s" role="status" style="color:var(--red)"></p><div class="r"><button type="button" id="dx">닫기</button><button class="go">저장</button></div><button type="button" id="dd" hidden>이 항목 지우기</button></form></dialog>
@@ -932,6 +933,7 @@ $('tk').onchange=e=>{te=e.target.value;all=false;try{localStorage.setItem(TK,te)
 const row=(x,late)=>`<li><input type="checkbox" id="k-${x.date}-${esc(x.k)}" data-c="${x.date}/${esc(x.k)}" ${x.d==='Y'?'checked':''} aria-label="${esc(x.t)} 완료"><label for="k-${x.date}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}<span class="s">${esc(x.s)}${late?` · ${md(x.date)}에서 ${dayGap(x.date,today())}일 밀림`:''}</span></label>${mvb(x,x.date)}${act('task',x.date+'/'+x.k,cutTo(x.t))}</li>`;
 views.push(()=>{if($('study').hidden)return;const now=today(),P=S.plan||{exams:[],items:[]},D=liveDays();setPick('ss',subsOn(T));
   const mine=tasks(T),late=T===now?Object.keys(D).filter(d=>d<now).sort().flatMap(tasks).filter(x=>x.d==='N'):[],left=mine.filter(x=>x.d!=='Y').length;
+  {const L=VIEW?null:lecPlan(),n=L?L.A.length+L.B.length+L.C.length:0;$('lcb').hidden=!n;if(n)$('lcb').textContent=`강의 끝낸 계획으로 고치기 (${[L.A.length&&`강의 ${L.A.length}개`,L.C.length&&`자바 복습 ${L.C.length}개`,!L.A.length&&!L.C.length&&`뺄 것 ${L.B.length}개`].filter(Boolean).join(', ')})`}
   {const n=VIEW?0:odPlan().length;$('odb').hidden=!n;$('odb').textContent=`SQL 오답 다시 풀기 ${n}개, 쉬는 날에 넣기`}
   $('sh').textContent=T===now?(left?`오늘 할 일 ${left}개 남았어요`:mine.length?'오늘 할 일을 다 했어요':'오늘은 적힌 할 일이 없어요'):`${T.slice(0,4)===now.slice(0,4)?'':T.slice(0,4)+'년 '}${md(T)} 할 일`;
   {const y=+T.slice(0,4),Y=[y,+now.slice(0,4),+now.slice(0,4)+4,...Object.keys(D).map(d=>+d.slice(0,4))],a=Math.min(...Y),z=Math.max(...Y),k=a+'-'+z,e=$('syy');if(e.dataset.v!==k){e.dataset.v=k;e.innerHTML=Array.from({length:z-a+1},(_,i)=>`<option value="${a+i}">${a+i}년</option>`).join('')}e.value=y;
@@ -1065,6 +1067,32 @@ function fillM(m){const n=+m.slice(5),z=m+'-'+last(m),nz=addM(m,1),D=liveDays(),
   /* 4. 방학 : 학기가 아닌 달에는 정리하고 준비할 것 */
   else{const c=(t,k,d)=>add(t,k,`~${day(m+'-'+p2(d))}`,m+'-'+p2(d));if(n===1||n===7)c('지난 학기 성적 확인하고 졸업 탭에 적기','학교',15);if(n===1||n===2||n===8)c('다음 학기 수강신청과 등록 날짜 확인하기','학교',20);c('방학 근무 일정 근무 달력에 적기','생활',10);c('이력서와 자기소개서에 지난 학기에 한 것 더하기','취업',25);if(!Object.keys(G).length)c('이 달에 공부할 것 정해서 공부 탭에 날짜별로 적기','공부',5)}
   return out.sort((a,b)=>a.o<b.o?-1:1).slice(0,12)}
+/* 강의 끝낸 계획으로 고치기 : 강의를 다 들었는데 계획에 남은 강의를 문제 풀이로 바꾸고, 12월 23~25일에 학교에서 하느라 PDF를 제대로 못 본 자바는 뒤의 주말 세 번에 한 번 더 보게 넣는다. 오늘부터의 체크 안 한 SQLD·정처기 할 일만 고친다 (ADsP·리눅스처럼 나중에 들을 강의는 그대로) */
+const JV=['2026-12-23','2026-12-24','2026-12-25'],isJv=t=>/자바|java/i.test(t);
+function lecPlan(){const now=today(),D=liveDays(),A=[],B=[],C=[],all=Object.keys(D).filter(d=>d>=now).sort().flatMap(d=>tasks(d)).filter(x=>x.d!=='Y'&&/^(SQLD|정처기)/.test(x.s||'')&&x.date<(subEnd(x.s)||'9')),G={};
+  /* 1. 같은 단원의 강의가 며칠 이어지면 기본문제, 오답과 개념, 변형문제 순서로 나눈다 */
+  all.filter(x=>/강의/.test(x.t)&&!/강의계획/.test(x.t)).forEach(x=>{const k=x.s+'|'+x.t.split(/\s*(?:남은\s*)?강의/)[0].trim();(G[k]??=[]).push(x)});
+  for(const[k,L]of Object.entries(G)){const n=k.split('|')[1],sql=k.startsWith('SQLD'),pre=n&&n!=='SQLD'?n+' ':'',st=!sql?['헷갈린 곳 다시 보고 문제 풀기','틀린 문제 다시 풀기']:L.length===1?['기본문제 30문제 풀고 틀린 개념 보기']:L.length===2?['기본문제 30문제 풀고 틀린 개념 보기','변형문제 30문제와 오답']:['기본문제 30문제 풀고 채점','틀린 문제 다시 풀고 개념정리 읽기','변형문제 30문제와 오답','틀린 문제만 한 번 더'];
+    L.forEach((x,i)=>{const h=x.t.match(/\s*\([^()]*(?:시간|분|h|m)[^()]*\)\s*$/)?.[0].trim();A.push({...x,to:pre+st[Math.min(i,st.length-1)]+(h?' '+h:'')})})}
+  A.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  /* 2. 자바 복습 : 그날 적어 둔 할 일을 그대로 가져온다. 3. 그 앞에 잡힌 자바 다시 보기는 뺀다 */
+  const T=Object.values(D).flatMap(x=>Object.values(x?.t||{})).filter(Boolean).map(x=>x.t||''),jt=d=>`자바 ${md(d)} 복습`,left=JV.filter(d=>!T.some(t=>t.startsWith(jt(d)))),end=subEnd('정처기 실기'),t1=addD(now,1);let sat='2027-01-16';if(sat<t1)sat=t1;while(new Date(sat+'T00:00:00Z').getUTCDay()!==6)sat=addD(sat,1);
+  if(left.length&&(!end||addD(sat,15)<end)){const old1=all.find(x=>isJv(x.t)&&/\d+-(\d+)\s*~\s*(?:\d+-)?(\d+)/.test(x.t)),r=old1?.t.match(/(\d+)-(\d+)\s*~\s*(?:\d+-)?(\d+)/);
+    left.forEach((d,i)=>{const j=JV.indexOf(d),W=[0,1].map(q=>addD(sat,i*7+q)).map(q=>({q,h:/병원|근무/.test([D[q]?.s,D[q]?.y,D[q]?.m].join(' '))?1:0,m:timeOf(tasks(q)).m})).sort((x,y)=>x.h-y.h||x.m-y.m||(x.q<y.q?-1:1)),was=tasks(d).filter(x=>isJv(x.t)).map(x=>x.t.replace(/\s*\([^()]*(?:시간|분|h)[^()]*\)/g,'').replace(/\s*강의(\s*듣기)?/g,'').trim()).filter(Boolean).join(', ');
+      let c=was;if(!c&&r){const f=+r[2],w=(+r[3]-f+1)/3;c=`${r[1]}-${Math.round(f+w*j)}~${r[1]}-${Math.round(f+w*(j+1))-1}`}C.push({d:W[0].q,t:`${jt(d)}: ${(c||'그날 공부한 곳').slice(0,150)} PDF 제대로 다시 보기 (1시간)`})})}
+  all.filter(x=>isJv(x.t)&&/헷갈|복습/.test(x.t)&&!/^자바 \d+월 \d+일 복습/.test(x.t)&&!A.some(y=>y.k===x.k&&y.date===x.date)&&(C.length||T.some(t=>/^자바 \d+월 \d+일 복습/.test(t)))).forEach(x=>B.push(x));
+  return{A,B:C.length?B:[],C}}
+$('lcb').onclick=()=>{if(!db||!ready||VIEW)return;const{A,B,C}=lecPlan();if(!A.length&&!B.length&&!C.length)return;const row=(id,ck,l,h)=>`<div style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="${id}" checked aria-label="${esc(ck)}" style="width:24px;min-height:24px;height:24px;flex:none"><label style="flex:1;min-width:0">${l}${h}</label></div>`;
+  openDlg('강의 끝낸 계획으로 고치기','<p class="s">체크한 것만 바꿔요. 아직 안 들은 강의가 있으면 그 줄의 체크를 풀어요. 글과 날짜는 고칠 수 있어요.</p>'+
+    (A.length?'<p style="margin-top:14px"><b>1. 강의를 문제 풀이로</b></p>'+A.map((x,i)=>row('la'+i,x.t+' 바꾸기',`${dk1(x.date)} · <s>${esc(x.t)}</s>`,`<textarea id="lt${i}" rows="2" maxlength="300">${esc(x.to)}</textarea>`)).join(''):'')+
+    (C.length?`<p style="margin-top:18px"><b>${A.length?2:1}. 12월 23·24·25일 자바 PDF를 주말에 한 번 더</b></p>`+C.map((x,i)=>row('lc'+i,x.t+' 넣기','복습할 날',`<input type="date" id="ld${i}" value="${x.d}"><textarea id="lu${i}" rows="2" maxlength="300">${esc(x.t)}</textarea>`)).join(''):'')+
+    (B.length?`<p style="margin-top:18px"><b>뒤로 옮겼으니 뺄 것</b></p>`+B.map((x,i)=>row('lb'+i,x.t+' 빼기',`${dk1(x.date)} · <s>${esc(x.t)}</s>`,'')).join(''):''),
+  async()=>{const i={},k0=newId();let n=0;const at=d=>i[d]??={...(S.days?.i?.[d]?{}:{s:'복습',y:'',m:''}),t:{}};
+    for(let j=0;j<A.length;j++)if($('la'+j).checked){const t=$('lt'+j).value.trim();if(!t)return'바꿀 글을 적어 주세요.';at(A[j].date).t[A[j].k]={t};n++}
+    for(let j=0;j<C.length;j++)if($('lc'+j).checked){const t=$('lu'+j).value.trim(),d=$('ld'+j).value;if(!t||!d)return'복습할 날과 글을 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';at(d).t[k0+'j'+j]={s:'정처기 실기',t,d:'N'};n++}
+    for(let j=0;j<B.length;j++)if($('lb'+j).checked){at(B[j].date).t[B[j].k]=null;n++}
+    if(!n)return'바꿀 것을 하나 이상 골라 주세요.';const P={i},bk=[['days',old(S.days,P)]];await put('days',P);bar1(`계획 ${n}곳을 고쳤어요.`,bk)})};
+const dk1=d=>`${md(d)}(${'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()]})`;
 $('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length;if(!L.length)return;
   openDlg('SQL 오답 다시 풀기 넣기',`<p class="s">SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}개는 공부 시간이 적은 날에 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+L.map((x,i)=>`<div style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="oc${i}" checked aria-label="${esc(x.t)} 넣기" style="width:24px;min-height:24px;height:24px;flex:none"><label style="flex:1">${esc(x.t)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label></div>`).join(''),
   async()=>{const i={},k0=newId();let c=0;for(let j=0;j<L.length;j++){if(!$('oc'+j).checked)continue;const d=$('od'+j).value;if(!d)return'날짜를 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';(i[d]??={...(S.days?.i?.[d]?{}:{s:'오답',y:'',m:''}),t:{}}).t[k0+'o'+j]={s:'SQLD',t:L[j].t,d:'N'};c++}if(!c)return'넣을 것을 하나 이상 골라 주세요.';
