@@ -522,7 +522,9 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 20시 50분';let fresh=false;
+/* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
+const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
+const VER='12월 30일 21시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1224,7 +1226,7 @@ async function cbAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!P||P.cb||!
     if(n||t){before=null;const bk=Object.entries(L).map(([d,p])=>[d,old(S[d],p)]);await Promise.all(Object.entries(L).map(([d,p])=>put(d,p)));bar1(`${n?`카드로 산 것 ${n}개를 결제일인 15일로 옮겼어요. `:''}${t?`교통비 ${t}개를 넣었어요.`:''}`,bk)}await put('plan',{cb:1})}catch(e){console.error(e)}fixing=false}
 /* 정처기 할 일에 기본문제인지 변형문제인지, 몇 번인지, 몇 쪽인지 적는다. 쪽은 「정처기_기본문제.pdf」「정처기_변형문제.pdf」 기준이다.
    '5문제만'은 C 기본 → C 변형 → Java 변형 → 틀린 것 차례로 나누고(C와 Java 변형 1~30번은 1월 2일과 3일에 따로 푼다), '최신경향 1묶음'도 기본, 변형 차례로 나눈다. 체크한 것은 안 바꾼다. plan의 jd가 있으면 다시 하지 않는다 */
-const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의'),JB=(n,p)=>`${n} · 기본문제 PDF ${p}쪽`,JV=(n,p)=>`${n} · 변형문제 PDF ${p}쪽`,JW=(l,n,p)=>JV(`${l} 변형문제 ${n}번 중 틀린 것 5문제`,p),
+const JB=(n,p)=>`${n} · 기본문제 PDF ${p}쪽`,JV=(n,p)=>`${n} · 변형문제 PDF ${p}쪽`,JW=(l,n,p)=>JV(`${l} 변형문제 ${n}번 중 틀린 것 5문제`,p),
   JC=[JB('C 기본문제 1~5번','2~3'),JB('C 기본문제 6~10번','3~4'),JB('C 기본문제 11~15번','5'),JB('C 기본문제 16~20번','6~7'),JV('C 변형문제 31~35번','14~15'),JV('C 변형문제 36~40번','15~17'),JV('C 변형문제 41~45번','18~19'),JV('C 변형문제 46~50번','20~22'),JV('Java 변형문제 31~35번','41~43'),JV('Java 변형문제 36~40번','44~48'),JW('C','1~16','2~7'),JV('Java 변형문제 41~45번','49~52'),JV('Java 변형문제 46~50번','53~55'),JW('Java','1~15','30~34'),JW('C','17~30','8~13'),JW('Java','16~30','35~40'),JW('C','31~50','14~22'),JW('Java','31~50','41~55'),JW('C','51~70','23~29'),JW('Java','51~70','56~63')],
   JN=[JB('Java 기본문제 1~20번','8~13'),JB('파이썬 기본문제 1~20번','14~17'),JV('C 변형문제 51~70번','23~29'),JV('Java 변형문제 51~70번','56~63'),JV('파이썬 변형문제 31~50번','72~76'),JB('SQL 기본문제 1~20번','18~22'),JV('SQL 변형문제 61~80번','97~102')],
   JO=[[/^(C 포인터 변형문제 다시 풀기|C 변형문제 1~30번 · 03 C·Java 문제 PDF 2~13쪽)/,JV('C 변형문제 1~30번','2~13')],[/^(Java 변형문제 30문제|Java 변형문제 1~30번 · 03 C·Java 문제 PDF 23~33쪽)/,JV('Java 변형문제 1~30번','30~40')],[/^(C언어 변형문제 다시 풀기|C 변형문제 1~50번 중 틀린 것 다시 · 03 C·Java 문제 PDF 2~22쪽)/,JV('C 변형문제 1~30번 중 틀린 것 다시','2~13')],
