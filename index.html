@@ -493,7 +493,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 11시';let fresh=false;
+const VER='12월 30일 12시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1060,8 +1060,8 @@ ED.test=id=>{const EX=dl1('q5l',[...SUB.slice(0,2),...items('tests').map(t=>t.e)
   openDlg(t.n,`<div class="r">${q?n('q1','1과목 맞은 수 (10)',t.a,10)+n('q2','2과목 맞은 수 (40)',t.b,40):n('q1','점수 (100)',t.s,100)+n('q2','틀린 코드 문제',t.w,20)}</div><p id="qv" role="status" style="min-height:50px"></p>${inp('q3','본 날짜',t.d||today(),'type="date"')}${inp('q4','틀린 유형 메모',t.m,'maxlength="200"')}${inp('q6','이름',t.n,'maxlength="80" required')}`,()=>put('tests',{i:{[id]:{n:val1('q6')||t.n,...(q?{a:val('q1'),b:val('q2')}:{s:val('q1'),w:val('q2')}),d:$('q3').value,m:$('q4').value.trim()}}}),()=>RM.test(id));
   const live=()=>{const r=verdict({e:t.e,...(q?{a:val('q1'),b:val('q2')}:{s:val('q1')})}),v=r[0],el=$('qv'),big=/합격$/.test(v);el.innerHTML=(big?`<b style="font-size:19px;color:${v==='합격'?'light-dark(#12733f,#b8f5d0)':'var(--red)'}">${v}</b><br>`:'')+`<span class="s">${esc(big||!v?r[1]:v)}</span>`};$('q1').oninput=$('q2').oninput=live;live()};
 $('td').onclick=e=>{const q=e.target.dataset.q;if(q)put('todos',{i:{[q]:{d:e.target.checked?'Y':'N'}}}).catch(()=>{})};
-/* SQL 오답 : 하루치마다 [개념 보기, 다시 풀기]. 01-1 기본문제, 01-2 변형문제, 01-3 개념의 단원 순서와 같다. 앞 글로 이미 넣었는지 알아본다 */
-const OC='SQL 오답 개념 보기 ',OQ='SQL 오답 다시 풀기 ',OD=[['1단원','01-3 2~3쪽 (15분)','기본 12문제 + 변형 10문제 (40분)'],['2·3단원','01-3 3~5쪽 (15분)','기본 21문제 + 변형 1문제 (40분)'],['4단원','01-3 5~7쪽 (15분)','기본 18문제 + 변형 4문제 (40분)'],['5단원','01-3 7~9쪽 (15분)','기본 21문제 + 변형 2문제 (40분)'],['6·7단원','01-3 9~11쪽 (15분)','기본 18문제 + 변형 3문제 (40분)'],['9·10단원','01-3 11~12쪽 (10분)','기본 14문제 (25분)'],['11·12단원','01-3 13~14쪽 (10분)','기본 12문제 + 변형 3문제 (30분)'],['15단원','01-3 15~16쪽 (10분)','기본 16문제 (30분)'],['★만','01-3 ★ 개념만 (20분)','기본 13문제 + 변형 19문제 (50분)']];
+/* SQL 오답 : 하루치마다 [개념 보기, 다시 풀기]. 01-1 오답 기본문제, 01-2 오답 변형문제, 01-1 오답 개념의 단원 순서와 같다. 앞 글로 이미 넣었는지 알아본다 */
+const OC='SQL 오답 개념 보기 ',OQ='SQL 오답 다시 풀기 ',OD=[['1단원','오답 개념 2~3쪽 (15분)','기본 12문제 + 변형 10문제 (40분)'],['2·3단원','오답 개념 3~5쪽 (15분)','기본 21문제 + 변형 1문제 (40분)'],['4단원','오답 개념 5~7쪽 (15분)','기본 18문제 + 변형 4문제 (40분)'],['5단원','오답 개념 7~9쪽 (15분)','기본 21문제 + 변형 2문제 (40분)'],['6·7단원','오답 개념 9~11쪽 (15분)','기본 18문제 + 변형 3문제 (40분)'],['9·10단원','오답 개념 11~12쪽 (10분)','기본 14문제 (25분)'],['11·12단원','오답 개념 13~14쪽 (10분)','기본 12문제 + 변형 3문제 (30분)'],['15단원','오답 개념 15~16쪽 (10분)','기본 16문제 (30분)'],['★만','오답 개념 ★ 개념만 (20분)','기본 13문제 + 변형 19문제 (50분)']];
 /* 예전 번호(1~144번)로 넣은 것. 번호가 바뀌어서 이제 맞지 않는다. 체크 안 한 것만 */
 const odOld=()=>Object.keys(liveDays()).flatMap(d=>tasks(d)).filter(x=>x.d!=='Y'&&/^SQL 오답 (\d|★ 문제만|개념 13쪽|또 틀린 것만)/.test(x.t));
 /* 빈 달 채우기 : 고른 해의 목록에서 할 일이 하나도 없는 달을 찾아, 그 달의 공부 계획·시험·학교 일정으로 할 일을 만들어 보여 준다. 저장을 눌러야 들어간다 */
