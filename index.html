@@ -516,7 +516,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 15시 30분';let fresh=false;
+const VER='12월 30일 16시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1694,7 +1694,7 @@ const mine=v=>!!v&&!/^\(초안\)/.test(v),nag=(v,t)=>mine(v)?'':`<p class="am">$
 const WF=[['a','이번 주 한 일'],['m','내가 맡은 일'],['b','막힌 것과 해결'],['n','다음 주 할 일'],['t','발표 때 할 말'],['f','자료 이름']];
 let first=true,rk='';const KR='my-manage-note:record-pick',pickR=k=>{rk=k;try{localStorage.setItem(KR,k)}catch{}};try{rk=localStorage.getItem(KR)||''}catch{}
 views.push(()=>{if($('proj').hidden)return;const L=T(),C=courses(),R=list('r').sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.no-a.no),on=nowOn(),nx=C.filter(x=>x.s>today()).sort((a,b)=>a.s<b.s?-1:1)[0];
-  opts('pjp',[...on,...L.filter(x=>!on.includes(x))].map(x=>[x.id,x.n]));opts('pwc',C.map(x=>[x.id,x.n]));opts('prc',[['','모든 프로젝트'],...L.map(x=>[x.id,x.n])]);
+  opts('pjp',[...on,...L.filter(x=>!on.includes(x))].map(x=>[x.id,x.n]));opts('pwc',C.map(x=>[x.id,x.n]));opts('prc',[['','모든 프로젝트'],...L.flatMap(x=>[[x.id,x.n],...P().filter(y=>y.id!==x.id&&topOf(y.id)===x.id).map(y=>[y.id,'└ '+y.n])])]);
   if(first&&L.length){first=false;const w=on[0]||nx;if(w)$('pwc').value=w.id;$('pjp').value=on[0]?.id||(L.some(x=>x.id===topOf(R[0]?.p))?topOf(R[0].p):L[0].id)}
   /* 맨 위 : 아래에서 고른 프로젝트를 보여 준다. 수업이면 남은 날이나 주차, 아니면 상태 */
   {const x=Q().p?.[$('pjp').value],id=$('pjp').value,n=x?.s?weekOf(x):0,k=$('pjk');k.hidden=true;$('pjh').textContent=x?x.n:'프로젝트';
@@ -1709,10 +1709,10 @@ views.push(()=>{if($('proj').hidden)return;const L=T(),C=courses(),R=list('r').s
   const c=Q().p?.[$('pwc').value],cid=$('pwc').value;$('pws').textContent=c?.s?`${md(c.s)}(${wd(c.s)})부터 ${WEEKS}주예요. 날짜는 프로젝트의 첫 수업일에서 계산해요. 목표는 예시라서 고쳐도 돼요.`:'첫 수업일을 적은 프로젝트가 없어요.';
   const wm=c?.s?[...new Set(Array.from({length:WEEKS},(_,i)=>ym(day(c,i+1))))]:[],cn=c?.s?Math.min(WEEKS,Math.max(1,weekOf(c))):0,ow=pickOne('pwl',wm.map(m=>[m,lab(m)]),cn?ym(day(c,cn)):'','달',cid);
   draw('pwl',!c?.s?'':Array.from({length:WEEKS},(_,i)=>{const n=i+1,w=wk(cid,n),d=day(c,n);if(!ow(ym(d)))return'';const cur=weekOf(c)===n,miss=weekOf(c)>n&&!w.a;return `<details data-k="w-${esc(cid)}-${n}" class="${cur?'cur':''}"><summary><b>${n}주차</b> ${md(d)}${cur?' · 이번 주':''}<span class="s">${w.a?esc(cutTo(w.a,60)):w.g?'목표: '+esc(w.g):'아직 비어 있어요'}</span>${miss?'<span class="am">안 적었어요</span>':''}</summary>${dls([['목표',w.a&&w.g],...WF.map(([k,t])=>[t,w[k]])])}${act('pw',cid+'/'+n,n+'주차')}</details>`}).join(''));
-  const f=$('prc').value,RR=R.filter(x=>!f||topOf(x.p)===f),no=RR.filter(x=>!mine(x.l)).length;$('prs').textContent=`${RR.length}개`+(no?` · 배운 것을 내 말로 안 적은 기록 ${no}개`:'');
+  const f=$('prc').value,RR=R.filter(x=>!f||x.p===f),no=RR.filter(x=>!mine(x.l)).length;$('prs').textContent=`${RR.length}개`+(no?` · 배운 것을 내 말로 안 적은 기록 ${no}개`:'');
   const rm=[...new Set(RR.map(x=>ym(x.d)))].sort(),or=pickOne('prl',rm.map(m=>[m,lab(m)]),rm.at(-1),'달',f);
-  /* 기록 단추 : 처음에는 단추만 보이고 누른 것만 나온다. ★는 면접에 쓸 것, 나머지는 어느 프로젝트의 기록인지. 3개까지는 그냥 다 보여 준다 */
-  const RM1=RR.filter(x=>or(ym(x.d))),few=RM1.length<4,CH=[['*s','<i>★</i> 면접에 쓸 것',RM1.filter(x=>x.s==='Y').length],...P().map(y=>[y.id,esc(y.n),RM1.filter(x=>x.p===y.id).length]).sort((a,b)=>b[2]-a[2]),['*','전체',RM1.length]].filter(x=>x[2]),pr1=few?'*':CH.some(x=>x[0]===rk)?rk:'';
+  /* 기록 단추 : 처음에는 단추만 보이고 누른 것만 나온다. ★는 면접에 쓸 것, 나머지는 어느 프로젝트의 기록인지. 3개까지이거나 위에서 프로젝트를 골랐으면 단추 없이 바로 보여 준다 */
+  const RM1=RR.filter(x=>or(ym(x.d))),few=!!f||RM1.length<4,CH=[['*s','<i>★</i> 면접에 쓸 것',RM1.filter(x=>x.s==='Y').length],...P().map(y=>[y.id,esc(y.n),RM1.filter(x=>x.p===y.id).length]).sort((a,b)=>b[2]-a[2]),['*','전체',RM1.length]].filter(x=>x[2]),pr1=few?'*':CH.some(x=>x[0]===rk)?rk:'';
   $('prr').hidden=few;draw('prr',CH.map(([k,t,n])=>`<button type="button" data-r1="${esc(k)}" aria-pressed="${k===pr1}">${t}<span class="num">${n}</span></button>`).join(''));
   draw('prl',!pr1&&RM1.length?'<p class="s">단추를 누르면 그 기록만 나와요.</p>':RM1.filter(x=>pr1==='*'||(pr1==='*s'?x.s==='Y':x.p===pr1)).map(x=>`<details data-k="r-${esc(x.id)}"><summary>${x.s==='Y'?'<span class="st" aria-label="면접에 쓸 것">★</span> ':''}${esc(x.w)}<span class="s">${md(x.d)}${pr1&&pr1[0]!=='*'?'':' · '+esc(name(x.p))}</span></summary>${dls([['왜 그렇게 했나',x.y],['막힌 것',x.b],['해결한 방법',x.f],['배운 것',x.l],['파일이나 링크',x.fl]])}${nag(x.l,'배운 것을 아직 안 적었어요. 내 말로 한 문장만 적어요.')}${act('pr',x.id,cutTo(x.w))}</details>`).join('')||'<p class="s">아직 기록이 없어요.</p>');
   const qs=list('q').sort((a,b)=>a.o-b.o),un=qs.filter(x=>!x.a).length;$('pqs').textContent=`${qs.length}개`+(un?` · 답을 안 적은 질문 ${un}개`:' · 답을 다 적었어요');
@@ -1745,7 +1745,7 @@ ED.pj=id=>{const x=id?Q().p[id]:{n:'',i:'',st:'진행 중',s:'',t:'',z:'',c:'',t
 RM.pr=id=>drop(cutTo(Q().r[id].w),['proj',{r:{[id]:null}}]);
 ED.pr=id=>{const x=id?Q().r[id]:{d:today(),p:$('prc').value||$('pjp').value,w:'',y:'',b:'',f:'',l:'',fl:'',s:'N'},F=[['ru2','한 일'],['ru3','왜 그렇게 했나'],['ru4','막힌 것'],['ru5','해결한 방법']];
   openDlg(id?'기록 고치기':'기록 추가',(id?'':paste())+`<div class="r"><label>프로젝트<select id="ru0">${(T().some(y=>y.id===x.p)?'':`<option value="${esc(x.p)}">${esc(name(x.p))}</option>`)+T().map(y=>`<option value="${esc(y.id)}" ${y.id===x.p?'selected':''}>${esc(y.n)}</option>`).join('')}</select></label>${inp('ru1','날짜',x.d,'type="date" required')}</div>`+area('ru2','한 일',x.w,'maxlength="600" required')+area('ru3','왜 그렇게 했나',x.y,'maxlength="600"')+area('ru4','막힌 것',x.b,'maxlength="600"')+area('ru5','해결한 방법',x.f,'maxlength="600"')+area('ru6','배운 것 (내 말로)',x.l,'maxlength="600"')+inp('ru7','파일이나 링크',x.fl,'maxlength="200"')+`<label class="c"><input type="checkbox" id="ru8" ${x.s==='Y'?'checked':''}>면접에 쓸 것</label>`,
-  async()=>{const v={d:$('ru1').value,p:$('ru0').value,w:val1('ru2'),y:val1('ru3'),b:val1('ru4'),f:val1('ru5'),l:val1('ru6'),fl:val1('ru7'),s:$('ru8').checked?'Y':'N'};if(!v.w||!v.d||!v.p)return'프로젝트, 날짜, 한 일을 적어 주세요.';const k=id||newId();await pp({r:{[k]:{...v,...(id?{}:{no:nextNo()})}}});if(!id){opened.add('r-'+k);pickR(v.p)}goM('prl',v.d)},id&&(()=>RM.pr(id)));if(!id)onPaste(F)};
+  async()=>{const v={d:$('ru1').value,p:$('ru0').value,w:val1('ru2'),y:val1('ru3'),b:val1('ru4'),f:val1('ru5'),l:val1('ru6'),fl:val1('ru7'),s:$('ru8').checked?'Y':'N'};if(!v.w||!v.d||!v.p)return'프로젝트, 날짜, 한 일을 적어 주세요.';const k=id||newId();await pp({r:{[k]:{...v,...(id?{}:{no:nextNo()})}}});if(!id){opened.add('r-'+k);pickR(v.p)}if($('prc').value&&$('prc').value!==v.p)$('prc').value=v.p;goM('prl',v.d)},id&&(()=>RM.pr(id)));if(!id)onPaste(F)};
 /* 주차 지우기 : 그 주에 적은 것과 목표를 비운다. 날짜 줄은 남는다 */
 RM.pw=r=>{const[c,n]=r.split('/');if(!Object.values(wk(c,n)).some(Boolean)){bar1('이 주차에는 지울 내용이 없어요.');return false}return drop(`${name(c)} ${n}주차`,['proj',{w:{[c]:{[n]:null}}}])};
 ED.pw=r=>{const[c,n]=r.split('/'),x=wk(c,n),F=WF.map(([k,t])=>['wx'+k,t]);
