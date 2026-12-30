@@ -34,7 +34,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:96px;border:1.5px soli
 #bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;background:var(--on);color:var(--onink);border-radius:8px;padding:6px 8px 6px 18px;width:max-content;max-width:calc(100vw - 24px)}#bar span{flex:1}#bar button{color:inherit;font-weight:700}
 #nm{padding:12px max(16px,3.4vw) 4px;font-size:20px;font-weight:700;line-height:1.3}#nm{display:flex;align-items:center;justify-content:space-between}#shr,#hp,#lgo{font-size:15px;min-height:36px;white-space:nowrap}#hl1 li{margin:0 0 12px}#hl1 b{display:block}dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
 @media(max-width:640px){.ac{flex-direction:column;align-items:stretch}.ac button.t{min-height:38px}#osb .ac,.dd .ac{flex-direction:row}.dd .ac{margin-left:-7px}#lvl [data-f=a]{width:96px!important}}
-.view :is([data-ed],[data-rm],.ac,.ad,#f,#sf,#pjf,#bk,#csv,#pjk,#lva,#lve,#lvu,#aya){display:none!important}.view input[type=checkbox]:not(#tdh,#gpk),.view [data-st]{pointer-events:none}.view :is(#nm button.t,button.t[data-past]):not([hidden],#shr){display:inline-block!important}
+.view :is([data-ed],[data-rm],.ac,.ad,#f,#sf,#pjf,#bk,#pjk,#lva,#lve,#lvu,#aya){display:none!important}.view input[type=checkbox]:not(#tdh,#gpk),.view [data-st]{pointer-events:none}.view :is(#nm button.t,button.t[data-past]):not([hidden],#shr){display:inline-block!important}
 </style>
 </head>
 <body>
@@ -48,7 +48,7 @@ window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename
 <header id="nm">미래 계획서<span style="display:flex;align-items:center;gap:6px;font-weight:400"><span id="st" class="s" role="status" style="text-align:right;line-height:1.35">불러오는 중</span><button id="shr" class="t" hidden>공유</button><button id="hp" class="t">사용법</button><button id="lgo" class="t" hidden>로그아웃</button></span></header>
 <nav aria-label="탭"><a href="#week">이번 주</a><a href="#money">돈</a><a href="#study">공부</a><a href="#course">과목</a><a href="#gpa">졸업</a><a href="#asset">장기</a><a href="#proj">프로젝트</a></nav>
 <main><style>
-.view :is(#f,#sf,button.t,.hd button,button.ad,#wod,#csv,#lva,#lve,#lvu,#io,#sh1,#xl,#bk){display:none!important}
+.view :is(#f,#sf,button.t,.hd button,button.ad,#wod,#lva,#lve,#lvu,#io,#sh1,#xl,#bk){display:none!important}
 .view li>input[type=checkbox],.view main :is(#kg,#gg,#pg,#pp,#pq,#lvl input),.view noscript input,.view #wo,.view #cal{pointer-events:none}
 .view #lvl li:has([data-f=n]:placeholder-shown){display:none}
 .view main>div{scroll-margin-top:240px}
@@ -225,7 +225,6 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
   </div>
   <div>
     <div class="hd"><h2>매달 나가는 돈</h2><button data-ed="fix:">+ 추가</button></div><details class="fold" id="fxd" data-fold><summary><div><b class=num id="fxt"></b><span class="s" id="fxu"></span></div></summary><ul id="fx" class="lim" tabindex="0" aria-label="매달 나가는 돈 목록"></ul></details>
-<button id="csv" hidden style="margin-top:10px">엑셀용 파일로 받기</button>
 <div id="shS"><div id="shc">
     <div class="hd" style="margin-top:28px"><h2>쿠팡 와우카드</h2><button data-ed="wow:">적립 조건</button></div>
     <details class="fold" id="wwz" data-fold><summary><div><b class="num" id="wwn"></b><span class="s" id="wwm"></span></div></summary><p class="s" id="wwd" style="margin-top:10px"></p>
@@ -532,12 +531,12 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='12월 31일 3시 50분';let fresh=false;
+const VER='12월 31일 4시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
   hot?.ready?hot.ready(boot):boot(hot?.data);tab();
-  const c=window.cloud;db=c?.use?await c.use('db').catch(()=>null):null;c?.use?.('downloads').then(x=>{dn=x;$('csv').hidden=!x;$('bks').disabled=!x}).catch(()=>{});
+  const c=window.cloud;db=c?.use?await c.use('db').catch(()=>null):null;c?.use?.('downloads').then(x=>{dn=x;$('bks').disabled=!x}).catch(()=>{});
   if(!db){say('로그인해 주세요');return}
   if(db.view){VIEW={get date(){return iso(new Date())}};document.body.classList.add('view');say('')}
   $('shr').hidden=!db.share;
@@ -997,8 +996,6 @@ ED.per=i=>{const P=S.work?.periods||[],q=P.filter(x=>!x.wd&&x.start<=M+'-'+last(
     before=null;await put('work',{periods:(i===''?[...P,v]:P.map((x,j)=>j===+i?v:x)).sort((a,b)=>a.start<b.start?-1:1)});if(Object.keys(o).length)await put('shifts',{i:o})},i!==''&&(()=>RM.per(i)))};
 RM.hol=d=>drop(S.work.holidays[d],['work',{holidays:{[d]:null}}]);
 ED.hol=d=>openDlg(d?'공휴일 고치기':'공휴일 추가',inp('hn','이름',d?S.work.holidays[d]:'','maxlength="30" required')+inp('ha','날짜',d||M+'-01','type="date" required')+'<p class="s">달력에 빨간 날로 보여요. 그날 근무 표시는 바뀌지 않으니 쉬면 달력에서 눌러 주세요.</p>',async()=>{const n=val1('hn'),a=$('ha').value;if(!n||!a)return'이름과 날짜를 적어 주세요.';await put('work',{holidays:{...(d&&d!==a?{[d]:null}:{}),[a]:n}})},d&&(()=>RM.hol(d)));
-{const dn={save:async o=>saveFile(o.filename,o.data,'text/csv;charset=utf-8')};$('csv').onclick=async()=>{const q=s=>`"${String(s??'').replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")}"`,r=[...items('expenses').map(x=>[x.date,'지출',x.item,x.amount,x.cat,x.memo]),...items('incomes').map(x=>[x.date,'수입',x.item,x.amount,x.type,x.memo])].sort((a,b)=>a[0]<b[0]?-1:1);
-  try{await dn.save({filename:`근로지출_${today()}.csv`,data:'\ufeff'+['날짜,구분,내용,금액,분류,메모',...r.map(a=>[a[0],a[1],q(a[2]),a[3],q(a[4]),q(a[5])].join(','))].join('\r\n')})}catch{$('msg').textContent='파일을 저장하지 않았어요.'}}}
 }
 
 </script>
