@@ -246,7 +246,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 .now h1.big2{font-size:clamp(26px,4vw,42px);line-height:1.2;margin-top:4px}
 .now ul li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);min-height:52px;padding:6px 0}
 li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding:0;accent-color:#1f9d61}
-.tx{flex:1;font-size:16px;color:var(--ink);cursor:pointer}.tx .s{display:block}.dn{text-decoration:line-through;opacity:.6}
+.tx{flex:1;font-size:16px;color:var(--ink);cursor:pointer}.tx .s{display:block}.lag{display:block;width:fit-content;margin-top:3px;padding:0 6px;border-radius:4px;font-size:13px;line-height:1.5;font-weight:500;background:light-dark(#fdecc8,#4a3512);color:light-dark(#7a3e00,#fbd58b);text-decoration:none}.lag.up{background:light-dark(#d9f3e4,#123d28);color:light-dark(#0f5c33,#b8f5d0)}.dn{text-decoration:line-through;opacity:.6}
 .day{display:flex;align-items:center;gap:8px;margin-top:12px}.day button{width:44px;padding:0;font-size:20px;flex:none}.day b{min-width:110px;text-align:center}.day #s0,.day select{width:auto;font-size:15px;padding:0 12px}.day select{font-weight:700;font-size:16px}#sym+.day{margin-top:8px}
 .dd{display:flex;gap:28px;flex-wrap:wrap}.dd .num{font-size:40px;line-height:1.1;display:block}
 .bar{height:10px;background:var(--line);margin-top:5px}.bar i{display:block;height:100%;background:light-dark(#1f9d61,#b8f5d0)}
@@ -363,6 +363,10 @@ li>input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;padding
 @media(max-width:640px){#pjt thead{display:none}#pjt tr{display:block;border-top:1px solid var(--line);padding:10px 0}#pjt td{display:block;border:0;padding:1px 0}}
 </style>
 <div id="proj" hidden>
+<section class="cols" id="dqk" style="border-bottom:1.5px solid var(--ink)"><style>#dql li{align-items:flex-start}#dql input{margin-top:1px}#dql li,#dql .tx{font-size:16px}#dqn{display:flex;gap:8px;align-items:center}#dqn button{width:44px;padding:0;font-size:20px}#dqn #dqt{width:auto;padding:0 12px;font-size:15px}#dqh dl{margin:0}#dqh .n{color:light-dark(#b45309,#fbbf6b)}#dqb{height:10px;background:color-mix(in srgb,var(--ink) 18%,transparent);margin:8px 0 4px}#dqb i{display:block;height:100%;background:#1f9d61}</style>
+  <div><div class="hd"><h2 id="dqd">오늘 점검</h2><div id="dqn"><button type="button" data-c="-1" aria-label="앞날">‹</button><button type="button" data-c="1" aria-label="다음 날">›</button><button type="button" id="dqt" data-c="0">오늘</button></div></div><p id="dqs" role="status" style="font-size:20px;font-weight:700"></p><div id="dqb" aria-hidden="true"><i></i></div><ul id="dql"></ul><button type="button" data-ed="ck:" style="width:auto;margin:6px 0 12px">+ 날마다 확인할 것</button><label class="w">오늘 고민한 것<textarea id="dqg" maxlength="600" placeholder="예: 카드값을 산 날로 볼지, 빠지는 날로 볼지"></textarea></label><label class="w">못 했거나 미룬 이유 (없으면 비움)<textarea id="dqw" maxlength="400" style="min-height:56px"></textarea></label></div>
+  <div><div class="hd"><h2>지난 점검</h2><select id="dqm" aria-label="볼 달"></select></div><p class="s" id="dqx"></p><div id="dqh" class="long"></div></div>
+</section>
 <section class="top">
   <div class="now"><h1 id="pjh" style="font-weight:700">프로젝트</h1><p class="big num" id="pjd">–</p><div id="pjz"></div><p id="pjm" style="margin-top:8px"></p><p id="pjn" class="s"></p><button id="pjk" hidden style="width:auto;margin-top:10px"></button>
     <form id="pjf" autocomplete="off"><label class="w">프로젝트<select id="pjp"></select></label><label class="w">한 일<textarea id="pjw" data-keep maxlength="600" placeholder="예: ERD를 그렸다. 고객과 주문을 나눴다" required></textarea></label><label class="w">막힌 것 (없으면 비움)<input id="pjb" data-keep maxlength="400"></label><button class="go w">적기</button></form><p id="pjs" role="status" style="margin-top:12px;font-weight:500;min-height:26px"></p></div>
@@ -393,6 +397,8 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <dialog id="hd1" aria-labelledby="ht1"><h2 id="ht1" style="margin-bottom:4px">사용법</h2><p class="s" id="ver" style="margin-bottom:14px"></p><ul id="hl1">
 <li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 할 일은 여기서도 체크할 수 있고, 과목 단추를 누르면 그 과목만 보여요. ‹ 를 눌러 지난주로 가면 그 주에 끝낸 할 일과 공부 시간이 나와요.</li>
 <li><b>할 일 옮기기</b>이번 주 탭에서 할 일 옆의 점 여섯 개를 끌어 다른 날에 놓으면 옮겨져요. ‹ › 위에 잠깐 두면 다른 주로 넘어가요. 점을 누르기만 하면 날짜를 고르는 창이 나오고, 같은 과목이나 그날 남은 것을 한꺼번에 옮길 수도 있어요. 공부 탭에서도 눌러서 옮길 수 있어요. 잘못 옮겼으면 "되돌리기"를 눌러요.</li>
+<li><b>미룬 날</b>할 일을 다른 날로 옮기면 원래 날짜를 기억해서 "3일 미룸"이나 "1일 당김"이라고 보여 줘요. 여러 번 옮겨도 처음 날짜부터 세요.</li>
+<li><b>오늘 점검</b>프로젝트 탭에서 그날 할 일과 운동, 날마다 확인할 것을 한 번에 체크하고, 고민한 것과 못 한 이유를 적어요. 여기서 체크하면 이번 주 탭과 공부 탭에도 똑같이 체크돼요. 지난 날은 "지난 점검"에 모여요.</li>
 <li><b>반으로 나누기</b>긴 강의는 점 여섯 개나 공부 탭의 "고치기"를 누르고 "반으로 나누기"를 누르면 "앞의 반"과 "끝의 반"으로 나뉘어요. 괄호에 적은 시간도 반씩 나뉘고, 따로 체크하거나 다른 날로 옮길 수 있어요. 나눈 것은 "반으로 또 나누기"로 더 잘게 나눌 수 있고, "다시 합치기"를 누르면 누른 쪽 날로 모여 하나가 돼요.</li>
 <li><b>한 달 달력</b>이번 주 탭에서 "달"을 누르면 한 달이 한눈에 나와요. 날짜를 누르면 그날 할 일이 나오고, 거기서 점 여섯 개를 끌어 달력의 다른 날에 놓으면 옮겨져요. 컴퓨터에서는 달력 안의 과목을 바로 끌 수 있고, 그날 그 과목의 남은 할 일이 모두 옮겨져요. ‹ › 위에 잠깐 두면 다른 달로 넘어가요.</li>
 <li><b>추가</b>목록 제목 옆의 "+ 추가"를 눌러요. 지출과 수입은 돈 탭 맨 위에 바로 적어도 돼요.</li>
@@ -526,7 +532,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='12월 31일 3시 30분';let fresh=false;
+const VER='12월 31일 3시 50분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1034,7 +1040,7 @@ const TK='my-manage-note:test-view';let te='';try{te=localStorage.getItem(TK)||'
 pickEdit('ss','subs',SUB,'과목 목록 고치기');
 const onDay=(it,d)=>(!it.from||it.from<=d)&&(!it.to||d<it.to);
 $('tk').onchange=e=>{te=e.target.value;all=false;try{localStorage.setItem(TK,te)}catch{}redraw()};
-const row=(x,late)=>`<li><input type="checkbox" id="k-${x.date}-${esc(x.k)}" data-c="${x.date}/${esc(x.k)}" ${x.d==='Y'?'checked':''} aria-label="${esc(x.t)} 완료"><label for="k-${x.date}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}<span class="s">${esc(x.s)}${late?` · ${md(x.date)}에서 ${dayGap(x.date,today())}일 밀림`:''}</span></label>${mvb(x,x.date)}${act('task',x.date+'/'+x.k,cutTo(x.t))}</li>`;
+const row=(x,late)=>`<li><input type="checkbox" id="k-${x.date}-${esc(x.k)}" data-c="${x.date}/${esc(x.k)}" ${x.d==='Y'?'checked':''} aria-label="${esc(x.t)} 완료"><label for="k-${x.date}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}<span class="s">${esc(x.s)}${late?` · ${md(x.date)}에서 ${dayGap(x.date,today())}일 밀림`:''}</span>${lagT(x,x.date)}</label>${mvb(x,x.date)}${act('task',x.date+'/'+x.k,cutTo(x.t))}</li>`;
 views.push(()=>{if($('study').hidden)return;const now=today(),P=S.plan||{exams:[],items:[]},D=liveDays();setPick('ss',subsOn(T));
   const mine=tasks(T),late=T===now?Object.keys(D).filter(d=>d<now).sort().flatMap(tasks).filter(x=>x.d==='N'):[],left=mine.filter(x=>x.d!=='Y').length;
   {const n=VIEW?0:odPlan().length;$('odb').hidden=!n;$('odb').textContent=`SQL 오답 다시 풀기 · 개념 보기, 쉬는 날 ${n}일에 넣기`}
@@ -1088,7 +1094,7 @@ const flip=(d,k,v)=>put('days',{i:{[d]:{t:{[k]:{d:v}}}}}).catch(()=>{});
 $('sl').onclick=$('sll').onclick=$('sdl').onclick=e=>{const c=e.target.dataset.c;if(c){const[d,i]=c.split('/');flip(d,i,e.target.checked?'Y':'N')}};
 RM.task=r=>{const[d,i]=r.split('/');return drop(S.days.i[d].t[i].t,['days',{i:{[d]:{t:{[i]:null}}}}])};
 ED.task=r=>{const[d,i]=r.split('/'),x=S.days.i[d].t[i];openDlg('할 일 고치기',area('ta','할 일',x.t,'maxlength="400" required')+`<div class="r">${inp('tb','날짜',d,'type="date" required')}${inp('tc','과목',x.s,'list="tcl" maxlength="30"')}</div>`+halfBtn(x)+joinBtn(d,i)+dl1('tcl',subsOn(d)),async()=>{const t=val1('ta'),n=$('tb').value,s=val1('tc')||x.s;if(!t||!n)return'할 일과 날짜를 적어 주세요.';
-    if(n===d)await put('days',{i:{[d]:{t:{[i]:{t,s}}}}});else await put('days',{i:{[d]:{t:{[i]:null}},[n]:{...(S.days.i[n]?{}:{s:'추가',y:'',m:''}),t:{[S.days.i[n]?.t?.[i]?newId():i]:{...x,t,s}}}}})},()=>RM.task(r));halfOn(d,i);joinOn(d,i)};
+    if(n===d)await put('days',{i:{[d]:{t:{[i]:{t,s}}}}});else await put('days',{i:{[d]:{t:{[i]:null}},[n]:{...(S.days.i[n]?{}:{s:'추가',y:'',m:''}),t:{[S.days.i[n]?.t?.[i]?newId():i]:{...x,t,s,...orgOf(x,d,n)}}}}})},()=>RM.task(r));halfOn(d,i);joinOn(d,i)};
 /* 반으로 나누기 : 할 일 하나를 "앞의 반"과 "끝의 반"으로, 나눈 조각은 다시 "앞의 반 1"과 "앞의 반 2"로 나눈다. 괄호에 적은 시간도 반씩 나눈다. 앞 조각은 있던 칸에 두고 뒤 조각만 새로 넣어서, 되돌리면 하나로 돌아온다 */
 const TNUM=/\d+(?:\.\d+)?\s*(?:h|시간)(?:\s*\d+\s*분)?|\d+\s*분/,
   putLab=(t,l)=>{const u=t.replace(HF,'').replace(/\s+/g,' ').trim(),m=[...u.matchAll(TMR)][0],at=m?m.index:u.length;return`${u.slice(0,at).trimEnd()}${l?' '+l:''} ${u.slice(at)}`.trim()},
@@ -1119,14 +1125,18 @@ const joinOn=(d,k)=>document.querySelectorAll('#dbody .jnb').forEach(b=>b.onclic
   try{await put('days',p);bar1(`${o.L.length}개를 하나로 합쳤어요.`,bk)}catch{bar1('합치지 못했어요. 다시 해 주세요.')}});
 window.mvb=(x,d)=>x.d!=='N'?'':`<button type="button" class="mv" data-mv="${d}/${esc(x.k)}" aria-label="${esc(cutTo(x.t))} 다른 날로 옮기기"><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true">${[3,9,15].map(y=>`<circle cx="3" cy="${y}" r="1.7"/><circle cx="9" cy="${y}" r="1.7"/>`).join('')}</svg></button>`;
 const leftOf=d=>tasks(d).filter(x=>x.d==='N'),mvAt=r=>{const i=r.indexOf('/');return[r.slice(0,i),r.slice(i+1)]};
+/* 미룬 날 : 처음 옮길 때 원래 날짜를 o에 적어 두고, 다시 옮겨도 그대로 둔다. 원래 날로 돌아오면 지운다. 다른 날에 있으면 며칠 미뤘는지(당겼는지) 보여 준다 */
+window.orgOf=(x,from,to)=>{const o=x.o||from;return{o:o===to?null:o}};
+window.lagN=(x,d)=>x.o&&x.o!==d?dayGap(x.o,d):0;
+window.lagT=(x,d)=>{const n=lagN(x,d);return n?`<span class="lag${n<0?' up':''}">${Math.abs(n)}일 ${n>0?'미룸':'당김'} · 원래 ${md(x.o)}</span>`:''};
 async function mvTo(from,ks,to){const D=liveDays(),a={},b={};if(from===to)return;if(to<today()){bar1('지난 날로는 옮길 수 없어요.');return}
-  for(const k of ks){const x=D[from]?.t?.[k];if(x){a[k]=null;b[D[to]?.t?.[k]?newId():k]={...x}}}const n=Object.keys(b).length;if(!n)return;
+  for(const k of ks){const x=D[from]?.t?.[k];if(x){a[k]=null;b[D[to]?.t?.[k]?newId():k]={...x,...orgOf(x,from,to)}}}const n=Object.keys(b).length;if(!n)return;
   const p={i:{[from]:{t:a},[to]:{...(D[to]?{}:{s:'추가',y:'',m:''}),t:b}}},bk=[['days',old(S.days,p)]];
   try{await put('days',p);const m=timeOf(leftOf(to)).m;bar1(`할 일 ${n}개를 ${wd(to)}요일(${md(to)})로 옮겼어요.${m?` 그날 남은 공부는 ${hm(m)}이에요.`:''}`,bk)}catch{bar1('옮기지 못했어요. 다시 해 주세요.')}}
 function mvAsk(r){const[d,k]=mvAt(r),x=S.days?.i?.[d]?.t?.[k];if(!x)return;const now=today(),L=leftOf(d),same=L.filter(y=>y.s===x.s),H=S.work?.holidays||{};
   let c=addD(d,-3);if(c<now)c=now;const days=[];while(days.length<8){if(c!==d)days.push(c);c=addD(c,1)}
   const opt=[['1','이것만'],...(same.length>1?[['s',`${x.s} ${same.length}개 모두`]]:[]),...(L.length>same.length?[['a',`이날 남은 것 ${L.length}개 모두`]]:[])],ks=()=>{const v=document.querySelector('[name=mvw]:checked')?.value||'1';return v==='a'?L.map(y=>y.k):v==='s'?same.map(y=>y.k):[k]};
-  openDlg('어느 날로 옮길까요?',`<p><b>${esc(cutTo(x.t))}</b><span class="s" style="display:block">${esc(x.s)} · 지금은 ${md(d)} (${wd(d)})</span></p>${opt.length>1?`<div style="display:grid;gap:4px">${opt.map(([v,t],i)=>`<label style="display:flex;align-items:center;gap:8px;min-height:36px"><input type="radio" name="mvw" value="${v}" ${i?'':'checked'} style="width:22px;min-height:22px;height:22px;flex:none;padding:0">${esc(t)}</label>`).join('')}</div>`:''}
+  openDlg('어느 날로 옮길까요?',`<p><b>${esc(cutTo(x.t))}</b><span class="s" style="display:block">${esc(x.s)} · 지금은 ${md(d)} (${wd(d)})</span>${lagT(x,d)}</p>${opt.length>1?`<div style="display:grid;gap:4px">${opt.map(([v,t],i)=>`<label style="display:flex;align-items:center;gap:8px;min-height:36px"><input type="radio" name="mvw" value="${v}" ${i?'':'checked'} style="width:22px;min-height:22px;height:22px;flex:none;padding:0">${esc(t)}</label>`).join('')}</div>`:''}
 <div class="mvd">${days.map(e=>{const m=timeOf(leftOf(e)).m;return`<button type="button" data-to="${e}"><span${H[e]||wd(e)==='일'?' style="color:var(--red)"':''}>${wd(e)} ${+e.slice(8)}일</span><span class="s">${e===now?'오늘 · ':''}${m?hm(m):'비어 있음'}</span></button>`}).join('')}</div>`+inp('mvx','다른 날짜','',`type="date" min="${now}"`)+halfBtn(x)+joinBtn(d,k),async()=>{const to=$('mvx').value;if(!to)return'위에서 날을 누르거나 날짜를 골라 주세요.';if(to<now)return'지난 날로는 옮길 수 없어요.';if(to===d)return'지금과 같은 날이에요.';await mvTo(d,ks(),to)});
   halfOn(d,k);joinOn(d,k);$('dbody').querySelector('.mvd').onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;const K=ks();$('dl').close();mvTo(d,K,b.dataset.to)}}
 {let g=null,skip=0;const can=()=>db&&ready&&!VIEW,end=()=>{if(!g)return;document.querySelectorAll(':is(#wkg,#mog) .drop').forEach(e=>e.classList.remove('drop'));document.body.classList.remove('mving');g.el?.remove();clearInterval(g.sc);clearTimeout(g.wt);document.body.style.cursor='';g=null},
@@ -1262,13 +1272,19 @@ const FIXLOG=[
   ["h7", "2026-12-30", "web", "프로젝트 탭의 \"AI에게 줄 글\"과 \"보고서와 발표 순서\"가 비어 보이던 오류를 고쳤다", "사이트 이름을 \"미래 계획서\"로 바꾼 뒤에 생겨서", "msT is not defined. 이름을 바꿔 주는 함수를 다른 묶음 안에 만들어서 이 두 칸을 그릴 때 찾을 수 없었다", "함수를 어디서나 쓸 수 있는 맨 위로 옮기고, 모든 탭을 열어 오류가 없는지 확인했다", "index.html (msT)", "Y"],
   ["h8", "2026-12-30", "web", "예상 잔액의 큰 글씨가 고른 달을 따라가게 했다", "고른 달의 금액을 바로 보려고", "다른 달을 골라도 큰 글씨는 늘 29년 2월 금액이었다", "큰 글씨는 고른 달의 금액으로 바꾸고, 29년 2월 금액은 아래에 작게 보여 준다", "미래 계획서 > 돈 탭", "N"],
   ["h9", "2026-12-30", "work", "날짜가 바뀐 지출의 예전 줄을 오라클에서 지우게 했다", "엑셀과 오라클의 줄 수와 금액이 같아야 해서", "이름표(excel_key)에 날짜가 들어 있어서, 날짜만 바꾸면 새 줄이 생기고 예전 줄도 남았다. 없어진 줄이 5개를 넘으면 자동으로 지우지 않는 안전장치 때문에 같은 지출을 두 번 세게 되어 있었다", "항목과 금액이 같은 줄이 엑셀에 있으면 날짜를 옮긴 것으로 보고 지운다. 정말 없앤 줄은 전처럼 5개까지만 저절로 지운다. 내 엑셀로 시험해 보니 두 번 세던 22줄이 없어지고 엑셀과 같아졌다", "근로및지출_DB\\sync.py (missing 함수)", "Y"],
-  ["h10", "2026-12-31", "web", "나눈 할 일을 또 나누고 다시 합칠 수 있게 했다", "긴 강의를 남은 시간에 맞춰 나누려고", "한 번 나누면 더 나눌 수도, 합칠 수도 없었다", "조각 이름을 \"앞의 반 1-2\"처럼 단계로 붙여서 짝을 찾는다. 합치면 시간을 더하고, 이미 끝낸 것은 기록이 지워지지 않게 합치지 않는다", "index.html (halfOf, joins 함수)", "N"]];
+  ["h10", "2026-12-31", "web", "나눈 할 일을 또 나누고 다시 합칠 수 있게 했다", "긴 강의를 남은 시간에 맞춰 나누려고", "한 번 나누면 더 나눌 수도, 합칠 수도 없었다", "조각 이름을 \"앞의 반 1-2\"처럼 단계로 붙여서 짝을 찾는다. 합치면 시간을 더하고, 이미 끝낸 것은 기록이 지워지지 않게 합치지 않는다", "index.html (halfOf, joins 함수)", "N"],
+  ["h11", "2026-12-31", "web", "할 일을 며칠 미뤘는지 저절로 보이게 하고, 오늘 점검을 만들었다", "계획을 지켰는지 날마다 확인하려고", "할 일을 옮기면 원래 날짜가 사라져서, 미룬 것도 다 지킨 것처럼 보였다", "처음 옮길 때 원래 날짜를 같이 저장하고, 여러 번 옮겨도 처음 날짜부터 세게 했다. 점검은 할 일을 따로 복사하지 않고 같은 값을 쓰게 해서 어느 탭에서 체크해도 똑같다", "index.html (orgOf, ckDay 함수)", "Y"]];
 async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));
   /* 12월 31일 3시 화면이 넣은 글 두 개를 바로잡는다. 직접 고친 것은 그대로 둔다 */
   const W={};for(const[k,f,a]of[['h7','w','프로젝트 탭이 안 나오던 오류를 고쳤다'],['h3','b','29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다']])if(r[k]?.[f]===a){const x=FIXLOG.find(x=>x[0]===k);W[k]=k==='h7'?{w:x[3],b:x[5]}:{b:x[5]}}
   if(!N.length&&!Object.keys(W).length)return;fixing=true;
   try{if(Object.keys(W).length)await put('proj',{r:W});if(!N.length){fixing=false;return}let no=Math.max(0,...Object.values(r).map(x=>x?.no||0))+1;const p={};for(const[k,d,pr,w,y,b,f,fl,s]of N)p[k]={no:no++,d,p:pr,w,y,b,f,l:'',fl,s};
     await put('proj',{r:p});bar1(`고친 기록 ${N.length}개를 프로젝트 탭 "기록"에 넣었어요.`,[['proj',{r:Object.fromEntries(N.map(x=>[x[0],null]))}]])}catch(e){console.error(e)}fixing=false}
+/* 예전에 미룬 것 찾기 : 다른 날로 옮기면 원래 날의 칸이 같은 이름의 null로 남는다. 그 흔적이 앞날에 있으면 원래 날짜로 적는다. 한 번만 하고, 짧은 이름(처음 계획)은 여러 날에 있어서 뺀다 */
+async function lagAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i||!P||P.lg)return;fixing=true;
+  try{const was={},p={};for(const[d,v]of Object.entries(S.days.i))for(const[k,x]of Object.entries(v?.t||{}))if(!x&&k.length>6&&(!was[k]||d<was[k]))was[k]=d;
+    for(const[d,v]of Object.entries(liveDays()))for(const[k,x]of Object.entries(v.t||{}))if(x&&!x.o&&was[k]&&was[k]<d)(p[d]??={t:{}}).t[k]={o:was[k]};
+    if(Object.keys(p).length)await put('days',{i:p});await put('plan',{lg:1})}catch(e){console.error(e)}fixing=false}
 /* 노트북을 4월이 아니라 3월에 할부로 산다. 카드값은 다음 달 15일에 나가므로 할부는 4월부터 12번. 처음 계획(27년 5월~28년 4월) 그대로일 때만 한 달씩 당기고, plan의 nb가 있으면 되돌려도 다시 하지 않는다 */
 async function nbAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!P||P.nb||!S.fixed?.i||!S.asset||!S.todos?.i)return;fixing=true;
   try{const e=Object.entries(S.fixed.i).find(([,x])=>x&&/노트북 할부/.test(x.name)&&x.start==='2027-05'&&x.end==='2028-04'),W=[];
@@ -1306,7 +1322,7 @@ async function wsAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i|
     for(const d of['11','12','13','14','15','18','19','20','21','22'].map(x=>'2027-01-'+x)){if(d<today())continue;const T=tasks(d),add=t=>{(i[d]??={...(D[d]?{}:{s:'근무',y:'',m:''}),t:{}}).t[id+'w'+p2(c++)]={s:'프로젝트·기타',t,d:'N'}};
       WS.forEach(([n,h])=>{if(!T.some(x=>x.t.includes(n)))add(`계절학기 ${n} 수업 (${h})`)});if(WE[d]&&!T.some(x=>x.t===WE[d]))add(WE[d])}
     if(c)await put('days',{i});await put('plan',{ws:1});if(c)bar1('1월 11~22일에 계절학기 두 과목을 넣었어요.',[['days',old(was,{i})]])}catch(e){console.error(e)}fixing=false}
-views.push(()=>{if(fresh&&!fixing)setTimeout(async()=>{await lecAuto();await wsAuto();await hpAuto();await cbAuto();await smAuto();await jcAuto();await recAuto();await nbAuto()},0)});
+views.push(()=>{if(fresh&&!fixing)setTimeout(async()=>{await lecAuto();await wsAuto();await hpAuto();await cbAuto();await smAuto();await jcAuto();await lagAuto();await recAuto();await nbAuto()},0)});
 $('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length,X=odOld();if(!L.length)return;const ck=(id,t,l)=>`<label class="c" style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink)"><input type="checkbox" id="${id}" checked aria-label="${esc(l)}" style="width:24px;min-height:24px;height:24px;flex:none"><span>${esc(t)}</span></label>`;
   openDlg('SQL 오답 다시 풀기 · 개념 보기 넣기',`<p class="s">하루에 한 묶음씩, 개념을 보고 나서 다시 풀어요. SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}일은 공부 시간이 적은 날로 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+(X.length?ck('oxx',`예전 번호로 넣은 오답 할 일 ${X.length}개는 빼기 (문제 번호가 바뀌었어요)`,'예전 번호로 넣은 것 빼기'):'')+L.map((x,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><label>${esc(x.nm)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label>${x.c?ck('oc'+i,x.c,x.nm+' 개념 보기 넣기'):''}${x.q?ck('oq'+i,x.q,x.nm+' 다시 풀기 넣기'):''}</div>`).join(''),
   async()=>{const i={},k0=newId();let c=0;for(let j=0;j<L.length;j++){const w=[['oc','1',L[j].c],['oq','2',L[j].q]].filter(z=>z[2]&&$(z[0]+j).checked);if(!w.length)continue;const d=$('od'+j).value;if(!d)return'날짜를 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';
@@ -1783,7 +1799,7 @@ views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff
     tsBox=d=>{const L=tsOf(d);return L.length?`<ul>${L.map(t=>`<li><label class="tx${t.ok?' dn':''}" style="cursor:default"><span class="s">모의고사 · ${esc(t.e)}</span>${esc(t.n)}</label><button class="t" type="button" data-ed="test:${esc(t.id)}" aria-label="${esc(t.n)} 점수 적기">${t.ok?`${t.e==='SQLD'?(t.a+t.b)*2:t.s}점`:'점수'}</button></li>`).join('')}</ul>`:''};
   /* 하루 칸 : 주의 요일 칸과 달력에서 고른 날이 같이 쓴다 */
   const past=d=>mo?d<now:rel<0,hol=d=>S.work?.holidays?.[d]||wd(d)==='일',dayBox=(d,ti)=>{const h=S.work?.holidays?.[d],s=S.shifts?.i?.[ym(d)]?.[d.slice(8)],tag=[h,{O:'근무',P:'추가 근무',X:'결근'}[s],!h&&!s&&D[d]?.y].filter(Boolean).join(' · '),t=tasks(d).filter(x=>!pick||x.s===pick);
-    return `<div data-day="${d}" class="${d===now?'td':''}"><div class="dh"><h3 class="${h||wd(d)==='일'?'hol':''}">${ti||`${wd(d)} ${+d.slice(8)}일`}</h3><span class="s">${esc(tag)}${d===now?(tag?' · ':'')+'오늘':''}${(m=>m&&(d>=now||past(d))?`${tag||d===now?' · ':''}<b>${hm(m)}</b>`:'')(timeOf(t.filter(x=>past(d)?x.d==='Y':x.d==='N')).m)}</span></div>${wo(d)}${EV.filter(e=>e.a<=d&&d<=e.z).map(e=>`<b class="n">${esc(e.t)}</b>`).join('')}${noTT(D[d]?.m)?`<p class="m">${esc(noTT(D[d].m))}</p>`:''}${t.length?`<ul>${t.map(x=>`<li><input type="checkbox" id="wk-${d}-${esc(x.k)}" data-k="${d}/${esc(x.k)}" ${x.d==='Y'?'checked':''}><label for="wk-${d}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${pick?'':`<span class="s">${esc(x.s)}</span>`}${esc(x.t)}</label>${mvb(x,d)}</li>`).join('')}</ul>`:tsOf(d).length?'':`<p class="s">${pick?esc(pick)+' ':''}할 일 없음</p>`}${tsBox(d)}</div>`};
+    return `<div data-day="${d}" class="${d===now?'td':''}"><div class="dh"><h3 class="${h||wd(d)==='일'?'hol':''}">${ti||`${wd(d)} ${+d.slice(8)}일`}</h3><span class="s">${esc(tag)}${d===now?(tag?' · ':'')+'오늘':''}${(m=>m&&(d>=now||past(d))?`${tag||d===now?' · ':''}<b>${hm(m)}</b>`:'')(timeOf(t.filter(x=>past(d)?x.d==='Y':x.d==='N')).m)}</span></div>${wo(d)}${EV.filter(e=>e.a<=d&&d<=e.z).map(e=>`<b class="n">${esc(e.t)}</b>`).join('')}${noTT(D[d]?.m)?`<p class="m">${esc(noTT(D[d].m))}</p>`:''}${t.length?`<ul>${t.map(x=>`<li><input type="checkbox" id="wk-${d}-${esc(x.k)}" data-k="${d}/${esc(x.k)}" ${x.d==='Y'?'checked':''}><label for="wk-${d}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${pick?'':`<span class="s">${esc(x.s)}</span>`}${esc(x.t)}${lagT(x,d)}</label>${mvb(x,d)}</li>`).join('')}</ul>`:tsOf(d).length?'':`<p class="s">${pick?esc(pick)+' ':''}할 일 없음</p>`}${tsBox(d)}</div>`};
   draw('wkg',mo?'':days.map(d=>dayBox(d)).join(''));
   /* 한 달 달력 : 앞뒤 달의 남는 칸도 보여 줘서 달이 바뀌는 때에도 끌어 옮길 수 있다. 끄는 동안에는 고른 날을 바꾸지 않는다 */
   if(mo&&ym(sel||'0')!==M&&!$('mvg'))sel=rel?mon:now;
@@ -1829,6 +1845,44 @@ const opts=(id,L)=>{const h=L.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}<
 const mine=v=>!!v&&!/^\(초안\)/.test(v),nag=(v,t)=>mine(v)?'':`<p class="am">${v?'초안이에요. 고치기를 눌러 내 말로 바꾸고 (초안)을 지워 주세요.':t}</p>`;
 const WF=[['a','이번 주 한 일'],['m','내가 맡은 일'],['b','막힌 것과 해결'],['n','다음 주 할 일'],['t','발표 때 할 말'],['f','자료 이름']];
 let first=true,rk='';const KR='my-manage-note:record-pick',pickR=k=>{rk=k;try{localStorage.setItem(KR,k)}catch{}};try{rk=localStorage.getItem(KR)||''}catch{}
+/* 오늘 점검 : 그날의 할 일(공부 탭과 같은 것), 운동, 날마다 확인할 것을 한 번에 체크한다. 할 일과 운동은 따로 저장하지 않는다.
+   날마다 확인할 것은 plan의 ck(처음에는 CK0), 체크와 고민은 proj의 c에 날짜로 적는다. 다른 날로 옮긴 것은 원래 날에 '미룸'으로 남는다 */
+let cd='',cmo='';HOME.push(()=>{cd='';cmo=''});
+const tasks=d=>inOrder(Object.entries(S.days?.i?.[d]?.t||{}).filter(x=>x[1]).map(([k,x])=>({...x,k,date:d}))),bits=d=>S.workout?.i?.[ym(d)]?.[d.slice(8)]||'';
+const CK0={a:{n:'프로젝트에 한 일 적기',from:'2026-12-31',o:1},b:{n:'컴퓨터로 보내기',from:'2026-12-31',o:2}},ckAll=()=>S.plan?.ck||CK0,
+  ckOn=d=>Object.entries(ckAll()).filter(([,x])=>x&&x.from<=d&&(!x.to||d<x.to)).map(([id,x])=>({...x,id})).sort((a,b)=>a.o-b.o),
+  woOn=d=>(S.plan?.items||[]).map((it,i)=>({it,i})).filter(({it})=>(!it.from||it.from<=d)&&(!it.to||d<it.to)),
+  awayBy=()=>{const o={};for(const[d,v]of Object.entries(liveDays()))for(const[k,x]of Object.entries(v.t||{}))if(x?.o&&x.o!==d)(o[x.o]??=[]).push({...x,k,at:d});return o},
+  ckDay=(d,A)=>{const t=tasks(d).filter(x=>x.d),w=woOn(d),b=bits(d),n=w.filter(x=>b[x.i]==='1').length,c=ckOn(d),m=Q().c?.[d]?.m||{},aw=(A[d]||[]).filter(x=>x.at>d),pre=(A[d]||[]).filter(x=>x.at<d);
+    const yes=[...t.filter(x=>x.d==='Y').map(x=>`${x.s} · ${x.t}`),...(w.length&&n===w.length?['운동 모두']:n?[`운동 ${n}/${w.length}`]:[]),...c.filter(x=>m[x.id]==='Y').map(x=>x.n)],
+      no=[...t.filter(x=>x.d!=='Y').map(x=>`${x.s} · ${x.t}`),...w.filter(x=>b[x.i]!=='1').map(x=>`${x.it.n} ${x.it.g}${x.it.u}`),...c.filter(x=>m[x.id]!=='Y').map(x=>x.n)],
+      all=t.length+(w.length?1:0)+c.length+aw.length,ok=t.filter(x=>x.d==='Y').length+(w.length&&n===w.length?1:0)+c.filter(x=>m[x.id]==='Y').length;
+    return{t,w,n,c,m,aw,pre,yes,no,all,ok}};
+ED.ck=id=>{const x=id?ckAll()[id]:{n:''};if(!x)return;openDlg(id?'날마다 확인할 것 고치기':'날마다 확인할 것',inp('ckn','이름',x.n,'maxlength="40" required placeholder="예: 쓴 돈 적기"')+'<p class="s">오늘부터 날마다 나와요. 지우면 오늘부터 안 나오고, 지난 점검에는 남아요.</p>',async()=>{const n=val1('ckn');if(!n)return'이름을 적어 주세요.';const L=ckAll(),k=id||newId();await put('plan',{ck:{...(S.plan?.ck?{}:CK0),[k]:id?{...L[id],n}:{n,from:today(),o:Math.max(0,...Object.values(L).map(y=>y?.o||0))+1}}})},id&&(()=>RM.ck(id)))};
+RM.ck=id=>{const x=ckAll()[id];return drop(x.n,['plan',{ck:{...(S.plan?.ck?{}:CK0),[id]:x.from>=today()?null:{...x,to:today()}}}])};
+$('dqn').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c==null)return;const now=today(),d=c==='0'?now:addD(cd||now,+c);if(d>now)return;cd=d===now?'':d;redraw()};
+$('dql').addEventListener('change',e=>{const u=e.target.dataset,d=cd||today(),on=e.target.checked,bad=()=>{bar1('저장하지 못했어요. 다시 눌러 주세요.');redraw()};
+  if(u.k)put('days',{i:{[d]:{t:{[u.k]:{d:on?'Y':'N'}}}}}).catch(bad);
+  else if(u.w!=null){const b=[...bits(d).padEnd(S.plan.items.length,'0')];woOn(d).forEach(x=>b[x.i]=on?'1':'0');put('workout',{i:{[ym(d)]:{[d.slice(8)]:b.join('')}}}).catch(bad)}
+  else if(u.m)put('proj',{c:{[d]:{m:{[u.m]:on?'Y':'N'}}}}).catch(bad)});
+for(const[id,k]of[['dqg','g'],['dqw','w']])$(id).addEventListener('change',e=>{const d=e.target.dataset.d;if(d)put('proj',{c:{[d]:{[k]:e.target.value.trim()||null}}}).then(()=>bar1('적었어요.')).catch(()=>bar1('저장하지 못했어요. 다시 해 주세요.'))});
+$('dqm').onchange=e=>{cmo=e.target.value;redraw()};
+views.push(()=>{if($('proj').hidden||!S.days?.i)return;const now=today(),d=cd||now,A=awayBy(),x=ckDay(d,A),left=x.all-x.ok-x.aw.length;
+  $('dqd').textContent=d===now?`오늘 점검 · ${md(d)} (${wd(d)})`:`${md(d)} (${wd(d)}) 점검`;$('dqn').children[1].disabled=d>=now;$('dqt').hidden=d===now;
+  $('dqs').textContent=!x.all?'이날은 적힌 것이 없어요.':x.ok===x.all?`${x.all}개 모두 했어요.`:`${x.all}개 중 ${x.ok}개 했어요.${x.aw.length?` ${x.aw.length}개는 미뤘어요.`:''}${left?` ${left}개 ${d===now?'남았어요':'못 했어요'}.`:''}`;
+  $('dqb').hidden=!x.all;$('dqb').firstElementChild.style.width=x.all?x.ok/x.all*100+'%':0;
+  const li=(a,on,t,s,more='')=>`<li><input type="checkbox" id="dq-${a.replace(/[^\w-]/g,'')}-${d}" ${a} ${on?'checked':''}><label for="dq-${a.replace(/[^\w-]/g,'')}-${d}" class="tx${on?' dn':''}">${esc(t)}${s?`<span class="s">${esc(s)}</span>`:''}${more}</label>`;
+  draw('dql',x.t.map(y=>li(`data-k="${esc(y.k)}"`,y.d==='Y',y.t,y.s,lagT(y,d))+'</li>').join('')+(x.w.length?li('data-w="1"',x.n===x.w.length,'운동',x.n&&x.n<x.w.length?`${x.w.length}가지 중 ${x.n}가지 했어요`:x.w.map(y=>y.it.n).join(', '))+'</li>':'')
+    +x.c.map(y=>li(`data-m="${esc(y.id)}"`,x.m[y.id]==='Y',y.n,'날마다 확인할 것')+act('ck',y.id,y.n)+'</li>').join('')+x.aw.map(y=>`<li style="opacity:.75"><span aria-hidden="true" style="width:24px;flex:none;text-align:center">→</span><div class="tx">${esc(y.t)}<span class="s">${esc(y.s)} · ${md(y.at)} (${wd(y.at)})로 미룸${y.d==='Y'?' · 그날 했어요':''}</span></div></li>`).join(''));
+  for(const[id,k]of[['dqg','g'],['dqw','w']]){const e=$(id),v=Q().c?.[d]?.[k]||'';if(e.dataset.d!==d||document.activeElement!==e){e.dataset.d=d;if(e.value!==v)e.value=v}}
+  $('dqg').parentElement.firstChild.textContent=d===now?'오늘 고민한 것':'이날 고민한 것';
+  /* 지난 점검 : 할 일이나 운동이 적힌 날만 */
+  const D=[...new Set([...Object.keys(liveDays()).filter(e=>tasks(e).some(y=>y.d)),...Object.keys(Q().c||{}),...Object.keys(A)])].filter(e=>e<now).sort().reverse(),MM=[...new Set(D.map(ym))];
+  opts('dqm',MM.map(m=>[m,lab(m)]));if(!MM.includes(cmo))cmo=MM[0]||'';$('dqm').value=cmo;$('dqm').hidden=!MM.length;
+  const L=D.filter(e=>ym(e)===cmo).map(e=>({e,...ckDay(e,A)})),full=L.filter(y=>y.all&&y.ok===y.all).length,mv=L.reduce((t,y)=>t+y.aw.length,0),miss=L.reduce((t,y)=>t+y.all-y.ok-y.aw.length,0);
+  $('dqx').textContent=L.length?`${L.length}일 중 ${full}일은 다 했어요. 미룬 것 ${mv}개, 못 한 것 ${miss}개예요.`:'지난 날의 기록이 아직 없어요.';
+  draw('dqh',L.map(y=>{const c=Q().c?.[y.e]||{},l=y.all-y.ok-y.aw.length;return`<details data-k="c-${y.e}"><summary><b>${md(y.e)} (${wd(y.e)})</b> ${y.ok} / ${y.all}<span class="s${l||y.aw.length?' n':''}">${[y.all&&y.ok===y.all&&'다 했어요',l&&`못 한 것 ${l}개`,y.aw.length&&`미룬 것 ${y.aw.length}개`,c.g&&'고민 적음'].filter(Boolean).join(' · ')}</span></summary>${dls([['한 것',y.yes.join('\n')],['못 한 것',y.no.join('\n')],['미룬 것',y.aw.map(z=>`${z.s} · ${z.t} → ${md(z.at)}${z.d==='Y'?' (그날 했어요)':''}`).join('\n')],['당겨서 한 것',y.pre.filter(z=>z.d==='Y').map(z=>`${z.s} · ${z.t} (${md(z.at)}에 함)`).join('\n')],['고민한 것',c.g],['못 했거나 미룬 이유',c.w]])}<button type="button" class="t" data-cg="${y.e}">이날 점검 열기</button></details>`}).join(''))});
+$('dqh').addEventListener('click',e=>{const d=e.target.dataset.cg;if(d){cd=d;redraw();$('dqk').scrollIntoView({block:'start'})}});
 views.push(()=>{if($('proj').hidden)return;const L=T(),C=courses(),R=list('r').sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.no-a.no),on=nowOn(),nx=C.filter(x=>x.s>today()).sort((a,b)=>a.s<b.s?-1:1)[0];
   opts('pjp',[...on,...L.filter(x=>!on.includes(x))].map(x=>[x.id,x.n]));opts('pwc',C.map(x=>[x.id,x.n]));opts('prc',[['','모든 프로젝트'],...L.flatMap(x=>[[x.id,x.n],...P().filter(y=>y.id!==x.id&&topOf(y.id)===x.id).map(y=>[y.id,'└ '+y.n])])]);
   if(first&&L.length){first=false;const w=on[0]||nx;if(w)$('pwc').value=w.id;$('pjp').value=on[0]?.id||(L.some(x=>x.id===topOf(R[0]?.p))?topOf(R[0].p):L[0].id)}
