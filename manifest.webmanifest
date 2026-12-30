@@ -1,6 +1,6 @@
 {
-  "name": "내 첫 프로젝트",
-  "short_name": "첫 프로젝트",
+  "name": "미래 계획서",
+  "short_name": "미래 계획서",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
