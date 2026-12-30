@@ -180,7 +180,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 .cols li .s,.rows li .s{display:block}
 .lim{max-height:400px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;margin:0 -8px;padding:0 8px;background:linear-gradient(var(--bg) 40%,transparent) top/100% 36px no-repeat local,linear-gradient(transparent,var(--bg) 60%) bottom/100% 36px no-repeat local,linear-gradient(color-mix(in srgb,var(--ink) 22%,transparent),transparent) 0 0/calc(100% - 20px) 12px no-repeat scroll,linear-gradient(transparent,color-mix(in srgb,var(--ink) 22%,transparent)) 0 100%/calc(100% - 20px) 12px no-repeat scroll}.fold>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 0;border-block:1px solid var(--line);list-style:none;font-weight:400}.fold>summary::-webkit-details-marker{display:none}.fold>summary>div{flex:1}.fold>summary b{display:block}.fold>summary b.num{font-size:22px;line-height:1.25;white-space:normal}.fold>summary .s{display:block}.fold>summary::after{content:"펼치기";font-size:15px;text-decoration:underline;flex:none;padding:0 7px}.fold[open]>summary::after{content:"접기"}.fold[open]>summary{border-bottom:1.5px solid var(--ink)}
 .cols li.mh{min-height:0;padding:12px 0 4px;font-weight:700;border-bottom:1.5px solid var(--ink)}.cols li.mh:first-child{padding-top:4px}
-.bank{grid-template-columns:minmax(0,560px) minmax(0,440px);justify-content:center;gap:clamp(34px,5vw,72px)}@media(max-width:820px){.bank{grid-template-columns:minmax(0,520px)}}
+.bank{grid-template-columns:minmax(0,520px);justify-content:center;gap:16px}.bk2{margin-top:18px}
 .bank>div:first-child{container-type:inline-size}.pmw{display:grid;gap:12px 24px;margin-bottom:8px}#bpt{align-self:end;background:var(--mint);padding:10px 12px}#bpt .num{display:block;font-size:30px;line-height:1.2}#bn{font-size:clamp(34px,5vw,48px)}@container (min-width:500px){.pmw{grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:auto 1fr}.pmw>#pm{grid-column:2;grid-row:1/3}#bn{font-size:clamp(34px,calc((100cqi - 254px)/5.95),56px)}#bz{font-size:19px}#bpt:not([hidden]){align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:12px 16px}#bpt>b:first-child{font-size:18px}#bpt .num{font-size:clamp(28px,calc((100cqi - 286px)/6.9),40px)}#bpt .s{font-size:15px}}#pm{border-left:3px solid var(--mint);padding-left:12px}#pm b.num{display:block;font-size:24px;line-height:1.25}#pm .s{display:block}#pm button{width:auto}#pm .pr{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}#pm .pr button,#pm>button{padding:0 14px 0 0}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}
 #cal b{text-align:center;font-size:13px;font-weight:500;color:var(--soft)}
@@ -191,15 +191,21 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 <style>/* 통장 잔액 전체 접기 : 버튼은 넓은 화면에서 선택칸 오른쪽 빈 곳에, 폰에서는 맨 위에 둔다. 접으면 제목과 금액만 남는다 */
 .bank .bkb{padding:0 14px;white-space:nowrap}.bank .bkv{display:none}#bkb1{display:none}.bank>div{min-width:0}
 .bank.shut{padding-block:14px;align-items:center}.bank.shut>div>:not(.hd),.bank.shut .hd>:not(h2):not(.bkv):not(.bkb){display:none!important}.bank.shut .hd{margin:0;justify-content:flex-start;flex-wrap:wrap}.bank.shut .bkv{display:inline;font-size:20px;font-weight:700}.bank.shut .bkb{margin-left:auto}
-@media(min-width:1260px){.bank>div:last-child>.hd{position:relative}#bkb2{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%)}}
-@media(max-width:1259px){.bank>div:last-child select{margin-left:auto}.bank.shut>div:last-child h2{display:none}}
-@media(max-width:820px){#bkb2{display:none}#bkb1{display:block}.bank.shut{gap:4px}}</style>
+/* 넓은 화면 : 왼쪽에 잔액, 오른쪽에 예상 잔액과 환급금·통장 내역을 쌓아 화면 폭을 다 쓰고 글자를 키운다 */
+@media(min-width:821px){.bank{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto 1fr;justify-content:stretch;gap:20px clamp(34px,4vw,64px)}.bank>div:first-child{grid-row:1/3}.bk2{grid-column:2;grid-row:1;margin-top:0}.bk3{grid-column:2;grid-row:2}.bank.shut .bk3{display:none}.bank.shut{grid-template-rows:auto}.bank.shut>div:first-child{grid-row:1}}
+@media(min-width:1260px){.bank h2{font-size:24px}.bank #bs{font-size:15px}.bank .fold>summary{min-height:74px}.bank .fold>summary b{font-size:19px}.bank .fold>summary b.num{font-size:32px}.bank .fold>summary .s{font-size:15.5px}.bk3>details:last-child>summary{font-size:18px}
+#pm b{font-size:18px}.bank #pm b.num{font-size:32px}#pm .s{font-size:15px}#pm .pr{margin-top:12px;padding-top:12px}}
+@container (min-width:620px){.pmw{grid-template-columns:minmax(0,1fr) 260px}#bn{font-size:clamp(48px,calc((100cqi - 284px)/6.6),76px)}#bz{font-size:23px}#bpt:not([hidden]){padding:18px 22px}#bpt>b:first-child{font-size:21px}#bpt .num{font-size:clamp(38px,calc((100cqi - 330px)/6.9),58px)}#bpt .s{font-size:16px}}
+.bk2 select{margin-left:auto}@media(max-width:1259px){.bank.shut>.bk2 h2{display:none}}
+@media(max-width:820px){#bkb2{display:none}#bkb1{display:block}.bank.shut{gap:4px}.bk2{order:3}.bank.shut .bk2{margin:0}.bank.shut .bk3{display:none}}</style>
 <section class="cols bank" id="bank" aria-label="통장 잔액">
   <div>
-    <div class="hd"><h2 id="bh">지금 통장 잔액</h2><span class="num bkv" id="bkv1"></span><button data-ed="bal:" style="margin-left:auto">잔액 맞추기</button><button type="button" class="bkb" id="bkb1">접기</button></div><div class="pmw"><div><p class="num" id="bn" style="line-height:1.1;margin-top:4px">–</p><p id="bz" style="font-weight:700;margin-top:2px"></p></div><div id="pm" hidden></div><div id="bpt" hidden></div></div><p class="s" id="bs"></p><div style="margin-top:16px"><details class="fold" id="pmd" data-fold hidden><summary><div><b id="pmh"></b><span class="s" id="pms"></span></div></summary><p class="s" id="pmn" style="margin:10px 0 2px"></p><ul id="pml" class="lim" tabindex="0" aria-label="페이머니 환급 목록"></ul></details><details class="fold" id="bed" data-fold><summary><div><b id="bet"></b><span class="s" id="beu"></span></div></summary><ul id="be" class="lim" tabindex="0" aria-label="통장 내역 목록"></ul></details></div>
+    <div class="hd"><h2 id="bh">지금 통장 잔액</h2><span class="num bkv" id="bkv1"></span><button data-ed="bal:" style="margin-left:auto">잔액 맞추기</button><button type="button" class="bkb" id="bkb1">접기</button></div><div class="pmw"><div><p class="num" id="bn" style="line-height:1.1;margin-top:4px">–</p><p id="bz" style="font-weight:700;margin-top:2px"></p></div><div id="pm" hidden></div><div id="bpt" hidden></div></div><p class="s" id="bs"></p>
+  </div>
+  <div class="bk3"><details class="fold" id="pmd" data-fold hidden><summary><div><b id="pmh"></b><span class="s" id="pms"></span></div></summary><p class="s" id="pmn" style="margin:10px 0 2px"></p><ul id="pml" class="lim" tabindex="0" aria-label="페이머니 환급 목록"></ul></details><details class="fold" id="bed" data-fold><summary><div><b id="bet"></b><span class="s" id="beu"></span></div></summary><ul id="be" class="lim" tabindex="0" aria-label="통장 내역 목록"></ul></details>
     <details><summary>직접 맞춘 기록</summary><ul id="bl"></ul></details>
   </div>
-  <div>
+  <div class="bk2">
     <div class="hd"><h2>달마다 예상 잔액</h2><select id="u2" aria-label="예상 잔액을 어느 달까지 볼지" style="width:auto"></select><span class="num bkv" id="bkv2"></span><button type="button" class="bkb" id="bkb2">접기</button></div><details class="fold" id="bfd" data-fold><summary><div><b class="num" id="bft"></b><span class="s" id="bfu"></span></div></summary><p class="s" style="margin-top:10px">그 달에 들어오고 나갈 돈을 모두 계산한 월말 금액이에요. 앞 달보다 늘면 초록, 줄면 빨강이에요.</p><ul id="bf" class="lim" tabindex="0" aria-label="달마다 예상 잔액 목록"></ul></details>
   </div>
 </section>
@@ -516,7 +522,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 19시';let fresh=false;
+const VER='12월 30일 20시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1188,6 +1194,8 @@ let fixing=false;async function lecAuto(){const FIX='1229d',P=S.plan;if(fixing||
 const WS=[['데이터싱킹','1시간'],['창업비즈니스론','1시간']],WE={'2027-01-13':'계절학기 두 과목 수업중간평가(1차) 하기, 15일까지 (10분)','2027-01-20':'계절학기 두 과목 강의평가(2차) 하기, 22일까지 (10분)'};
 /* 집값을 물가에 맞춰 한 번만 다시 잡는다. 처음 값 그대로일 때만 바꾸고, plan의 hp가 있으면 되돌려도 다시 하지 않는다. 계약금 10%, 대출은 집값의 70%와 3억원 중 작은 값 */
 /* 이미 적은 카드 기록을 결제일(다음 달 15일)로 한 번만 옮긴다. 1/31처럼 달 끝으로 적어 둔 것은 15일로. 연회비는 15일에 빠지는 날로 적은 것이라 그대로 둔다. plan의 cb가 있으면 다시 하지 않는다 */
+async function smAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!P||P.sm||!S.balances?.i||today()>'2027-07-05')return;fixing=true;
+  try{if(!items('expenses').some(x=>/계절학기/.test(x.item||'')&&x.date>='2027-06'&&x.date<'2027-09')){const p={i:{sm270705:{date:'2027-07-05',item:'계절학기(여름)',amount:100000,memo:'어림한 금액이에요. 날짜와 금액이 나오면 고치기',cat:'교육',w:'a'}}},bk=[['expenses-2027',old(S['expenses-2027'],p)]];await put('expenses-2027',p);bar1('27년 7월 5일에 여름 계절학기 100,000원을 넣었어요.',bk)}await put('plan',{sm:1})}catch(e){console.error(e)}fixing=false}
 async function cbAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!P||P.cb||!S.balances?.i)return;fixing=true;
   try{const L={};let n=0,t=0;for(const x of items('expenses')){if(!inSch(x)||x.wk||!isCard(x)||x.date<'2026-12-02'||/연회비/.test(x.item))continue;const{id,doc,...b}=x,q=/^\d+\/\d+ 결제/.test(b.memo||'')?{...b,date:+b.date.slice(8)===last(ym(b.date))&&ym(b.date)!==S.asset?.endMonth?ym(b.date)+'-15':b.date}:cardMove(b);if(q.date===b.date)continue;
       const d2='expenses-'+q.date.slice(0,4);if(d2!==doc)(L[doc]??={i:{}}).i[id]=null;(L[d2]??={i:{}}).i[id]=q;n++}
@@ -1217,7 +1225,7 @@ async function wsAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i|
     for(const d of['11','12','13','14','15','18','19','20','21','22'].map(x=>'2027-01-'+x)){if(d<today())continue;const T=tasks(d),add=t=>{(i[d]??={...(D[d]?{}:{s:'근무',y:'',m:''}),t:{}}).t[id+'w'+p2(c++)]={s:'프로젝트·기타',t,d:'N'}};
       WS.forEach(([n,h])=>{if(!T.some(x=>x.t.includes(n)))add(`계절학기 ${n} 수업 (${h})`)});if(WE[d]&&!T.some(x=>x.t===WE[d]))add(WE[d])}
     if(c)await put('days',{i});await put('plan',{ws:1});if(c)bar1('1월 11~22일에 계절학기 두 과목을 넣었어요.',[['days',old(was,{i})]])}catch(e){console.error(e)}fixing=false}
-views.push(()=>{if(fresh&&!fixing)setTimeout(async()=>{await lecAuto();await wsAuto();await hpAuto();await cbAuto();await jcAuto()},0)});
+views.push(()=>{if(fresh&&!fixing)setTimeout(async()=>{await lecAuto();await wsAuto();await hpAuto();await cbAuto();await smAuto();await jcAuto()},0)});
 $('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length,X=odOld();if(!L.length)return;const ck=(id,t,l)=>`<label class="c" style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink)"><input type="checkbox" id="${id}" checked aria-label="${esc(l)}" style="width:24px;min-height:24px;height:24px;flex:none"><span>${esc(t)}</span></label>`;
   openDlg('SQL 오답 다시 풀기 · 개념 보기 넣기',`<p class="s">하루에 한 묶음씩, 개념을 보고 나서 다시 풀어요. SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}일은 공부 시간이 적은 날로 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+(X.length?ck('oxx',`예전 번호로 넣은 오답 할 일 ${X.length}개는 빼기 (문제 번호가 바뀌었어요)`,'예전 번호로 넣은 것 빼기'):'')+L.map((x,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><label>${esc(x.nm)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label>${x.c?ck('oc'+i,x.c,x.nm+' 개념 보기 넣기'):''}${x.q?ck('oq'+i,x.q,x.nm+' 다시 풀기 넣기'):''}</div>`).join(''),
   async()=>{const i={},k0=newId();let c=0;for(let j=0;j<L.length;j++){const w=[['oc','1',L[j].c],['oq','2',L[j].q]].filter(z=>z[2]&&$(z[0]+j).checked);if(!w.length)continue;const d=$('od'+j).value;if(!d)return'날짜를 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';
