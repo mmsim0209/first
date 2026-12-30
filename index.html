@@ -516,7 +516,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 17시';let fresh=false;
+const VER='12월 30일 17시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -884,7 +884,12 @@ ED.kc=()=>{const K=kcSet(),R=kcPlan(),n='inputmode="numeric"',f=v=>v==null?'':(+
     before=null;await put('plan',{kc:{by:by===S.asset?.birth?null:by,bm,age,u:o('kc4'),r,base:b}})})};
 /* 펼쳐 둔 목록을 이 기기에 기억한다 */
 /* 장기 탭 '무엇을 찾아요?' : 고른 칸과 그 바깥 칸을 모두 열고 그 자리로 간다 */
-$('fdq').onchange=e=>{const t=$(e.target.value);e.target.value='';if(!t)return;for(let d=t.closest('details');d;d=d.parentElement.closest('details'))d.open=true;if(t.id==='fdI'&&$('ivxk')){$('ivxk').value='1';$('ivxk').dispatchEvent(new Event('change',{bubbles:true}))}requestAnimationFrame(()=>{t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});(t.querySelector?.('summary')||t).focus?.({preventScroll:true})})};
+window.fdGo=(id,pick)=>{const t=$(id);if(!t)return;for(let d=t.closest('details');d;d=d.parentElement.closest('details'))d.open=true;if(id==='a4'){const d=t.querySelector('details');if(d)d.open=true}
+  for(const[k,v]of Object.entries(pick||{})){const e=$(k);if(e&&[...e.options].some(o=>o.value===v)&&e.value!==v){e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}}
+  requestAnimationFrame(()=>{t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});(t.querySelector?.('summary')||t).focus?.({preventScroll:true})})};
+$('fdq').onchange=e=>{const id=e.target.value;e.target.value='';if(id)fdGo(id,id==='fdI'?{ivxk:'1'}:null)};
+/* 직장인 돈의 '남은 돈을 넣는 곳' : 누르면 장기 탭에서 그 해의 자세한 내용을 연다 */
+$('wj3').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const y='y'+b.dataset.y;location.hash='asset';setTimeout(()=>fdGo(b.dataset.go,{ivxk:y,txtk:y}),80)};
 document.querySelectorAll('[data-fold]').forEach(d=>{const k='my-manage-note:open-'+d.id;try{d.open=(localStorage.getItem(k)??d.dataset.fold)==='1'}catch{d.open=d.dataset.fold==='1'}d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'')}catch{}})});
 $('f').onsubmit=async e=>{e.preventDefault();if(!db||!ready)return;const k=$('kI').checked?'incomes':'expenses',item=$('fn').value.trim(),amount=num($('fa').value),date0=$('fd').value,{date,memo}=k==='expenses'&&!wkOn?cardMove({date:date0,item,cat:($('fc').value!=='*'&&$('fc').value)||guess(item),w:$('fw').value||null,memo:$('fm').value.trim()}):{date:date0,memo:$('fm').value.trim()};
   if(!item||!amount||!date){$('msg').textContent='내용, 금액, 날짜를 모두 적어 주세요.';return}
@@ -1915,8 +1920,8 @@ views.push(()=>{if($('money').hidden)return;const E=S.asset?.endMonth||'2029-02'
   $('wj4').innerHTML=N.map((q,j)=>`<li${q.m===wm?' style="font-weight:700"':''}><div>${lab(q.m)} 말<span class="s" style="font-weight:400">들어올 돈 ${inC(won(R0(q.I)))} · 나갈 돈 ${outC(won(R0(q.O)))}${q.rec.length?` · 적은 것 ${q.rec.length}개`:''}${q.adj?' · 실제 금액에 맞춤':''}</span></div><span class="num" style="color:${balC(q.bal,q.bal-(Z[ix+j-1]?.bal??q.bal-q.I+q.O))}">${sg(q.bal)}</span></li>`).join('');
   $('wj5').textContent='앞 달보다 늘면 초록, 줄면 빨강이에요. 등록금은 8월과 2월에, 성과급과 투자로 번 돈은 2월에 한 번에 넣었어요.';
   $('wt2').innerHTML=outC(won(R0(z.fix.reduce((t,q)=>t+q.a,0))));$('wu2').textContent=`직장인 ${x.y.n}년차 · ${z.fix.length}개`;$('wj2').innerHTML=z.fix.map(q=>li(esc(q.n),esc(q.s),CO(-q.a))).join('');
-  const G=[['대출 갚기','',x.p1],['청약','',x.sub],['연금저축','',x.pen],['ISA',x.rf>0?`작년에 돌려받은 세금 ${won(R0(x.rf))} 포함`:'',x.isa],['일반 계좌','',x.gen]].filter(q=>q[2]>=1);
-  $('wt3').textContent=`1년에 ${won(R0(G.reduce((t,q)=>t+q[2],0)))}`;$('wu3').textContent=G.map(q=>q[0]).join(', ')||'넣을 돈이 없어요';$('wj3').innerHTML=G.map(q=>li(q[0],q[1],won(R0(q[2])))).join('')||'<li class="s">이 해에는 넣을 돈이 없어요.</li>'});
+  const G=[['대출 갚기','월급에서 가장 먼저 갚아요',x.p1,'a4'],['청약','',x.sub,'fdI'],['연금저축','',x.pen,'fdT'],['ISA',x.rf>0?`작년에 돌려받은 세금 ${won(R0(x.rf))} 포함`:'',x.isa,'fdE'],['일반 계좌','ISA 한도를 넘는 돈',x.gen,'fdI']].filter(q=>q[2]>=1);
+  $('wt3').textContent=`1년에 ${won(R0(G.reduce((t,q)=>t+q[2],0)))}`;$('wu3').textContent=G.map(q=>q[0]).join(', ')||'넣을 돈이 없어요';$('wj3').innerHTML=(G.length?`<li class="s" style="border:0;min-height:0;padding-bottom:0">장기 탭의 ${x.y.ext||x.y.n}년차 계획에서 저절로 계산한 금액이에요.</li>`:'')+G.map(q=>`<li><div>${q[0]}<span class="s">${[q[3]!=='a4'&&`한 달 약 ${won(Math.round(q[2]/12/1e4)*1e4)}`,q[1]].filter(Boolean).join(' · ')}</span></div><b class="num">${won(R0(q[2]))}</b><button type="button" class="t" data-go="${q[3]}" data-y="${x.y.ext||x.y.n}" aria-label="${q[0]} 자세히 보기">자세히</button></li>`).join('')||'<li class="s">이 해에는 넣을 돈이 없어요.</li>'});
 }
 </script>
 <script>connect()</script>
