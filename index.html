@@ -526,7 +526,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='12월 31일 3시';let fresh=false;
+const VER='12월 31일 3시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1255,16 +1255,19 @@ async function smAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!P||P.sm||!
 const FIXLOG=[
   ["h1", "2026-12-26", "web", "누를 때마다 기다리지 않고 바로 저장되게 바꿨다", "체크를 여러 개 빨리 누르거나, 누르고 바로 창을 닫을 때가 많아서", "저장이 하나 끝나야 다음 저장을 보내서, 그 사이에 창을 닫으면 뒤의 것이 저장되지 않을 수 있었다", "누를 때마다 따로 바로 보내고, 보내는 순간 기기에도 남겨서 인터넷이 끊겨도 나중에 올라가게 했다", "index.html (put 함수)", "Y"],
   ["h2", "2026-12-27", "web", "교통비를 학교 가는 날로 저절로 계산해서 통장 잔액에서 빼게 했다", "달마다 직접 계산해서 적지 않으려고", "지출에 교통비를 직접 적은 달은 자동 계산과 겹쳐서 두 번 빠질 수 있었다", "교통비를 직접 적은 달은 자동 계산을 0으로 했다", "index.html (autoTrip 함수)", "N"],
-  ["h3", "2026-12-29", "web", "학교 다닐 때 돈과 취업한 뒤의 돈을 나눴다", "29년 2월까지 모을 돈을 따로 보려고", "29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다", "장기 계획의 마지막 달을 경계로 정하고, 그 뒤의 기록은 직장인 돈에만 넣었다", "index.html (inSch 함수)", "N"],
+  ["h3", "2026-12-29", "web", "학교 다닐 때 돈과 취업한 뒤의 돈을 나눴다", "29년 2월까지 모을 돈을 따로 보려고", "29년 3월부터의 지출과 수입을 적으면 학교 돈 계산에도 같이 들어가게 되어 있었다", "장기 계획의 마지막 달을 경계로 정하고, 그 뒤의 기록은 직장인 돈에만 넣었다", "index.html (inSch 함수)", "N"],
   ["h4", "2026-12-29", "web", "화면 버전을 적고, 예전 화면이면 저절로 새로 불러오게 했다", "파일을 새로 올렸는지 눈으로 확인하려고", "새 파일을 올렸는데 학교 컴퓨터에서는 바뀌고 집 컴퓨터에서는 그대로였다. 브라우저가 예전 파일을 저장해 두고 보여 주고 있었다", "서버의 버전과 지금 화면의 버전을 비교해서 다르면 한 번만 다시 불러온다. 계속 반복되지 않게 다시 부른 버전을 기억해 둔다", "index.html (VER)", "Y"],
   ["h5", "2026-12-29", "web", "겹친 노랭이 계획을 저절로 빼게 했다", "공부 계획을 새 쪽 나누기로 바꿔서", "예전 계획과 새 계획이 같이 남아서 같은 쪽을 두 번 풀게 되어 있었다", "새 계획이 그 쪽을 모두 덮을 때만 예전 것을 뺀다. 이미 체크한 것은 건드리지 않는다", "index.html (dupY 함수)", "N"],
   ["h6", "2026-12-30", "web", "카드로 산 돈은 결제일인 15일에 통장에서 빠지게 했다", "체크카드와 신용카드는 15일에 빠지고 계좌이체만 그날 빠져서", "카드로 산 것이 달 끝 날짜로 적힌 것도 있어서, 통장에서 빠지는 날이 실제와 달랐다", "산 날을 적으면 빠지는 날을 저절로 계산한다. 1일에 산 것은 그달 15일, 2일부터는 다음 달 15일이다. 이미 적은 기록도 한 번만 옮겼다", "index.html (cardOut 함수)", "Y"],
-  ["h7", "2026-12-30", "web", "프로젝트 탭이 안 나오던 오류를 고쳤다", "사이트 이름을 \"미래 계획서\"로 바꾼 뒤에 생겨서", "msT is not defined. 이름을 바꿔 주는 함수를 다른 묶음 안에 만들어서 프로젝트 탭에서는 찾을 수 없었다", "함수를 어디서나 쓸 수 있는 맨 위로 옮기고, 모든 탭을 열어 오류가 없는지 확인했다", "index.html (msT)", "Y"],
+  ["h7", "2026-12-30", "web", "프로젝트 탭의 \"AI에게 줄 글\"과 \"보고서와 발표 순서\"가 비어 보이던 오류를 고쳤다", "사이트 이름을 \"미래 계획서\"로 바꾼 뒤에 생겨서", "msT is not defined. 이름을 바꿔 주는 함수를 다른 묶음 안에 만들어서 이 두 칸을 그릴 때 찾을 수 없었다", "함수를 어디서나 쓸 수 있는 맨 위로 옮기고, 모든 탭을 열어 오류가 없는지 확인했다", "index.html (msT)", "Y"],
   ["h8", "2026-12-30", "web", "예상 잔액의 큰 글씨가 고른 달을 따라가게 했다", "고른 달의 금액을 바로 보려고", "다른 달을 골라도 큰 글씨는 늘 29년 2월 금액이었다", "큰 글씨는 고른 달의 금액으로 바꾸고, 29년 2월 금액은 아래에 작게 보여 준다", "미래 계획서 > 돈 탭", "N"],
   ["h9", "2026-12-30", "work", "날짜가 바뀐 지출의 예전 줄을 오라클에서 지우게 했다", "엑셀과 오라클의 줄 수와 금액이 같아야 해서", "이름표(excel_key)에 날짜가 들어 있어서, 날짜만 바꾸면 새 줄이 생기고 예전 줄도 남았다. 없어진 줄이 5개를 넘으면 자동으로 지우지 않는 안전장치 때문에 같은 지출을 두 번 세게 되어 있었다", "항목과 금액이 같은 줄이 엑셀에 있으면 날짜를 옮긴 것으로 보고 지운다. 정말 없앤 줄은 전처럼 5개까지만 저절로 지운다. 내 엑셀로 시험해 보니 두 번 세던 22줄이 없어지고 엑셀과 같아졌다", "근로및지출_DB\\sync.py (missing 함수)", "Y"],
   ["h10", "2026-12-31", "web", "나눈 할 일을 또 나누고 다시 합칠 수 있게 했다", "긴 강의를 남은 시간에 맞춰 나누려고", "한 번 나누면 더 나눌 수도, 합칠 수도 없었다", "조각 이름을 \"앞의 반 1-2\"처럼 단계로 붙여서 짝을 찾는다. 합치면 시간을 더하고, 이미 끝낸 것은 기록이 지워지지 않게 합치지 않는다", "index.html (halfOf, joins 함수)", "N"]];
-async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));if(!N.length)return;fixing=true;
-  try{let no=Math.max(0,...Object.values(r).map(x=>x?.no||0))+1;const p={};for(const[k,d,pr,w,y,b,f,fl,s]of N)p[k]={no:no++,d,p:pr,w,y,b,f,l:'',fl,s};
+async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));
+  /* 12월 31일 3시 화면이 넣은 글 두 개를 바로잡는다. 직접 고친 것은 그대로 둔다 */
+  const W={};for(const[k,f,a]of[['h7','w','프로젝트 탭이 안 나오던 오류를 고쳤다'],['h3','b','29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다']])if(r[k]?.[f]===a){const x=FIXLOG.find(x=>x[0]===k);W[k]=k==='h7'?{w:x[3],b:x[5]}:{b:x[5]}}
+  if(!N.length&&!Object.keys(W).length)return;fixing=true;
+  try{if(Object.keys(W).length)await put('proj',{r:W});if(!N.length){fixing=false;return}let no=Math.max(0,...Object.values(r).map(x=>x?.no||0))+1;const p={};for(const[k,d,pr,w,y,b,f,fl,s]of N)p[k]={no:no++,d,p:pr,w,y,b,f,l:'',fl,s};
     await put('proj',{r:p});bar1(`고친 기록 ${N.length}개를 프로젝트 탭 "기록"에 넣었어요.`,[['proj',{r:Object.fromEntries(N.map(x=>[x[0],null]))}]])}catch(e){console.error(e)}fixing=false}
 /* 노트북을 4월이 아니라 3월에 할부로 산다. 카드값은 다음 달 15일에 나가므로 할부는 4월부터 12번. 처음 계획(27년 5월~28년 4월) 그대로일 때만 한 달씩 당기고, plan의 nb가 있으면 되돌려도 다시 하지 않는다 */
 async function nbAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!P||P.nb||!S.fixed?.i||!S.asset||!S.todos?.i)return;fixing=true;
