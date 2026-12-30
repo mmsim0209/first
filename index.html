@@ -108,7 +108,21 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<div id="mnT" style="padding:14px max(16px,3.4vw);border-bottom:1.5px solid var(--ink)"><fieldset class="kind" style="max-width:560px" aria-label="볼 돈 고르기"><label><input type="radio" name="mnv" value="s" id="mnv1" checked><span id="mnl1">학교 돈</span></label><label><input type="radio" name="mnv" value="w" id="mnv2"><span id="mnl2">직장인 돈</span></label></fieldset></div>
+<div id="mnT" style="padding:14px max(16px,3.4vw);border-bottom:1.5px solid var(--ink)"><style>#mnT .kind{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}#mnT .kind.two{grid-template-columns:1fr 1fr}#mnT label{height:auto;min-height:46px;padding:5px 4px;text-align:center;line-height:1.3}#mnT label[hidden]{display:none}#mnT i{font-style:normal;font-weight:500;font-size:14px;margin-left:5px}@media(max-width:640px){#mnT i{display:block;margin:0;font-size:13px}#mnT label{font-size:15px}}#ng1,#ng2{list-style:none}#ngw{width:100%;border-collapse:collapse;font-size:15px}#ngw :is(th,td){padding:9px 0 9px 8px;border-top:1px solid var(--line);text-align:right}#ngw :is(th,td):first-child{text-align:left;padding-left:0}#ngw th{font-size:14px;font-weight:500;color:var(--soft);border-top:0}#ngw .on td{font-weight:700}#ngw tr:not(.on) .num{font-weight:400}#ngs .t td{font-weight:700}</style><fieldset class="kind" id="mnk" aria-label="볼 돈 고르기"><label id="mnb1"><input type="radio" name="mnv" value="s" id="mnv1" checked><span id="mnl1">학교 돈</span></label><label><input type="radio" name="mnv" value="w" id="mnv2"><span id="mnl2">직장인 돈</span></label><label><input type="radio" name="mnv" value="n" id="mnv3"><span id="mnl3">국민연금 돈</span></label></fieldset></div>
+<div id="mnN" hidden>
+<section class="top">
+  <div class="now"><h1 id="ngh" style="font-weight:500"></h1><p class="big num" id="ngb"></p><p id="ngl" style="margin-top:8px;font-weight:700"></p><p id="ngp"></p>
+    <label style="margin-top:16px">국민연금 받기 시작할 나이<select id="nga" data-keep></select></label>
+    <p style="margin-top:14px;font-size:14px" id="ngrl">모은 돈을 어떻게 굴릴까</p><fieldset class="kind k3" style="margin-top:6px" aria-labelledby="ngrl"><label><input type="radio" name="ngr" value="a" id="ngr1" data-keep checked><span id="ngr1t">연 7%</span></label><label><input type="radio" name="ngr" value="b" id="ngr2" data-keep><span>연 3%</span></label><label><input type="radio" name="ngr" value="c" id="ngr3" data-keep><span>0%</span></label></fieldset></div>
+  <div class="fut"><h2 id="ngc"></h2><p id="ngd" style="margin-top:4px;line-height:1.6"></p><svg id="ngch" class="ch" role="img" aria-label="85살까지 월말 예상 잔액 그래프"></svg></div>
+</section>
+<div class="mon" id="ngo"><button type="button" id="ngm1" aria-label="이전 달">‹</button><select id="ngy" aria-label="볼 해"></select><select id="ngx" aria-label="볼 달"></select><button type="button" id="ngm2" aria-label="다음 달">›</button><p class="s" id="ngm"></p></div>
+<section class="cols" id="ngg">
+  <div><h2>들어오고 나갈 돈</h2><p class="s" id="ngt1"></p><ul id="ng1"></ul><h2 style="margin-top:28px">갚을 돈</h2><ul id="ng2"></ul><h2 style="margin-top:28px">얼마까지 써도 되나</h2><p id="nge" style="margin-top:6px;line-height:1.6"></p></div>
+  <div><h2>85살까지 모두 더하면</h2><p class="s" id="ngst"></p><ul id="ngs"></ul><h2 style="margin-top:28px">수익률에 따라</h2><table id="ngw" style="margin-top:6px"></table></div>
+  <div><h2>해마다 예상 잔액</h2><p class="s">12월 말 금액이에요. 누르면 그 해를 볼 수 있어요.</p><ul id="ng3" class="lim" tabindex="0" aria-label="85살까지 해마다 예상 잔액"></ul><details class="mo"><summary>어떻게 계산했나</summary><p class="s" id="ngn" style="margin-top:8px"></p></details></div>
+</section>
+</div>
 <div id="mnW" hidden>
 <section class="top">
   <div class="now"><h1 id="wjh" style="font-weight:500"></h1><p class="big num" id="wjb"></p><p id="wjl" style="margin-top:8px;font-weight:700"></p><p id="wjs"></p><p id="wjk"></p><p id="wju" style="font-weight:700"></p><div id="wfh"></div></div>
@@ -502,7 +516,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 14시';let fresh=false;
+const VER='12월 30일 14시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1443,8 +1457,8 @@ views.push(()=>{if($('asset').hidden)return;const only=$('wk2').checked,L=saving
       const h3=[1e5,5e5,1e6].map(v=>[v,hit(v)]).filter(x=>x[1]);$('dvs').innerHTML=h3.length?`배당금이 처음으로 한 달에 ${h3.map(([v,x])=>`<b>${W(v)}</b>을 넘는 건 ${x.yr}년`).join(', ')}이에요.`:'';
       $('dvn').textContent=`나스닥100 ETF는 1년에 0.6%, 배당 ETF는 3.5%를 준다고 봤어요. ISA는 나스닥 60 : 배당 40이라 ${pct(dI)}, 연금저축은 70 : 30이라 ${pct(dP)}예요. 받은 배당은 쓰지 않고 다시 투자해요. 위에서 고른 연 ${pct(RATE(k))}에 이미 들어 있으니 따로 더하면 안 돼요. 세금을 떼기 전 금액이고, 미국 배당은 미국에서 먼저 세금을 떼서 실제로는 조금 적어요. 집을 살 때 ISA를 빼서 쓰면 그 뒤로 배당금도 줄어요.`}
     /* 국민연금 : 엑셀 '내 집 마련' ⑦과 '국민연금' 시트와 같은 식. 내 평균 소득은 연봉 표에서 물가(2%)를 빼고 평균 낸다. (모두의 평균 소득 + 내 평균 소득)/2 × 43% × 낸 햇수/40. 만 65세가 기준이고 당기면 1년 -6%, 늦추면 1년 +7.2%(70세까지) */
-    if(A.birth){const Y0=2026,yrs=33.5,my=(L=>L.length?Math.round(L.reduce((t,x)=>t+x,0)/L.length/1e5)*1e5:4e6)(Object.entries(A.years).filter(x=>x[1]?.s>0).map(([n,y])=>Math.min(6590000,y.s/12/1.02**(2+ +n)))),b65=(3090000+my)/2*.43*yrs/40,infl=1.02,net=.95,rt=RATE(k),ratio=a=>a<65?1-.06*(65-a):1+.072*(a-65),first=a=>b65*ratio(a)*infl**(A.birth+a-Y0),yr1=(a,t)=>t<a?0:first(a)*infl**(t-a)*12*net,sum=(a,e)=>{let t=0;for(let i=a;i<=e;i++)t+=yr1(a,i);return t},bal=(a,e,p)=>{let B=0;for(let i=a;i<=e;i++)B=B*(1+rt)+yr1(a,i)*p*Math.sqrt(1+rt);return B};
-      const el=$('npa');if(!el.options.length)el.innerHTML=Array.from({length:11},(_,i)=>i+60).map(a=>`<option value="${a}"${a===70?' selected':''}>만 ${a}세 (${A.birth+a}년)${a===65?' · 원래 나이':a<65?` · ${Math.round((ratio(a)-1)*100)}%`:` · +${+((ratio(a)-1)*100).toFixed(1)}%`}</option>`).join('');
+    if(A.birth){const{Y0,yrs,my,b65,infl,net,ratio,first}=npCalc(A),rt=RATE(k),yr1=(a,t)=>t<a?0:first(a)*infl**(t-a)*12*net,sum=(a,e)=>{let t=0;for(let i=a;i<=e;i++)t+=yr1(a,i);return t},bal=(a,e,p)=>{let B=0;for(let i=a;i<=e;i++)B=B*(1+rt)+yr1(a,i)*p*Math.sqrt(1+rt);return B};
+      const el=$('npa');npFill(A);
       const a=+el.value||70,sh=+(document.querySelector('[name=npw]:checked')?.value??100)/100,m1=first(a),L3=[...new Set([60,65,70,a])].sort((x,y)=>x-y),win=(p,q)=>{for(let e=Math.max(p,q);e<=100;e++)if(sum(q,e)>sum(p,e))return e;return null};
       $('npb').textContent=`만 ${a}세부터 한 달 약 ${W(m1)} (지금 돈 ${W(b65*ratio(a))})`;
       $('nps').innerHTML=`내 계획은 <b>만 70세(${A.birth+70}년)</b>부터 받는 거예요. ${a===70?'':`지금은 ${a}세로 바꿔서 보고 있어요. `}65세부터 받을 수 있지만 5년 늦춰서 <b>36%를 더</b> 받아요. 65세(${A.birth+65}년)에 국민연금공단에 <b>연기 신청</b>을 해야 늘어나요. 65세보다 늦추면 1년에 7.2%씩 늘고, 당기면 1년에 6%씩 줄어요.`;
@@ -1783,6 +1797,15 @@ const R0=Math.round,sg=n=>(n<0?'−':'')+won(Math.abs(R0(n))),CO=n=>n<0?outC(sg(
 /* 달마다 : 등록금은 8월과 2월에 나눠 내고, 성과급·투자 수익·집 사는 돈은 나오는 달을 몰라서 그 해의 마지막 달(2월)에 넣는다 */
 /* 그 달 말에 남은 주택대출. 입주한 달부터 있고 다달이 줄어든다 */
 function homeOwe(A,m){const s=A.set,mv=s['입주 연도']+'-02',hl=s['주택대출 금액']||0;if(!(hl>0)||m<mv)return 0;const i=s['주택대출 금리']/12,n=12*s['주택대출 기간(년)'],k=(+m.slice(0,4)-+mv.slice(0,4))*12+ +m.slice(5)-2,pay=loanPay(s);return k>=n?0:Math.max(0,i?hl*(1+i)**k-pay*((1+i)**k-1)/i:hl-pay*k)}
+/* 국민연금 : 장기 탭과 '국민연금 돈'이 같이 쓴다. first(a)는 만 a세에 처음 받는 한 달 금액(그때 돈), net은 세금 5%쯤을 뗀 비율 */
+function npCalc(A){const Y0=2026,yrs=33.5,my=(L=>L.length?Math.round(L.reduce((t,x)=>t+x,0)/L.length/1e5)*1e5:4e6)(Object.entries(A.years).filter(x=>x[1]?.s>0).map(([n,y])=>Math.min(6590000,y.s/12/1.02**(2+ +n)))),b65=(3090000+my)/2*.43*yrs/40,infl=1.02,net=.95,ratio=a=>a<65?1-.06*(65-a):1+.072*(a-65),first=a=>b65*ratio(a)*infl**(A.birth+a-Y0);return{Y0,yrs,my,b65,infl,net,ratio,first}}
+function npFill(A){const{ratio}=npCalc(A),h=Array.from({length:11},(_,i)=>i+60).map(a=>`<option value="${a}"${a===70?' selected':''}>만 ${a}세 (${A.birth+a}년)${a===65?' · 원래 나이':a<65?` · ${Math.round((ratio(a)-1)*100)}%`:` · +${+((ratio(a)-1)*100).toFixed(1)}%`}</option>`).join('');for(const i of['npa','nga'])if(!$(i).options.length)$(i).innerHTML=h}
+/* 국민연금 돈 : 직장인 돈이 끝난 다음 달부터 만 85세가 되는 해 12월까지. 연금이 나오기 전에는 모은 돈으로 산다.
+   생활비는 직장인 마지막 해의 생활비(주택대출 빼고)가 해마다 2%씩 오르고, 주택대출은 남은 달까지 갚는다. f는 생활비를 몇 배로 써 볼지 */
+const NEND=85;
+function pensionPlan(P,a,R,f=1){const A=P.A,N=npCalc(A),z=P.Z.at(-1),nL=Math.max(...Object.keys(A.years).filter(n=>A.years[n]).map(Number)),ln=stageOf(A,nL)===2?loanPay(A.set):0,lv=Math.max(0,costOf(A,nL)/12-ln),g=(1+R)**(1/12)-1,Z=[];let sav=z.sav,out='';
+  for(let m=addM(z.m,1);m<=A.birth+NEND+'-12';m=addM(m,1)){const y=+m.slice(0,4),n=(+m.slice(5)<3?y-1:y)-2028,age=y-A.birth,pen=age>=a?N.first(a)*N.infl**(age-a)*N.net:0,live=lv*1.02**(n-nL)*f,loan=homeOwe(A,addM(m,-1))>=1?ln:0,gain=Math.max(0,sav)*g,hl=homeOwe(A,m);sav+=pen+gain-live-loan;if(sav<0&&!out)out=m;Z.push({m,y,age,pen,live,loan,gain,sav,hl,bal:sav-hl})}
+  return{Z,out,start:z.sav,N,from:Z[0]?.m,lv}}
 function workPlan(){const A=S.asset,L=A?.set&&A.years&&A.endMonth?savings():null;if(L==null||!Object.values(A.years).some(Boolean))return null;
   const s=A.set,k=+(document.querySelector('[name=rt]:checked')?.value||1),R=s['수익률 '+k],{out,left,have}=assetPath(R,L,s['집값 상승률 '+$('ag').value],aid()),J=addM(A.endMonth,1),d=aidN(s,aid()),K=kcPlan(),CV=Object.fromEntries(wowMonths(addM(A.endMonth,12*Math.max(...Object.keys(A.years).filter(n=>A.years[n]))+10)).map(x=>[x.m,x])),Z=[],cur=ym(today()),fixB=S.balances?.work,RC={};
   /* 적은 기록 : wk가 있으면 그대로, 없으면 이름으로 알아본다. p 월급, b 성과급, t 등록금은 예상 대신 쓰고, x는 예상에 더하거나 더 뺀다. ''는 생활비 */
@@ -1814,12 +1837,35 @@ ED.wbal=()=>{const m=wm<=ym(today())?wm:ym(today()),B=S.balances?.work,z=workPla
 let WM=[];const pick=()=>{const m=$('wjy').value+'-'+$('wjx').value;wm=m<WM[0]?WM[0]:m>WM.at(-1)?WM.at(-1):m;redraw()};$('wjy').onchange=$('wjx').onchange=pick;$('wjz').onchange=()=>redraw();
 const step=d=>{const i=WM.indexOf(wm)+d;if(WM[i]){wm=WM[i];redraw()}};$('wjp').onclick=()=>step(-1);$('wjn').onclick=()=>step(1);
 $('wjf').onclick=e=>{const b=e.target.closest('[data-wio]');if(b){wio=b.dataset.wio;redraw()}};
+/* ── 국민연금 돈 */
+let nm='';const NR=()=>{const k=+(document.querySelector('[name=rt]:checked')?.value||1),R=S.asset.set['수익률 '+k];return{a:R,b:.03,c:0}},pc=v=>+(v*100).toFixed(2)+'%',big1=v=>{const n=Math.abs(v),e=Math.floor(n/1e8),m=Math.round(n%1e8/1e4);return(v<0?'−':'')+(m===1e4?`${e+1}억`:[e?e.toLocaleString()+'억':'',m||!e?m.toLocaleString()+'만':''].filter(Boolean).join(' '))+'원'};
+function drawN(P){const A=P?.A,on=!!(P&&A.birth);$('ngg').hidden=$('ngo').hidden=!on;if(!on){$('ngh').textContent='통장 잔액과 장기 탭의 해마다 계획이 있어야 볼 수 있어요.';for(const i of['ngb','ngl','ngp','ngc','ngd'])$(i).textContent='';$('ngch').innerHTML='';return}
+  npFill(A);const a=+$('nga').value||70,rk=document.querySelector('[name=ngr]:checked')?.value||'a',RR=NR(),R=RR[rk],Q=pensionPlan(P,a,R),{Z,N}=Q,last=Z.at(-1),y0=+today().slice(0,4),real=(v,y)=>v/1.02**(y-y0);$('ngr1t').textContent=`연 ${pc(RR.a)}`;
+  if(!Z.some(z=>z.m===nm))nm=Z[0].m;const ix=Z.findIndex(z=>z.m===nm),z=Z[ix],mn=+nm.slice(5),sum=k=>Z.reduce((t,q)=>t+q[k],0),I=z.pen+z.gain,O=z.live+z.loan,pm1=N.first(a);
+  {const e=$('ngy'),k=Z[0].m+last.m;if(e.dataset.v!==k){e.dataset.v=k;e.innerHTML=[...new Set(Z.map(q=>q.y))].map(y=>`<option value="${y}">${y%100}년</option>`).join('')}e.value=z.y;const x=$('ngx'),k2=k+z.y;if(x.dataset.v!==k2){x.dataset.v=k2;x.innerHTML=Z.filter(q=>q.y===z.y).map(q=>`<option value="${q.m.slice(5)}">${+q.m.slice(5)}월</option>`).join('')}x.value=nm.slice(5);$('ngm1').disabled=!ix;$('ngm2').disabled=ix===Z.length-1}
+  $('ngh').textContent=`${lab(nm)} 말 예상 잔액 · 만 ${z.age}살`;$('ngb').textContent=sg(z.bal);$('ngl').textContent=`이 달에 ${I<O?'모자라는':'남는'} 돈 ${won(Math.abs(R0(I-O)))}`;
+  $('ngp').innerHTML=(z.pen?`국민연금은 세금 떼고 한 달에 <b>${won(R0(z.pen))}</b>이에요.`:`국민연금은 <b>${A.birth+a}년</b>부터 나와요. 그때까지는 모은 돈으로 살아요.`)+`<br>지금 돈 가치로는 약 ${big1(real(z.bal,z.y))}이에요.${z.hl>=1?` 남은 주택대출 ${won(R0(z.hl))}은 뺐어요.`:''}`;
+  $('ngc').textContent=Q.out?`${lab(Q.out)}(${+Q.out.slice(0,4)-A.birth}살)에 모은 돈이 다 떨어져요`:`${NEND}살까지 이어지고 ${big1(last.bal)}이 남아요`;
+  const nb=Z.find(q=>q.pen);$('ngd').innerHTML=`학교 돈 ${big1(P.L)}과 직장인일 때 모은 ${big1(Q.start-P.L)}을 더해 <b>${big1(Q.start)}</b>으로 시작해요.<br>국민연금은 만 ${a}세(${A.birth+a}년)부터 세금 떼고 한 달 <b>${big1(nb?.pen||0)}</b>(지금 돈 ${big1(real(nb?.pen||0,A.birth+a))})씩 들어와요.${Q.out?'':`<br>${NEND}살에 남는 돈은 지금 돈으로 약 ${big1(real(last.bal,last.y))}이에요.`}`;
+  chart('ngch',Z.map(q=>q.bal),Z.map(q=>`${lab(q.m)} (${q.age}살)`));
+  $('ngm').innerHTML=`들어올 돈 ${inC(won(R0(I)))} · 나갈 돈 ${outC(won(R0(O)))} · 월말 잔액 ${sg(z.bal)}`;$('ngt1').textContent=`${lab(nm)} · 만 ${z.age}살`;
+  $('ng1').innerHTML=[z.pen?li('국민연금',`세금 5%쯤 뗀 돈 · 떼기 전 ${won(R0(z.pen/N.net))}`,CO(z.pen)):li('국민연금',`${A.birth+a}년부터 나와요`,'0원'),R?li('투자로 번 돈',`모은 돈이 연 ${pc(R)}로 늘어난다고 볼 때`,CO(z.gain)):'',li('생활비',`지금 돈으로 ${won(Math.round(real(z.live,z.y)/1e3)*1e3)} · 해마다 2%씩 올라요`,CO(-z.live)),z.loan?li('주택대출 갚기','원금과 이자',CO(-z.loan)):''].join('');
+  const le=Z.findLast(q=>q.loan);$('ng2').innerHTML=z.hl>=1?li('주택대출',`${lab(le.m)}까지 갚아요<br>예상 잔액에서 이미 뺐어요`,won(R0(z.hl))):li('주택대출',le?`${lab(le.m)}에 다 갚았어요`:'국민연금 돈이 시작되기 전에 다 갚았어요',inC('다 갚음'));
+  $('ngst').textContent=`${lab(Z[0].m)}부터 ${lab(last.m)}까지 ${Math.round(Z.length/12)}년`;
+  $('ngs').innerHTML=[li('시작할 때 모은 돈','학교 돈 + 직장인 돈',won(R0(Q.start))),li('국민연금',`${new Set(Z.filter(q=>q.pen).map(q=>q.y)).size}년 동안 · 세금 떼고`,CO(sum('pen'))),R?li('투자로 번 돈',`연 ${pc(R)}`,CO(sum('gain'))):'',li('생활비','',CO(-sum('live'))),sum('loan')?li('주택대출 갚기','',CO(-sum('loan'))):'',li(`<b>${NEND}살에 남는 돈</b>`,'집값은 넣지 않았어요',sg(last.sav))].join('');
+  {let lo=0,hi=1;const ok=f=>!pensionPlan(P,a,R,f).out;while(ok(hi)&&hi<4096)hi*=2;for(let i=0;i<28;i++){const f=(lo+hi)/2;ok(f)?lo=f:hi=f}const v=real(Z[0].live,Z[0].y),u=Math.floor(v*lo/1e4)*1e4;
+    $('nge').innerHTML=lo>=1?`생활비를 지금 돈으로 한 달 <b>${big1(u)}</b>까지 써도 ${NEND}살까지 이어져요. 지금 계획은 한 달 ${big1(v)}이에요.`:`${NEND}살까지 이어지려면 생활비를 지금 돈으로 한 달 <b>${big1(u)}</b>까지 줄여야 해요. 지금 계획은 한 달 ${big1(v)}이에요.`}
+  $('ngw').innerHTML=`<tr><th>1년 수익률</th><th>${NEND}살에 남는 돈</th><th>지금 돈으로</th></tr>`+Object.entries(RR).map(([k,q])=>{const w=k===rk?Q:pensionPlan(P,a,q),e=w.Z.at(-1);return`<tr${k===rk?' class="on"':''}><td>${q?pc(q):'투자 안 하기'}</td>${w.out?`<td class="num" colspan="2">${lab(w.out)}(${+w.out.slice(0,4)-A.birth}살)에 다 써요</td>`:`<td class="num">${big1(e.bal)}</td><td class="num">${big1(real(e.bal,e.y))}</td>`}</tr>`}).join('');
+  $('ng3').innerHTML=Z.filter(q=>q.m.endsWith('-12')).map((q,j,L)=>{const y=Z.filter(w=>w.y===q.y),t=k=>y.reduce((n,w)=>n+w[k],0),p=j?L[j-1].bal:P.Z.at(-1).bal;return`<li data-ny="${q.y}" style="cursor:pointer${q.y===z.y?';font-weight:700':''}"><div>${q.y%100}년 말 · ${q.age}살<span class="s" style="font-weight:400">연금 ${t('pen')?inC(big1(t('pen'))):'없음'} · 쓴 돈 ${outC(big1(t('live')+t('loan')))}</span></div><span class="num" style="color:${balC(q.bal,q.bal-p)}">${big1(q.bal)}</span></li>`}).join('');
+  $('ngn').textContent=`${NEND}살까지 산다고 봤어요. 월급은 직장인 돈이 끝나는 ${lab(P.Z.at(-1).m)}까지만 받고 그 뒤로는 일하지 않아요. 생활비는 직장인 마지막 해와 같고 해마다 2%씩 올라요. 국민연금은 나이가 되는 해 1월부터 받고 해마다 2%씩 오른다고 봤어요. 실제로는 생일 다음 달부터 나와요. 퇴직금, 집값, 은퇴한 뒤 따로 내는 건강보험료와 재산세, 큰 병원비, 연금저축과 ISA에서 꺼낼 때 내는 세금은 넣지 않았어요. 투자 수익은 가정이라 실제로는 줄어들 수도 있어요.`}
+$('npa').addEventListener('change',()=>{$('nga').value=$('npa').value});$('nga').onchange=()=>{$('npa').value=$('nga').value;redraw()};document.querySelectorAll('[name=ngr]').forEach(e=>e.onchange=()=>redraw());
+{const go=m=>{nm=m;redraw()},st=d=>go(addM(nm,d));$('ngm1').onclick=()=>st(-1);$('ngm2').onclick=()=>st(1);$('ngy').onchange=$('ngx').onchange=()=>go($('ngy').value+'-'+$('ngx').value);$('ng3').onclick=e=>{const l=e.target.closest('[data-ny]');if(l)go(l.dataset.ny+'-12')}}
 let yn=1;$('wje').onclick=()=>{if(db&&ready&&!VIEW)ED.yr(yn)};
-views.push(()=>{if($('money').hidden)return;const E=S.asset?.endMonth||'2029-02',cur=ym(today()),gone=cur>E,on=gone?'w':v||'s',J=addM(E,1);
+views.push(()=>{if($('money').hidden)return;const E=S.asset?.endMonth||'2029-02',cur=ym(today()),gone=cur>E,on=v==='n'?'n':gone?'w':v||'s',fw=on==='n'?wkOn:on==='w',J=addM(E,1);
   /* 학교 돈이 끝난 달(E)이 지나면 단추와 학교 돈이 사라지고 직장인 돈만 남는다. 적는 칸과 쿠팡 칸은 하나뿐이라 보고 있는 화면으로 옮긴다 */
-  $('mnT').hidden=gone;if(wkOn!==(on==='w')||$('fe').dataset.v==null){wkOn=on==='w';$(wkOn?'wfh':'sfh').append($('f'),$('msg'));$(wkOn?'shW':'shS').append($('shc'));fClear();$('msg').textContent='';fKind();fdM='';if(!wkOn)$('fd').value=today();redraw()}
-  $('mnv1').checked=on==='s';$('mnv2').checked=on==='w';$('mnl1').textContent=`학교 돈 (~${lab(E)})`;$('mnl2').textContent=`직장인 돈 (${lab(J)}~)`;$('mnS').hidden=on==='w';$('mnW').hidden=on!=='w';if(on!=='w')return;
-  const P=workPlan();$('wjg').children[0].hidden=$('wjg').children[1].hidden=$('wjr').hidden=$('wjo').hidden=!P;$('wje').hidden=!!VIEW;
+  $('mnb1').hidden=gone;$('mnk').classList.toggle('two',gone);if(wkOn!==fw||$('fe').dataset.v==null){wkOn=fw;$(wkOn?'wfh':'sfh').append($('f'),$('msg'));$(wkOn?'shW':'shS').append($('shc'));fClear();$('msg').textContent='';fKind();fdM='';if(!wkOn)$('fd').value=today();redraw()}
+  $('mnv1').checked=on==='s';$('mnv2').checked=on==='w';$('mnl1').innerHTML=`학교 돈<i>~${lab(E)}</i>`;$('mnl2').innerHTML=`직장인 돈<i>${lab(J)}~</i>`;$('mnv3').checked=on==='n';$('mnS').hidden=on!=='s';$('mnW').hidden=on!=='w';$('mnN').hidden=on!=='n';if(on==='s'&&$('mnl3').innerHTML.includes('<i>'))return;
+  const P=workPlan();$('mnl3').innerHTML=`국민연금 돈<i>${P?lab(addM(P.Z.at(-1).m,1)).replace(/ 1월$/,''):'나중에'}~</i>`;if(on==='n')drawN(P);if(on!=='w')return;$('wjg').children[0].hidden=$('wjg').children[1].hidden=$('wjr').hidden=$('wjo').hidden=!P;$('wje').hidden=!!VIEW;
   if(!P){$('wjh').textContent='통장 잔액과 장기 탭의 해마다 계획이 있어야 볼 수 있어요.';for(const i of['wjb','wjl','wjs','wjk','wjc','wjd'])$(i).textContent='';$('wch').innerHTML='';return}
   const{Z,A,R}=P;if(!Z.some(z=>z.m===wm))wm=Z.find(z=>z.m===cur)?.m||Z[0].m;if(wkM!==wm){wkM=wm;redraw()}if(fdM!==wm){fdM=wm;wkDate()}const ix=Z.findIndex(z=>z.m===wm),z=Z[ix],x=z.x,mn=+wm.slice(5),last1=Z.at(-1),e=$('wjy'),key=Z[0].m+last1.m;yn=x.y.ext||x.y.n;
   if(e.dataset.v!==key){e.dataset.v=key;WM=Z.map(q=>q.m);e.innerHTML=[...new Set(WM.map(m=>m.slice(0,4)))].map(y=>`<option value="${y}">${y.slice(2)}년</option>`).join('')}
