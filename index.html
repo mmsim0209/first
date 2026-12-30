@@ -493,7 +493,7 @@ hot?.snapshot(()=>({v:Object.fromEntries(keep().map(e=>[e.id,e.type==='radio'?e.
 function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.checked=d.v[e.id]:e.value=d.v[e.id]})}
 
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
-const VER='12월 30일 8시';let fresh=false;
+const VER='12월 30일 11시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -949,7 +949,7 @@ $('tk').onchange=e=>{te=e.target.value;all=false;try{localStorage.setItem(TK,te)
 const row=(x,late)=>`<li><input type="checkbox" id="k-${x.date}-${esc(x.k)}" data-c="${x.date}/${esc(x.k)}" ${x.d==='Y'?'checked':''} aria-label="${esc(x.t)} 완료"><label for="k-${x.date}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${esc(x.t)}<span class="s">${esc(x.s)}${late?` · ${md(x.date)}에서 ${dayGap(x.date,today())}일 밀림`:''}</span></label>${mvb(x,x.date)}${act('task',x.date+'/'+x.k,cutTo(x.t))}</li>`;
 views.push(()=>{if($('study').hidden)return;const now=today(),P=S.plan||{exams:[],items:[]},D=liveDays();setPick('ss',subsOn(T));
   const mine=tasks(T),late=T===now?Object.keys(D).filter(d=>d<now).sort().flatMap(tasks).filter(x=>x.d==='N'):[],left=mine.filter(x=>x.d!=='Y').length;
-  {const n=VIEW?0:odPlan().length;$('odb').hidden=!n;$('odb').textContent=`SQL 오답 다시 풀기 ${n}개, 쉬는 날에 넣기`}
+  {const n=VIEW?0:odPlan().length;$('odb').hidden=!n;$('odb').textContent=`SQL 오답 다시 풀기 · 개념 보기, 쉬는 날 ${n}일에 넣기`}
   $('sh').textContent=T===now?(left?`오늘 할 일 ${left}개 남았어요`:mine.length?'오늘 할 일을 다 했어요':'오늘은 적힌 할 일이 없어요'):`${T.slice(0,4)===now.slice(0,4)?'':T.slice(0,4)+'년 '}${md(T)} 할 일`;
   {const y=+T.slice(0,4),Y=[y,+now.slice(0,4),+now.slice(0,4)+4,...Object.keys(D).map(d=>+d.slice(0,4))],a=Math.min(...Y),z=Math.max(...Y),k=a+'-'+z,e=$('syy');if(e.dataset.v!==k){e.dataset.v=k;e.innerHTML=Array.from({length:z-a+1},(_,i)=>`<option value="${a+i}">${a+i}년</option>`).join('')}e.value=y;
     if(!$('smm').options.length)$('smm').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}월</option>`).join('');$('smm').value=+T.slice(5,7)}
@@ -1060,15 +1060,17 @@ ED.test=id=>{const EX=dl1('q5l',[...SUB.slice(0,2),...items('tests').map(t=>t.e)
   openDlg(t.n,`<div class="r">${q?n('q1','1과목 맞은 수 (10)',t.a,10)+n('q2','2과목 맞은 수 (40)',t.b,40):n('q1','점수 (100)',t.s,100)+n('q2','틀린 코드 문제',t.w,20)}</div><p id="qv" role="status" style="min-height:50px"></p>${inp('q3','본 날짜',t.d||today(),'type="date"')}${inp('q4','틀린 유형 메모',t.m,'maxlength="200"')}${inp('q6','이름',t.n,'maxlength="80" required')}`,()=>put('tests',{i:{[id]:{n:val1('q6')||t.n,...(q?{a:val('q1'),b:val('q2')}:{s:val('q1'),w:val('q2')}),d:$('q3').value,m:$('q4').value.trim()}}}),()=>RM.test(id));
   const live=()=>{const r=verdict({e:t.e,...(q?{a:val('q1'),b:val('q2')}:{s:val('q1')})}),v=r[0],el=$('qv'),big=/합격$/.test(v);el.innerHTML=(big?`<b style="font-size:19px;color:${v==='합격'?'light-dark(#12733f,#b8f5d0)':'var(--red)'}">${v}</b><br>`:'')+`<span class="s">${esc(big||!v?r[1]:v)}</span>`};$('q1').oninput=$('q2').oninput=live;live()};
 $('td').onclick=e=>{const q=e.target.dataset.q;if(q)put('todos',{i:{[q]:{d:e.target.checked?'Y':'N'}}}).catch(()=>{})};
-/* SQL 오답 다시 풀기 : 01-1_SQL_오답(144문제)을 나눈 것. 앞 글로 이미 넣었는지 알아본다 */
-const OD=[['SQL 오답 114, 128, 132, 135번',' 또 틀린 것 먼저 (20분)'],['SQL 오답 1~19번',' 데이터 모델링 (40분)'],['SQL 오답 20~36번',' 키와 정규화 (40분)'],['SQL 오답 37~49번',' 반정규화 (30분)'],['SQL 오답 50~68번',' SQL 기초와 함수 (40분)'],['SQL 오답 69~87번',' 변환·날짜·JOIN (40분)'],['SQL 오답 88~105번',' 1단원 (40분)'],['SQL 오답 106~126번',' 2·3·6·7단원 (40분)'],['SQL 오답 127~144번',' 4·5단원 (40분)'],['SQL 오답 ★ 문제만',' 다시 풀기 (50분)'],['SQL 오답 개념',' 13쪽 모두 읽기 (40분)'],['SQL 오답 또 틀린 것만',' 마지막으로 풀기 (30분)']];
+/* SQL 오답 : 하루치마다 [개념 보기, 다시 풀기]. 01-1 기본문제, 01-2 변형문제, 01-3 개념의 단원 순서와 같다. 앞 글로 이미 넣었는지 알아본다 */
+const OC='SQL 오답 개념 보기 ',OQ='SQL 오답 다시 풀기 ',OD=[['1단원','01-3 2~3쪽 (15분)','기본 12문제 + 변형 10문제 (40분)'],['2·3단원','01-3 3~5쪽 (15분)','기본 21문제 + 변형 1문제 (40분)'],['4단원','01-3 5~7쪽 (15분)','기본 18문제 + 변형 4문제 (40분)'],['5단원','01-3 7~9쪽 (15분)','기본 21문제 + 변형 2문제 (40분)'],['6·7단원','01-3 9~11쪽 (15분)','기본 18문제 + 변형 3문제 (40분)'],['9·10단원','01-3 11~12쪽 (10분)','기본 14문제 (25분)'],['11·12단원','01-3 13~14쪽 (10분)','기본 12문제 + 변형 3문제 (30분)'],['15단원','01-3 15~16쪽 (10분)','기본 16문제 (30분)'],['★만','01-3 ★ 개념만 (20분)','기본 13문제 + 변형 19문제 (50분)']];
+/* 예전 번호(1~144번)로 넣은 것. 번호가 바뀌어서 이제 맞지 않는다. 체크 안 한 것만 */
+const odOld=()=>Object.keys(liveDays()).flatMap(d=>tasks(d)).filter(x=>x.d!=='Y'&&/^SQL 오답 (\d|★ 문제만|개념 13쪽|또 틀린 것만)/.test(x.t));
 /* 빈 달 채우기 : 고른 해의 목록에서 할 일이 하나도 없는 달을 찾아, 그 달의 공부 계획·시험·학교 일정으로 할 일을 만들어 보여 준다. 저장을 눌러야 들어간다 */
-const odLeft=()=>{const T=Object.values(S.days?.i||{}).flatMap(x=>Object.values(x?.t||{})).filter(Boolean).map(x=>x.t||'');return OD.filter(o=>!T.some(t=>t.startsWith(o[0])))};
-/* 넣을 날 고르기 : 내일부터 SQLD 시험 전날까지(계절학기 1월 11~22일은 빼고), 할 일이 하나도 없는 날에 고르게 놓는다. 빈 날이 모자라면 공부 시간이 가장 적은 날을 쓴다 */
-function odPlan(){const L=odLeft(),end=subEnd('SQLD'),a=addD(today(),1);if(!L.length||!end||end<=a)return[];const all=[];for(let d=a;d<end;d=addD(d,1)){if(d>='2027-01-11'&&d<='2027-01-22')continue;const t=tasks(d);all.push({d,n:t.length,m:timeOf(t).m})}
+const odLeft=()=>{const T=Object.values(S.days?.i||{}).flatMap(x=>Object.values(x?.t||{})).filter(Boolean).map(x=>x.t||''),no=q=>!T.some(t=>t.startsWith(q));return OD.map(o=>({n:o[0],c:no(OC+o[0])?OC+o[0]+' : '+o[1]:'',q:no(OQ+o[0])?OQ+o[0]+' : '+o[2]:''})).filter(o=>o.c||o.q)};
+/* 넣을 날 고르기 : 내일부터 SQLD 시험 전날까지(계절학기 1월 11~22일은 빼고), 할 일이 하나도 없는 날에 고르게 놓는다. 빈 날이 모자라면 공부 시간이 가장 적은 날을 쓴다. 예전 번호로 넣은 것은 뺄 것이라 세지 않는다 */
+function odPlan(){const L=odLeft(),end=subEnd('SQLD'),a=addD(today(),1);if(!L.length||!end||end<=a)return[];const all=[],om=new Set(odOld().map(x=>x.date+'/'+x.k));for(let d=a;d<end;d=addD(d,1)){if(d>='2027-01-11'&&d<='2027-01-22')continue;const t=tasks(d).filter(x=>!om.has(d+'/'+x.k));all.push({d,n:t.length,m:timeOf(t).m})}
   const free=all.filter(x=>!x.n),k=L.length;let use;if(free.length>=k)use=L.map((_,i)=>free[k===1?0:Math.round(i*(free.length-1)/(k-1))]);
   else use=[...free,...all.filter(x=>x.n).sort((p,q)=>p.m-q.m||p.n-q.n||(p.d<q.d?-1:1)).slice(0,k-free.length)].sort((p,q)=>p.d<q.d?-1:1);
-  return use.map((x,i)=>({...x,t:L[i][0]+L[i][1]}))}
+  return use.map((x,i)=>({...L[i],...x,nm:L[i].n}))}
 const emptyM=()=>{const L=$('tl').value,Y=L.match(/^20\d\d/)?.[0];if(!Y)return[];const T=items('todos').filter(x=>/^20\d\d/.test(x.l)||x.l===L),has=new Set(T.flatMap(monsOf));return Array.from({length:12},(_,i)=>`${Y}-${p2(i+1)}`).filter(m=>m>=ym(today())&&!has.has(m))};
 function fillM(m){const n=+m.slice(5),z=m+'-'+last(m),nz=addM(m,1),D=liveDays(),out=[],add=(t,c,p,o)=>{t=t.slice(0,300);if(!out.some(x=>x.t===t))out.push({t,c,p,o})},day=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
   const ev=Object.values(S.courses?.ev||{}).filter(e=>e?.a),ex=[...(S.plan?.exams||[]).map(e=>({a:e.d,z:'',t:examName(e.n)+(/시험|고사/.test(e.n)?'':' 시험')})),...ev.filter(e=>!(S.plan?.exams||[]).some(x=>x.d===e.a)).map(e=>({a:e.a,z:e.z,t:e.t,m:e.m,s:1}))].sort((a,b)=>a.a<b.a?-1:1);
@@ -1133,10 +1135,12 @@ let fixing=false;async function lecAuto(){const FIX='1229d',P=S.plan;if(fixing||
     await go(oldY());if(P.fix!==FIX)await go(lecJoin());if(!done)await go(yelPlan());await go(dupY());
     await put('plan',{fix:FIX,pv:6});if(Object.keys(all).length)bar1(done?'겹치는 예전 계획을 뺐어요.':'공부 계획을 다시 짰어요. 1월 4~8일은 노랭이, 계절학기에는 짧은 복습이에요.',[['days',old(was,{i:all})]]);fixing=false}catch(e){console.error(e)}}
 views.push(()=>{if(fresh&&!fixing)setTimeout(lecAuto,0)});
-$('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length;if(!L.length)return;
-  openDlg('SQL 오답 다시 풀기 넣기',`<p class="s">SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}개는 공부 시간이 적은 날에 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+L.map((x,i)=>`<div style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="oc${i}" checked aria-label="${esc(x.t)} 넣기" style="width:24px;min-height:24px;height:24px;flex:none"><label style="flex:1">${esc(x.t)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label></div>`).join(''),
-  async()=>{const i={},k0=newId();let c=0;for(let j=0;j<L.length;j++){if(!$('oc'+j).checked)continue;const d=$('od'+j).value;if(!d)return'날짜를 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';(i[d]??={...(S.days?.i?.[d]?{}:{s:'오답',y:'',m:''}),t:{}}).t[k0+'o'+j]={s:'SQLD',t:L[j].t,d:'N'};c++}if(!c)return'넣을 것을 하나 이상 골라 주세요.';
-    const P={i},bk=[['days',old(S.days,P)]];await put('days',P);bar1(`오답 다시 풀기 ${c}개를 넣었어요.`,bk)})};
+$('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length,X=odOld();if(!L.length)return;const ck=(id,t,l)=>`<label class="c" style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink)"><input type="checkbox" id="${id}" checked aria-label="${esc(l)}" style="width:24px;min-height:24px;height:24px;flex:none"><span>${esc(t)}</span></label>`;
+  openDlg('SQL 오답 다시 풀기 · 개념 보기 넣기',`<p class="s">하루에 한 묶음씩, 개념을 보고 나서 다시 풀어요. SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}일은 공부 시간이 적은 날로 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+(X.length?ck('oxx',`예전 번호로 넣은 오답 할 일 ${X.length}개는 빼기 (문제 번호가 바뀌었어요)`,'예전 번호로 넣은 것 빼기'):'')+L.map((x,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><label>${esc(x.nm)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label>${x.c?ck('oc'+i,x.c,x.nm+' 개념 보기 넣기'):''}${x.q?ck('oq'+i,x.q,x.nm+' 다시 풀기 넣기'):''}</div>`).join(''),
+  async()=>{const i={},k0=newId();let c=0;for(let j=0;j<L.length;j++){const w=[['oc','1',L[j].c],['oq','2',L[j].q]].filter(z=>z[2]&&$(z[0]+j).checked);if(!w.length)continue;const d=$('od'+j).value;if(!d)return'날짜를 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';
+      const D=i[d]??={...(S.days?.i?.[d]?{}:{s:'오답',y:'',m:''}),t:{}};for(const z of w){D.t[k0+'o'+j+z[1]]={s:'SQLD',t:z[2],d:'N'};c++}}if(!c)return'넣을 것을 하나 이상 골라 주세요.';
+    if(X.length&&$('oxx').checked)X.forEach(x=>{((i[x.date]??={t:{}}).t)[x.k]=null});
+    const P={i},bk=[['days',old(S.days,P)]];await put('days',P);bar1(`SQL 오답 할 일 ${c}개를 넣었어요.`,bk)})};
 $('tdf').onclick=()=>{if(!db||!ready||VIEW)return;const l=$('tl').value,L=emptyM().flatMap(m=>fillM(m).map(x=>({...x,mm:m})));if(!L.length)return;
   openDlg('빈 달 채우기',`<p class="s">공부 탭과 학교 일정을 보고 만들었어요. 뺄 것은 체크를 풀고, 글은 고쳐도 돼요.</p>`+L.map((x,i)=>(x.mm!==L[i-1]?.mm?`<b>${lab(x.mm)}</b>`:'')+`<div style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="fc${i}" checked aria-label="${esc(x.t)} 넣기" style="width:24px;min-height:24px;height:24px;flex:none"><label style="flex:1">${esc([x.c,x.p].filter(Boolean).join(' · '))}<textarea id="ft${i}" rows="2" maxlength="300">${esc(x.t)}</textarea></label></div>`).join(''),
   async()=>{const b=Math.max(0,...items('todos').map(y=>y.n||0)),i={},k0=newId();L.forEach((x,j)=>{const t=val1('ft'+j);if($('fc'+j).checked&&t)i[k0+j]={t,g:+x.mm.slice(5)+'월',c:x.c,p:x.p,m:'',l,d:'N',n:b+j+1}});const c=Object.keys(i).length;if(!c)return'넣을 할 일을 하나 이상 골라 주세요.';
