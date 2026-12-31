@@ -189,7 +189,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
 </style>
 <div class="mon"><button id="pv" aria-label="이전 달">‹</button><select id="mt" aria-label="볼 달"></select><button id="nx" aria-label="다음 달">›</button><p class="s" id="ms"></p></div>
 <style>/* 통장 잔액 전체 접기 : 버튼은 넓은 화면에서 선택칸 오른쪽 빈 곳에, 폰에서는 맨 위에 둔다. 접으면 제목과 금액만 남는다 */
-.bk3:empty,#bs:empty{display:none}.bk4{margin-top:16px}#bfp{display:none}@media(min-width:821px){#bfp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin-top:14px}#bfp p{grid-column:1/-1;margin:0}#bfp [hidden]{display:none}#bfp b{display:block;font-size:20px;white-space:nowrap}}.bank .bkb{padding:0 14px;white-space:nowrap}.bank .bkv{display:none}#bkb1{display:none}.bank>div{min-width:0}
+.bk3:empty,#bs:empty{display:none}.bk4{margin-top:16px}.bank .bkb{padding:0 14px;white-space:nowrap}.bank .bkv{display:none}#bkb1{display:none}.bank>div{min-width:0}
 .bank.shut{padding-block:14px;align-items:center}.bank.shut>div>:not(.hd),.bank.shut .hd>:not(h2):not(.bkv):not(.bkb){display:none!important}.bank.shut .hd{margin:0;justify-content:flex-start;flex-wrap:wrap}.bank.shut .bkv{display:inline;font-size:20px;font-weight:700}.bank.shut .bkb{margin-left:auto}
 /* 넓은 화면 : 왼쪽에 잔액, 오른쪽에 예상 잔액과 환급금·통장 내역을 쌓아 화면 폭을 다 쓰고 글자를 키운다 */
 @media(min-width:821px){.bank{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto 1fr;justify-content:stretch;gap:20px clamp(34px,4vw,64px)}.bank>div:first-child{grid-row:1/3}.bk2{grid-column:2;grid-row:1;margin-top:0}.bk3{grid-column:2;grid-row:2}.bank.shut .bk3{display:none}.bank.shut{grid-template-rows:auto}.bank.shut>div:first-child{grid-row:1}}
@@ -206,7 +206,7 @@ svg.ch{width:100%;flex:1;min-height:250px;display:block;margin-top:10px;overflow
     <details id="bld"><summary>직접 맞춘 기록</summary><ul id="bl"></ul></details>
   </div>
   <div class="bk2">
-    <div class="hd"><h2>달마다 예상 잔액</h2><select id="u2" aria-label="예상 잔액을 어느 달까지 볼지" style="width:auto"></select><span class="num bkv" id="bkv2"></span><button type="button" class="bkb" id="bkb2">접기</button></div><details class="fold" id="bfd" data-fold><summary><div><b class="num" id="bft"></b><span class="s" id="bfu"></span></div></summary><p class="s" style="margin-top:10px">그 달에 들어오고 나갈 돈을 모두 계산한 월말 금액이에요. 앞 달보다 늘면 초록, 줄면 빨강이에요.</p><ul id="bf" class="lim" tabindex="0" aria-label="달마다 예상 잔액 목록"></ul></details><div id="bfp" aria-label="다음 달부터의 예상 잔액"></div>
+    <div class="hd"><h2>달마다 예상 잔액</h2><select id="u2" aria-label="예상 잔액을 어느 달까지 볼지" style="width:auto"></select><span class="num bkv" id="bkv2"></span><button type="button" class="bkb" id="bkb2">접기</button></div><details class="fold" id="bfd" data-fold><summary><div><b class="num" id="bft"></b><span class="s" id="bfu"></span></div></summary><p class="s" style="margin-top:10px">그 달에 들어오고 나갈 돈을 모두 계산한 월말 금액이에요. 앞 달보다 늘면 초록, 줄면 빨강이에요.</p><ul id="bf" class="lim" tabindex="0" aria-label="달마다 예상 잔액 목록"></ul></details>
   </div>
 </section>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
@@ -526,7 +526,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='12월 31일 1시 30분';let fresh=false;
+const VER='12월 31일 1시 50분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -760,7 +760,6 @@ views.push(()=>{if($('money').hidden)return;
   /* 달마다 예상 잔액 : 접어 두면 학교 마지막 달 말의 통장 잔액만 보이고, 펼치면 이번 달부터 모두 나온다. 위에서 고른 달은 굵게, 그 달이 보이게 내려 준다 */
   {const N=F.filter(x=>x.m>=(M>cur?M:cur)),U=upTo('u2',N.map(x=>x.m),999),L=F.filter(x=>x.m>=cur&&x.m<=U),en=F.find(x=>x.m===S.asset?.endMonth)||F.at(-1),ez=L.at(-1)||en,fin=ez===en,sv=savings(F);  /* 큰 글씨는 선택칸에서 고른 달. 끝 달이 아니면 끝 달 금액은 아래에 작게 */
     $('bft').textContent=$('bkv2').textContent=ez?`${lab(ez.m)} 말 ${won(ez.bal)}`:'';$('bfu').innerHTML=ez?`통장 잔액 (예상)${fin?sv!=null?` · 모아 둘 돈 ${won(sv)}`:'':` · ${lab(en.m)} 말에는 ${won(en.bal)}`}${inn(ez.m,ez.bal)?`<br>${alt} 통장에 ${won(FI[ez.m])}`:''}`:'통장 잔액을 맞추면 나와요.';
-    {const c=x=>`<div data-p="${x.m<=U?1:2}"><span class="s">${lab(x.m)} 말</span><b class="num" style="color:${balC(x.bal,x.in-x.out)}">${won(x.bal)}</b></div>`,Z=F.filter(x=>x.m>(M>cur?M:cur)).slice(0,27),k=Z.findIndex(x=>x.m>U);$('bfp').innerHTML=Z.map((x,i)=>(i===k?`<p class="s" data-p="0">${lab(U)} 다음 달부터</p>`:'')+c(x)).join('')}
     $('bf').innerHTML=L.map((x,i)=>`<li data-m="${x.m}"${x.m===M?' style="font-weight:700"':''}><div>${lab(x.m)} 말${x.m===cur?' (이번 달)':x.m===M?' (고른 달)':''}<span class="s" style="font-weight:400">들어올 돈 ${inC(won(x.in))} · 나갈 돈 ${outC(won(x.out))}${inn(x.m,x.bal)?`<br>${alt} <b>${won(FI[x.m])}</b>`:''}</span></div><span class="num" style="color:${balC(x.bal,x.in-x.out)}">${won(x.bal)}</span></li>`).join('')||'<li class="s">통장 잔액을 맞추면 나와요.</li>';
     /* 마지막 달에 일한 돈은 다음 달 15일에 들어온다. 모아 둘 돈에 들어가는 돈이라 끝에 한 줄로 보여 준다 */
     const e=S.asset?.endMonth,z=L.at(-1),p=e?work(e).pay:0,p1=e?work(e,!O).pay:0;if(z&&z.m===e&&p)$('bf').innerHTML+=`<li style="font-weight:700"><div>${lab(addM(e,1))} 15일<span class="s" style="font-weight:400">${+e.slice(5)}월에 일한 돈 ${inC('+'+won(p))}${savings(F)===z.bal+p?' · 여기까지가 모아 둘 돈이에요':''}${inn(z.m,z.bal)?`<br>${alt} <b>${won(FI[z.m]+p1)}</b>`:''}</span></div><span class="num" style="color:${balC(z.bal+p,p)}">${won(z.bal+p)}</span></li>`;const u=$('bf'),r=u.querySelector(`[data-m="${M}"]`);if(r&&u.clientHeight&&u.dataset.at!==M+U){u.dataset.at=M+U;u.scrollTop+=r.getBoundingClientRect().top-u.getBoundingClientRect().top}}
@@ -782,7 +781,7 @@ views.push(()=>{if($('money').hidden)return;
       $('pm').innerHTML=`<div class="hd"><b>${mm(M)} 말 페이머니</b></div><b class="num">${q}${won(b)}</b>`+(TQ?`<div class="pr"><div class="hd"><b>${mm(M)} 말 모두의 카드</b></div><b class="num">약 ${won(TQ.end)}</b><span class="s">교통비 ${won(TQ.use)}${TQ.need?`, 통장에서 ${won(TQ.need)} 충전`:', 충전은 없어요'}</span></div>`:'')+(x?got(x,0):`<div class="pr"><span class="s">${mm(M)}에 들어올 환급금은 아직 계산하지 않았어요.</span></div>`)}
     if(W.length>1){let b=0;const sum=W.reduce((t,x)=>t+x.v,0),lo=W.reduce((t,x)=>t+(x.est&&x.m>='2027-01'?Math.round(x.u*.3/10)*10:x.v),0),z=W.at(-1).to;
       $('pmh').textContent=`${lab(z)}까지 환급금 약 ${won(sum)}`;$('pms').textContent=tm?'모두의 카드에 충전돼서 교통비로 빠져요':`안 쓰고 모으면 페이머니 약 ${won(payAt('9')+sum)}`;
-      $('pmn').innerHTML=`한 번 ${won(payFare())}, 하루 두 번 타는 걸로 계산해요. 방학은 근무 달력대로, 학기 중은 수업과 근무가 있는 평일로 세요. 빨간날과 수강신청 날은 빼요. ${tm?'교통비는 모두의 카드에서 빠지고, 카드에 ${won(tmLo())} 이하로 남으면 통장에서 ${won(tmAdd())}을 충전하는 걸로 계산해요.':'이 교통비는 통장 예상 잔액에서도 저절로 빠져요.'} 교통비의 ${Math.round(payRate()*100)}%를 돌려받는다고 봤어요.${payLast()<'2027-01'?` 한산한 시간 60% 혜택이 12월에 끝나면 모두 약 <b>${won(lo)}</b>이에요.`:''}`;
+      $('pmn').innerHTML=`한 번 ${won(payFare())}, 하루 두 번 타는 걸로 계산해요. 방학은 근무 달력대로, 학기 중은 수업과 근무가 있는 평일로 세요. 빨간날과 수강신청 날은 빼요. ${tm?`교통비는 모두의 카드에서 빠지고, 카드에 ${won(tmLo())} 이하로 남으면 통장에서 ${won(tmAdd())}을 충전하는 걸로 계산해요.`:'이 교통비는 통장 예상 잔액에서도 저절로 빠져요.'} 교통비의 ${Math.round(payRate()*100)}%를 돌려받는다고 봤어요.${payLast()<'2027-01'?` 한산한 시간 60% 혜택이 12월에 끝나면 모두 약 <b>${won(lo)}</b>이에요.`:''}`;
       $('pml').innerHTML=W.map(x=>{b+=x.v;const TQ=tm&&tmSim()[x.to];return`<li${x.to===M?' style="background:var(--mint);padding-inline:8px"':''}><div>${lab(x.to)} 말<span class="s">${why(x)}${x.n?` = ${won(x.u)}`:''}</span><button class="t" data-ed="trip:${x.m}" aria-label="${lab(x.m)} 교통비 고치기" style="width:auto;padding:0">고치기</button>${TQ?.need?`<span class="s">${mm(x.to)}에 통장에서 ${won(TQ.need)} 충전</span>`:''}</div><span style="text-align:right;flex:none;line-height:1.35"><span class="num" style="display:block;font-size:15px;color:light-dark(#12733f,#b8f5d0)">${x.est?'약 ':''}+${won(x.v)}</span><b class="num">${TQ?'카드 '+won(TQ.end):won(b+payAt(x.to+'-31'))}</b></span></li>`}).join('')}}
   /* 통장 잔액과 내역 : 위에서 고른 달(M)을 따라간다. 이번 달이면 지금 잔액, 다른 달이면 그 달 말 잔액 */
   {const N=live(),T=today(),now1=M===cur,a=s&&ym(s.date),ok=N&&M>=a&&(f||now1),mn=+M.slice(5),e1=ok?live(M+'-'+last(M)):null;
@@ -919,32 +918,28 @@ window.fdGo=(id,pick)=>{const t=$(id);if(!t)return;for(let d=t.closest('details'
 $('fdq').onchange=e=>{const id=e.target.value;e.target.value='';if(id)fdGo(id,id==='fdI'?{ivxk:'1'}:null)};
 /* 직장인 돈의 '남은 돈을 넣는 곳' : 누르면 장기 탭에서 그 해의 자세한 내용을 연다 */
 $('wj3').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const y='y'+b.dataset.y;location.hash='asset';setTimeout(()=>fdGo(b.dataset.go,{ivxk:y,txtk:y}),80)};
-/* 넓은 화면의 통장 잔액 : 목록을 펼치면 한쪽만 길어져 옆이 비므로, 환급금·맞춘 기록을 양쪽 높이가 비슷해지게 나눠 놓고 남는 차이는 목록 길이로 맞춘다. 방금 누른 것은 되도록 자리를 지킨다 */
-{const A=$('bk4'),B=$('bk3'),I=['pmd','bld'].map($),LIM=['pml','be','bf'].map($),wide=matchMedia('(min-width:821px)'),box=$('bpt');
+/* 넓은 화면의 통장 잔액 : 목록을 펼치면 한쪽만 길어져 옆이 비므로, 통장 내역·환급금·맞춘 기록을 양쪽 높이가 비슷해지게 나눠 놓고 남는 차이는 목록 길이로 맞춘다. 방금 누른 것은 되도록 자리를 지킨다 */
+{const A=$('bk4'),B=$('bk3'),I=['bed','pmd','bld'].map($),LIM=['pml','be','bf'].map($),wide=matchMedia('(min-width:821px)'),box=$('bpt');
   const bot=e=>{let y=0;for(const c of e.children)if(c.offsetHeight)y=Math.max(y,c.getBoundingClientRect().bottom);return y},
     gap=()=>bot($('bank').firstElementChild)-Math.max(bot($('bfd').parentNode),bot(B)),
     put=m=>I.forEach((d,i)=>{const t=m>>i&1?A:B;if(d.parentNode!==t||t.lastElementChild!==d)t.append(d)});
-  /* 예상 잔액을 접어 두면 다음 달들을 미리 보여 준다. 오른쪽이 비면 줄을 늘리고, 오른쪽이 길면 감춘다 */
-  const P=$('bfp'),pre=(n,more)=>{const C=[...P.children].filter(e=>e.dataset.p!=='0'),op=$('bfd').open,on=C.filter(e=>!op||e.dataset.p==='2').filter((e,i)=>i<n&&(more||e.dataset.p==='1'));C.forEach(e=>e.hidden=!on.includes(e));P.querySelectorAll('[data-p="0"]').forEach(e=>e.hidden=!on.some(x=>x.dataset.p==='2'));P.style.display=on.length?'':'none';return C.length};
-  const SU=I.map(d=>d.firstElementChild);
+  const SU=[$('bfd'),...I].map(d=>d.firstElementChild);
   const fit=hit=>{if(!$('bank').offsetWidth)return;const f=document.activeElement,top=LIM.map(l=>l.scrollTop),y0=hit?.getBoundingClientRect().top;
-    LIM.forEach(l=>l.style.maxHeight='');box.style.minHeight=P.style.paddingBlock='';SU.forEach(e=>e.style.minHeight='');pre(3);
-    if(!wide.matches||$('bank').classList.contains('shut'))put(0);
+    LIM.forEach(l=>l.style.maxHeight='');box.style.minHeight='';SU.forEach(e=>e.style.minHeight='');
+    if(!wide.matches||$('bank').classList.contains('shut'))put(1);
     else{const was=hit?+(hit.parentNode===A):-1,V=I.map((d,i)=>d.hidden?0:1<<i).reduce((a,b)=>a|b,0);let best=0,score=1e9;
-      for(let m=0;m<4;m++){if(m&~V)continue;put(m);const j=I.indexOf(hit),z=gap(),c=(z<0?-z*2:z)+(j>=0&&(m>>j&1)!==was?160:0)+(m?1:0);if(c<score-1){score=c;best=m}}
+      for(let m=0;m<8;m++){if(m&~V)continue;put(m);const j=I.indexOf(hit),z=gap(),c=(z<0?-z*2:z)+(j>=0&&(m>>j&1)!==was?160:0)+(m===1?0:1);if(c<score-1){score=c;best=m}}
       put(best);
       let g=gap();const list=L=>LIM.filter(l=>l.closest('details').open&&l.offsetHeight&&(L?A.contains(l):!A.contains(l)));
       const step=(L,by)=>{for(const l of list(L)){if(Math.abs(by)<2)break;const h=l.offsetHeight,n=by>0?Math.min(l.scrollHeight,h+by,640):Math.min(h,Math.max(240,h+by));l.style.maxHeight=n+'px';by-=l.offsetHeight-h}};
       step(g<0,Math.abs(g));g=gap();
-      if(g>30){let n=0,t=pre(3),was=()=>pre(3);while(g>30&&n<t){n+=3;pre(n,1);const h=gap();if(h<-6){was();break}const k=n;was=()=>pre(k,1);g=h}g=gap()}
       step(g>0,-Math.abs(g));g=gap();
-      if(P.offsetHeight&&g<-2){pre(0);g=gap()}
-      if(g>8&&g<130){const V=SU.filter(e=>e.offsetHeight&&B.contains(e)),k=V.length+(P.offsetHeight?1:0);for(const e of V)e.style.minHeight=e.offsetHeight+g/k+'px';if(P.offsetHeight)P.style.paddingBlock=g/k/2+'px'}
+      if(g>8&&g<130){const V=SU.filter(e=>e.offsetHeight&&!A.contains(e)),k=V.length;for(const e of V)e.style.minHeight=e.offsetHeight+g/k+'px'}
       if(g<-2&&g>-230&&!box.hidden)box.style.minHeight=box.offsetHeight-g+'px'}
     LIM.forEach((l,i)=>{if(l.scrollTop!==top[i])l.scrollTop=top[i]});if(f&&f!==document.activeElement&&I.some(d=>d.contains(f)))f.focus({preventScroll:true});
     if(hit){const d=hit.getBoundingClientRect().top-y0;if(Math.abs(d)>2)scrollBy(0,d)}};
   views.push(()=>fit());wide.onchange=()=>fit();let w=0;new ResizeObserver(()=>{const n=$('bank').offsetWidth;if(n!==w){w=n;requestAnimationFrame(()=>fit())}}).observe($('bank'));
-  for(const d of[...I,$('bed'),$('bfd')])d.addEventListener('toggle',()=>fit(I.includes(d)?d:null));
+  for(const d of[...I,$('bfd')])d.addEventListener('toggle',()=>fit(I.includes(d)?d:null));
   for(const b of[$('bkb1'),$('bkb2')])b.addEventListener('click',()=>fit())}
 document.querySelectorAll('[data-fold]').forEach(d=>{const k='my-manage-note:open-'+d.id;try{d.open=(localStorage.getItem(k)??d.dataset.fold)==='1'}catch{d.open=d.dataset.fold==='1'}d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'')}catch{}})});
 $('f').onsubmit=async e=>{e.preventDefault();if(!db||!ready)return;const k=$('kI').checked?'incomes':'expenses',item=$('fn').value.trim(),amount=num($('fa').value),date0=$('fd').value,{date,memo}=k==='expenses'&&!wkOn?cardMove({date:date0,item,cat:($('fc').value!=='*'&&$('fc').value)||guess(item),w:$('fw').value||null,memo:$('fm').value.trim()}):{date:date0,memo:$('fm').value.trim()};
