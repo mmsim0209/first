@@ -57,13 +57,13 @@ window.cloud=(()=>{let give;const db=new Promise(r=>give=r),save=async({filename
 #wkv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#wkv button{width:44px;padding:0;font-size:20px}#wkv h1{font-size:17px;font-weight:500}#wk0{width:auto!important;padding:0 12px!important;font-size:15px!important}
 #wkb{height:10px;background:color-mix(in srgb,var(--ink) 18%,transparent);margin:14px 0 0;max-width:520px}#wkb i{display:block;height:100%;background:var(--ink)}
 #wkf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px}#wkf .num{font-size:clamp(24px,2.6vw,32px);line-height:1.15;display:block;white-space:normal}
-#wkg{display:grid;grid-template-columns:var(--wc,repeat(7,minmax(0,1fr)));border-top:1.5px solid var(--ink)}#wkg>div{padding:14px 12px 20px;border-right:1px solid var(--line)}#wkg>div:last-child{border:0}#wkg .td{background:var(--mint)}
+#wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1.5px solid var(--ink)}#wkg>div{padding:14px 12px 20px;border-right:1px solid var(--line)}#wkg>div:last-child{border:0}#wkg .td{background:var(--mint)}
 :is(#wkg,#mod) h3{font-size:17px;margin:0}:is(#wkg,#mod) .hol{color:var(--red)}:is(#wkg,#mod) li{display:flex;gap:8px;padding:6px 0;align-items:flex-start}:is(#wkg,#mod) li input{margin-top:1px}:is(#wkg,#mod) .tx{font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}:is(#wkg,#mod) .m{font-size:14px;white-space:pre-line;margin:2px 0 6px}:is(#wkg,#mod) .n{font-size:14px;font-weight:500;padding:3px 0;display:block}
 @media(max-width:1099px){#wkg{grid-template-columns:minmax(0,1fr)}#wkg>div{border-right:0;border-bottom:1px solid var(--line);padding:14px max(16px,3.4vw);display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:12px}#wkg>div>*{grid-column:2}#wkg .dh{grid-column:1;grid-row:1/span 9}}
 :is(#wkg,#mod) .wko{display:flex;align-items:center;gap:8px;margin:6px 0 4px;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}:is(#wkg,#mod) .wko input{width:24px;min-height:24px;height:24px;flex:none;padding:0;accent-color:#1f9d61}:is(#wkg,#mod) .wko label{flex:1;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
 :is(#wkg,#mod) .dn{text-decoration:none;opacity:.5}
-.wkr{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding:8px max(16px,3.4vw)}.wkr #wkmv{padding:4px 0!important}#wkz{display:flex;gap:8px}#wkz[hidden]{display:none}#wkz button{width:auto;min-height:40px;padding:0 14px;font-size:15px}#wkz [aria-pressed=true]{background:var(--on);color:var(--onink)}
-#wkg button.wfb{display:block;margin:2px 0 0 -7px;min-height:32px;font-size:15px;color:inherit}#wkg .wfs{margin:6px 0 0}#wkg .wfs b{display:block;font-size:15px;color:var(--ink)}@media(pointer:coarse){#wkg button.wfb{min-height:44px}}
+.wkr{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between;padding:12px max(16px,3.4vw)}#wza{min-height:24px;font-size:15px;margin:-4px 0}#wza[hidden]{display:none}
+#wkg .dh h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 4px}#wkg button.wfb{min-height:24px;height:24px;margin:-4px 0;padding:0;font-size:14px;color:var(--soft)}@media(max-width:1099px){#wkg button.wfb{flex-basis:100%;text-align:left}#wza{margin-left:-7px!important}}#wkg .wfs{margin:6px 0 0}#wkg .wfs b{display:block;font-size:15px;color:var(--ink)}@media(pointer:coarse){#wkg button.wfb,#wza{min-height:44px;height:44px;margin:-8px 0}}
 button.mv{width:26px;min-height:28px;height:28px;border:0;background:none;padding:0;flex:none;display:grid;place-items:center;color:inherit;opacity:.55;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}button.mv:is(:hover,:focus-visible){opacity:1}button.mv svg{pointer-events:none}
 :is(#wkg,#mog) .drop{outline:3px solid var(--ink);outline-offset:-3px}#mvg{position:fixed;z-index:20;pointer-events:none;max-width:260px;padding:8px 12px;border-radius:8px;background:var(--on);color:var(--onink);font-size:15px;line-height:1.4;left:0;top:0}.mvd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mvd button{padding:8px 4px;font-weight:700;line-height:1.35}.mvd .s{display:block;font-weight:400;color:inherit}
 @media(pointer:coarse){button.mv{width:44px;min-height:44px;height:44px;margin:-8px -8px -8px 0}}.view :is(.mv,#wkmv){display:none!important}
@@ -84,7 +84,7 @@ button.mv{width:26px;min-height:28px;height:28px;border:0;background:none;paddin
   <div class="fut"><div id="wkf"></div></div>
 </section>
 <div id="wks" class="pk" role="group" aria-label="보고 싶은 과목" hidden></div>
-<div class="wkr"><p class="s" id="wkmv">할 일 옆의 점 여섯 개를 끌면 다른 날로 옮겨져요. 누르면 날짜를 골라요.</p><div id="wkz" role="group" aria-label="할 일 접기"><button type="button" id="wzt" aria-pressed="false">오늘만 보기</button><button type="button" id="wza">모두 접기</button></div></div><section id="wkg" aria-label="요일별"></section><section id="mo" aria-label="한 달 달력" hidden><div id="mog"></div><div id="mod" aria-label="고른 날"></div></section>
+<div class="wkr"><p class="s" id="wkmv">할 일 옆의 점 여섯 개를 끌면 다른 날로 옮겨져요. 누르면 날짜를 골라요.</p><button type="button" class="t" id="wza">모두 접기</button></div><section id="wkg" aria-label="요일별"></section><section id="mo" aria-label="한 달 달력" hidden><div id="mog"></div><div id="mod" aria-label="고른 날"></div></section>
 <style>.pk{display:flex;flex-wrap:wrap;gap:8px}.pk[hidden]{display:none}.pk button{width:auto;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:500}.pk button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}.pk .num{font-size:15px;margin-left:5px;opacity:.75}#wks{padding:12px max(16px,3.4vw);border-bottom:1px solid var(--line)}#hsl .dy{font-weight:700;border-top:1.5px solid var(--ink);padding-top:12px}#hsl .dy:first-child{border-top:0}#ols,#lio,#hso,#wjf,#prr{gap:6px;margin:12px 0 6px}#ols button,#lio button,#hso button,#wjf button,#prr button{min-height:40px;padding:0 13px;font-size:15px}#money{--in:light-dark(#12733f,#b8f5d0)}#prr i{font-style:normal;color:light-dark(#b45309,#f0b35a)}#prr [aria-pressed=true] i{color:inherit}#ols i{font-style:normal;font-size:13px;margin-left:4px;color:light-dark(#b45309,#f0b35a)}#ols [aria-pressed=true] i{color:inherit}#course .cols details.fold{border:0;padding:0}#course .fold+.fold>summary{border-top:0}</style>
 <section class="cols" style="border-top:1.5px solid var(--ink)">
   <div><h2>오가는 돈</h2><p class="s" id="wkm"></p><ul id="wkw" class="lim" style="max-height:300px" tabindex="0" aria-label="오가는 돈 목록"></ul></div>
@@ -402,7 +402,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>한 달씩 보기</b>돈, 과목, 공부의 체크리스트, 프로젝트는 고른 달 것만 보여 줘요. ‹ ›로 달을 넘기고, 모두 보려면 "모두 보기"를 골라요. 긴 목록은 그 안에서 위아래로 넘겨요.</li>
 <li><b>공부 시간</b>공부 탭 맨 위에 그날 남은 할 일이 몇 시간 걸리는지 나와요. 이번 주 탭에도 날마다 나와요. 할 일에 (30분), (1시간 20분)처럼 괄호로 적은 시간을 더한 거예요. 체크하면 그만큼 줄어요. 아래 "전체 공부 시간"에는 계획이 시작한 달부터 끝나는 달까지 달마다 몇 시간인지 나와요. 달을 누르면 날마다 나오고, 날짜를 누르면 그날 할 일로 가요.</li>
 <li><b>늘 이번 달</b>껐다 켜거나 새로고침하면 늘 이번 달과 오늘이 먼저 보여요. 폰에서 1분 넘게 내려 뒀다가 다시 열어도 그래요. 적던 것이 있으면 지워지지 않게 그대로 둬요.</li>
-<li><b>이번 주 접기</b>날짜 밑의 "접기"를 누르면 그날 할 일이 개수만 보여요. "오늘만 보기"를 누르면 오늘만 넓게 펼쳐지고, 다시 누르면 모두 펼쳐져요. 접은 날은 이 기기에서 기억해요.</li>
+<li><b>이번 주 접기</b>날짜 옆의 "접기"를 누르면 그날 할 일이 개수만 보여요. 칸 크기는 그대로예요. 접은 날은 이 기기에서 기억해요.</li>
 <li><b>접어 둔 목록</b>공부 탭의 할 일과 밀린 것과 다 한 것, 전체 공부 시간, 운동, 모의고사, 체크리스트, 돈 탭의 통장 내역, 근무 달력, 들어오고 나간 돈, 매달 나가는 돈, 쿠팡 와우카드, 모두의 카드, 직장인 돈, 근무 기간과 시급, 공휴일, 주5일 비교의 달마다 잔액, 과목, 장기, 프로젝트 탭의 아래쪽 칸들은 한 줄만 보여요. 누르면 펼쳐지고, 펼쳐 둔 것은 이 기기에서 그대로 기억해요. 갚을 돈은 갚는 달과 그 전달에만 보여요. 매달 내는 할부는 산 달부터 "나중에 갚을 돈"에 남은 금액이 나와요.</li>
 <li><b>고치기와 지우기</b>줄마다 오른쪽에 있어요. 과목은 단추를 누르면 나와요.</li>
 <li><b>과목</b>과목 단추를 누르면 그 과목만 나오고, 다시 누르면 닫혀요. 모두 보려면 "전체"를 눌러요. 고른 것은 이 기기에서 기억해요.</li>
@@ -529,7 +529,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='12월 31일 오후 1시 40분';let fresh=false;
+const VER='12월 31일 오후 1시 50분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1322,11 +1322,12 @@ const FIXLOG=[
   ["h15", "2026-12-31", "web", "모두의 카드가 10,000원 이하가 되면 50,000원을 충전하는 걸로 계산하게 했다", "실제로 충전하는 방법과 같게 하고, 가진 돈을 한 번에 보려고", "달 단위로 모자란 돈만 계산해서 며칠에 얼마를 충전하는지 알 수 없었다", "하루씩 계산해서 10,000원 이하가 되는 날에 통장에서 50,000원을 뺀다. 직접 적은 충전과 겹치면 하나만 센다", "index.html (tmSim 함수)", "N"],
   ["h16", "2026-12-31", "web", "지출에 교통비를 적으면 모두의 카드에서 빠지고 환급금을 다시 예상하게 했다", "실제로 탄 금액으로 카드 잔액과 환급금을 보려고", "교통비를 적으면 통장에서 빠지고, 그 달 카드 교통비 계산이 통째로 0이 되었다", "적은 날까지는 적은 금액, 그 뒤는 학교 가는 날로 계산한다. 다 쓴 페이머니는 화면에서 없앤다", "index.html (rides 함수)", "N"],
   ["h17", "2026-12-31", "web", "공부 시간이 짧은 금요일과 주말 11일에 할 일을 더 넣게 했다", "1월 22일부터 2월 27일까지 2시간 안팎인 날이 많아서", "오답과 변형문제를 다른 날에 넣고 나니 금요일과 병원 가는 토요일만 짧게 남았다", "날마다 채울 시간을 정하고, 노랭이 ★와 변형문제에서 틀린 것처럼 이미 푼 것을 다시 보는 할 일로 채우고, 계획에 없던 정처기 SQL 31~60번도 넣는다. 이미 있는 것은 또 넣지 않는다", "index.html (moAuto 함수)", "N"],
-  ["h18", "2026-12-31", "web", "이번 주 화면에서 날마다 할 일을 접고, 오늘만 볼 수 있게 했다", "공부할 때 오늘 할 일만 크게 보려고", "일곱 날의 할 일이 모두 펼쳐져 있어서 칸이 좁고 길었다", "접은 날은 개수만 보여 주고 칸을 좁혀서, 펼친 날이 그만큼 넓어지게 했다. 접은 날은 기기마다 따로 기억한다", "index.html (setShut 함수)", "N"]];
+  ["h18", "2026-12-31", "web", "이번 주 화면에서 날마다 할 일을 접을 수 있게 했다", "할 일이 많은 날은 길어서", "처음에는 접은 날의 칸을 좁히고 오늘을 넓혔는데, 칸이 움직여서 오히려 보기 불편했다", "칸 크기는 그대로 두고 접은 날은 할 일 개수만 보여 준다. 접은 날은 기기마다 따로 기억한다", "index.html (setShut 함수)", "N"]];
 async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));
   /* 12월 31일 3시 화면이 넣은 글 두 개를 바로잡는다. 직접 고친 것은 그대로 둔다 */
   const W={};for(const[k,f,a]of[['h7','w','프로젝트 탭이 안 나오던 오류를 고쳤다'],['h3','b','29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다']])if(r[k]?.[f]===a){const x=FIXLOG.find(x=>x[0]===k);W[k]=k==='h7'?{w:x[3],b:x[5]}:{b:x[5]}}
   if(r.h11?.w==='할 일을 며칠 미뤘는지 저절로 보이게 하고, 오늘 점검을 만들었다'){const x=FIXLOG.find(x=>x[0]==='h11');W.h11={w:x[3],f:x[6],fl:x[7]}}
+  if(r.h18?.w==='이번 주 화면에서 날마다 할 일을 접고, 오늘만 볼 수 있게 했다'){const x=FIXLOG.find(x=>x[0]==='h18');W.h18={w:x[3],y:x[4],b:x[5],f:x[6]}}
   if(!N.length&&!Object.keys(W).length)return;fixing=true;
   try{if(Object.keys(W).length)await put('proj',{r:W});if(!N.length){fixing=false;return}let no=Math.max(0,...Object.values(r).map(x=>x?.no||0))+1;const p={};for(const[k,d,pr,w,y,b,f,fl,s]of N)p[k]={no:no++,d,p:pr,w,y,b,f,l:'',fl,s};
     await put('proj',{r:p});bar1(`고친 기록 ${N.length}개를 프로젝트 탭 "기록"에 넣었어요.`,[['proj',{r:Object.fromEntries(N.map(x=>[x[0],null]))}]])}catch(e){console.error(e)}fixing=false}
@@ -1869,16 +1870,14 @@ let off=0,sj='',mo=false,moff=0,sel='';HOME.push(()=>{off=0;moff=0;sel=''});cons
 const monOf=d=>addD(d,-((new Date(d+'T12:00').getDay()+6)%7));
 const KS='my-manage-note:week-subject';try{sj=localStorage.getItem(KS)||''}catch{}
 const shown={},draw=(id,h)=>{if(shown[id]!==h){shown[id]=h;$(id).innerHTML=h}};
-/* 접은 날 : 이 기기에만 기억한다. 60일 지난 것은 버린다. wd7은 지금 보는 주의 날짜. only는 "오늘만 보기"이고, 날이 바뀌면 새 오늘을 펼친다 */
-const KW='my-manage-note:week-folded';let shut=new Set(),wd7=[],only=false;try{shut=new Set(JSON.parse(localStorage.getItem(KW)||'[]').filter(d=>d>addD(today(),-60)));only=localStorage.getItem(KW+'-today')==='1'}catch{}
-const isShut=d=>only&&!off?d!==today():shut.has(d);
-const setShut=(L,on,f,o=false)=>{if(!off){if(only&&!o)wd7.forEach(d=>shut[d===today()?'delete':'add'](d));only=o}L.forEach(d=>shut[on?'add':'delete'](d));try{localStorage.setItem(KW,JSON.stringify([...shut]));localStorage.setItem(KW+'-today',only?'1':'')}catch{}redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector(f)?.focus()))};
+/* 접은 날 : 이 기기에만 기억한다. 60일 지난 것은 버린다. 칸 너비는 바꾸지 않는다. wd7은 지금 보는 주의 날짜 */
+const KW='my-manage-note:week-shut';let shut=new Set(),wd7=[];try{localStorage.removeItem('my-manage-note:week-folded');localStorage.removeItem('my-manage-note:week-folded-today');shut=new Set(JSON.parse(localStorage.getItem(KW)||'[]').filter(d=>d>addD(today(),-60)))}catch{}
+const setShut=(L,on,f)=>{L.forEach(d=>shut[on?'add':'delete'](d));try{localStorage.setItem(KW,JSON.stringify([...shut]))}catch{}redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector(f)?.focus()))};
 views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff),mon=mo?M+'-01':addD(monOf(now),off*7),z=mo?`${M}-${last(M)}`:addD(mon,6),D=liveDays(),days=Array.from({length:mo?last(M):7},(_,i)=>addD(mon,i)),rel=mo?moff:off,U1=mo?'달':'주';
   const tasks=d=>inOrder(Object.entries(D[d]?.t||{}).filter(x=>x[1]).map(([k,x])=>({...x,k,d2:d}))),word=rel===0?`이번 ${U1}`:rel===1?`다음 ${U1}`:rel===-1?`지난${U1}`:rel<0?`${-rel}${mo?'달':'주'} 전`:`${rel}${mo?'달':'주'} 뒤`;
   $('wkt').innerHTML=`<b>${word}</b> · ${mo?lab(M):`${md(mon)} ~ ${md(z)}`}`;$('wk0').hidden=!rel;$('wk0').textContent=`이번 ${U1}로`;$('wkp').setAttribute('aria-label',`지난${U1}`);$('wkn').setAttribute('aria-label',`다음 ${U1}`);
   document.querySelectorAll('#wkv [data-md]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.md==='m')===mo));$('wkg').hidden=mo;$('mo').hidden=!mo;
-  /* 접은 날은 좁게, 펼친 날은 넓게 */
-  wd7=mo?[]:days;{const n=wd7.filter(isShut).length;$('wkz').hidden=mo;$('wza').textContent=n===7?'모두 펼치기':'모두 접기';$('wzt').hidden=rel!==0;$('wzt').setAttribute('aria-pressed',only);$('wkg').style.setProperty('--wc',n&&n<7?wd7.map(d=>isShut(d)?'112px':'minmax(0,1fr)').join(' '):'repeat(7,minmax(0,1fr))')}
+  wd7=mo?[]:days;$('wza').hidden=mo;$('wza').textContent=!mo&&wd7.every(d=>shut.has(d))?'모두 펼치기':'모두 접기';
   $('wkmv').textContent=mo?(matchMedia('(max-width:760px)').matches?'날짜를 누르면 그날 할 일이 아래에 나와요. 점 여섯 개를 끌어 달력에 놓거나, 눌러서 날짜를 골라요.':'과목을 끌면 그날 남은 것이 모두 옮겨져요. 하나만 옮기려면 날짜를 누르고 점 여섯 개를 끌어요.'):'할 일 옆의 점 여섯 개를 끌면 다른 날로 옮겨져요. 누르면 날짜를 골라요.';
   /* 할 일 */
   const T=days.flatMap(tasks).filter(x=>x.d),y=T.filter(x=>x.d==='Y').length,late=Object.keys(D).filter(d=>d<now).flatMap(tasks).filter(x=>x.d==='N').length,tl=tasks(now).filter(x=>x.d&&x.d!=='Y').length;
@@ -1908,8 +1907,8 @@ views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff
   const tsOf=d=>items('tests').filter(t=>t.d===d&&(!pick||t.e===pick)&&!(subEnd(t.e)&&d>subEnd(t.e))&&!tasks(d).some(x=>x.s===t.e&&hasT(x.t,t.n))).map(t=>({...t,ok:t.e==='SQLD'?t.a!=null&&t.b!=null:t.s!=null})),
     tsBox=d=>{const L=tsOf(d);return L.length?`<ul>${L.map(t=>`<li><label class="tx${t.ok?' dn':''}" style="cursor:default"><span class="s">모의고사 · ${esc(t.e)}</span>${esc(t.n)}</label><button class="t" type="button" data-ed="test:${esc(t.id)}" aria-label="${esc(t.n)} 점수 적기">${t.ok?`${t.e==='SQLD'?(t.a+t.b)*2:t.s}점`:'점수'}</button></li>`).join('')}</ul>`:''};
   /* 하루 칸 : 주의 요일 칸과 달력에서 고른 날이 같이 쓴다 */
-  const past=d=>mo?d<now:rel<0,hol=d=>S.work?.holidays?.[d]||wd(d)==='일',dayBox=(d,ti)=>{const h=S.work?.holidays?.[d],s=S.shifts?.i?.[ym(d)]?.[d.slice(8)],tag=[h,{O:'근무',P:'추가 근무',X:'결근'}[s],!h&&!s&&D[d]?.y].filter(Boolean).join(' · '),t=tasks(d).filter(x=>!pick||x.s===pick),fd=!mo&&isShut(d),lf=t.filter(x=>x.d!=='Y');
-    return `<div data-day="${d}" class="${d===now?'td':''}"><div class="dh"><h3 class="${h||wd(d)==='일'?'hol':''}">${ti||`${wd(d)} ${+d.slice(8)}일`}</h3><span class="s">${esc(tag)}${d===now?(tag?' · ':'')+'오늘':''}${(m=>m&&(d>=now||past(d))?`${tag||d===now?' · ':''}<b>${hm(m)}</b>`:'')(timeOf(t.filter(x=>past(d)?x.d==='Y':x.d==='N')).m)}</span>${mo?'':`<button type="button" class="t wfb" data-fd="${d}" aria-expanded="${!fd}" aria-label="${md(d)} 할 일 ${fd?'펼치기':'접기'}">${fd?'펼치기':'접기'}</button>`}</div>${fd?'':wo(d)}${EV.filter(e=>e.a<=d&&d<=e.z).map(e=>`<b class="n">${esc(e.t)}</b>`).join('')}${fd?`<p class="s wfs"><b>${!t.length?'할 일 없음':lf.length?`할 일 ${lf.length}개`:'다 했어요'}</b>${[...new Set(lf.map(x=>x.s))].map(q=>`${esc(q)} ${lf.filter(x=>x.s===q).length}개`).join('<br>')}${tsOf(d).filter(x=>!x.ok).length?`${lf.length?'<br>':''}모의고사 ${tsOf(d).filter(x=>!x.ok).length}개`:''}</p></div>`:`${noTT(D[d]?.m)?`<p class="m">${esc(noTT(D[d].m))}</p>`:''}${t.length?`<ul>${t.map(x=>`<li><input type="checkbox" id="wk-${d}-${esc(x.k)}" data-k="${d}/${esc(x.k)}" ${x.d==='Y'?'checked':''}><label for="wk-${d}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${pick?'':`<span class="s">${esc(x.s)}</span>`}${esc(x.t)}${lagT(x,d)}</label>${mvb(x,d)}</li>`).join('')}</ul>`:tsOf(d).length?'':`<p class="s">${pick?esc(pick)+' ':''}할 일 없음</p>`}${tsBox(d)}</div>`}`};
+  const past=d=>mo?d<now:rel<0,hol=d=>S.work?.holidays?.[d]||wd(d)==='일',dayBox=(d,ti)=>{const h=S.work?.holidays?.[d],s=S.shifts?.i?.[ym(d)]?.[d.slice(8)],tag=[h,{O:'근무',P:'추가 근무',X:'결근'}[s],!h&&!s&&D[d]?.y].filter(Boolean).join(' · '),t=tasks(d).filter(x=>!pick||x.s===pick),fd=!mo&&shut.has(d),lf=t.filter(x=>x.d!=='Y');
+    return `<div data-day="${d}" class="${d===now?'td':''}"><div class="dh"><h3 class="${h||wd(d)==='일'?'hol':''}">${ti||`${wd(d)} ${+d.slice(8)}일`}${mo?'':`<button type="button" class="t wfb" data-fd="${d}" aria-expanded="${!fd}" aria-label="${md(d)} 할 일 ${fd?'펼치기':'접기'}">${fd?'펼치기':'접기'}</button>`}</h3><span class="s">${esc(tag)}${d===now?(tag?' · ':'')+'오늘':''}${(m=>m&&(d>=now||past(d))?`${tag||d===now?' · ':''}<b>${hm(m)}</b>`:'')(timeOf(t.filter(x=>past(d)?x.d==='Y':x.d==='N')).m)}</span></div>${fd?'':wo(d)}${EV.filter(e=>e.a<=d&&d<=e.z).map(e=>`<b class="n">${esc(e.t)}</b>`).join('')}${fd?`<p class="s wfs"><b>${!t.length?'할 일 없음':lf.length?`할 일 ${lf.length}개`:'다 했어요'}</b>${[...new Set(lf.map(x=>x.s))].map(q=>`${esc(q)} ${lf.filter(x=>x.s===q).length}개`).join('<br>')}${tsOf(d).filter(x=>!x.ok).length?`${lf.length?'<br>':''}모의고사 ${tsOf(d).filter(x=>!x.ok).length}개`:''}</p></div>`:`${noTT(D[d]?.m)?`<p class="m">${esc(noTT(D[d].m))}</p>`:''}${t.length?`<ul>${t.map(x=>`<li><input type="checkbox" id="wk-${d}-${esc(x.k)}" data-k="${d}/${esc(x.k)}" ${x.d==='Y'?'checked':''}><label for="wk-${d}-${esc(x.k)}" class="tx${x.d==='Y'?' dn':''}">${pick?'':`<span class="s">${esc(x.s)}</span>`}${esc(x.t)}${lagT(x,d)}</label>${mvb(x,d)}</li>`).join('')}</ul>`:tsOf(d).length?'':`<p class="s">${pick?esc(pick)+' ':''}할 일 없음</p>`}${tsBox(d)}</div>`}`};
   draw('wkg',mo?'':days.map(d=>dayBox(d)).join(''));
   /* 한 달 달력 : 앞뒤 달의 남는 칸도 보여 줘서 달이 바뀌는 때에도 끌어 옮길 수 있다. 끄는 동안에는 고른 날을 바꾸지 않는다 */
   if(mo&&ym(sel||'0')!==M&&!$('mvg'))sel=rel?mon:now;
@@ -1925,9 +1924,8 @@ views.push(()=>{if($('week').hidden)return;const now=today(),M=addM(ym(now),moff
   draw('wke',U.map(e=>{const n=dayGap(base,e.a);return `<li><div>${esc(e.t)}<span class="s">${lab(e.a)} ${+e.a.slice(8)}일${e.z!==e.a?` ~ ${md(e.z)}`:''}${e.m?' · '+esc(e.m):''}</span></div><span class="num">${n>0?'D-'+n:n?'진행 중':rel?'그날':'오늘'}</span></li>`}).join(''));
 });
 $('wks').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sj=b.dataset.s;try{localStorage.setItem(KS,sj)}catch{}redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>[...$('wks').children].find(x=>x.dataset.s===sj)?.focus()))};
-$('wkg').addEventListener('click',e=>{const d=e.target.closest?.('[data-fd]')?.dataset.fd;if(d)setShut([d],!isShut(d),`#wkg [data-fd="${d}"]`)});
-$('wza').onclick=()=>setShut(wd7,!wd7.every(isShut),'#wza');
-$('wzt').onclick=()=>setShut(only?wd7:[],false,'#wzt',!only);
+$('wkg').addEventListener('click',e=>{const d=e.target.closest?.('[data-fd]')?.dataset.fd;if(d)setShut([d],!shut.has(d),`#wkg [data-fd="${d}"]`)});
+$('wza').onclick=()=>setShut(wd7,!wd7.every(d=>shut.has(d)),'#wza');
 const step=n=>{mo?moff+=n:off+=n;redraw()};$('wkp').onclick=()=>step(-1);$('wkn').onclick=()=>step(1);$('wk0').onclick=()=>{mo?(moff=0,sel=''):off=0;redraw()};
 /* 주와 달 바꾸기 : 보던 날짜가 있는 달, 고른 날이 있는 주로 이어진다 */
 $('wkv').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b||(b.dataset.md==='m')===mo)return;const now=today();mo=!mo;
