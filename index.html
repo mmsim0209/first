@@ -392,7 +392,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 </style>
 <div id="bar" role="status" hidden><span></span><button class="t" id="bu">되돌리기</button><button class="t" id="bx" aria-label="알림 닫기">닫기</button></div>
 <dialog id="hd1" aria-labelledby="ht1"><h2 id="ht1" style="margin-bottom:4px">사용법</h2><p class="s" id="ver" style="margin-bottom:14px"></p><ul id="hl1">
-<li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 같은 과목에서 같은 책이면 쪽수가 앞인 것부터 나와요. 할 일은 여기서도 체크할 수 있고, 과목 단추를 누르면 그 과목만 보여요. ‹ 를 눌러 지난주로 가면 그 주에 끝낸 할 일과 공부 시간이 나와요.</li>
+<li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 같은 과목에서 같은 책이면 쪽수가 앞인 것부터, 개념 보기는 다시 풀기보다 먼저 나와요. 할 일은 여기서도 체크할 수 있고, 과목 단추를 누르면 그 과목만 보여요. ‹ 를 눌러 지난주로 가면 그 주에 끝낸 할 일과 공부 시간이 나와요.</li>
 <li><b>할 일 옮기기</b>이번 주 탭에서 할 일 옆의 점 여섯 개를 끌어 다른 날에 놓으면 옮겨져요. ‹ › 위에 잠깐 두면 다른 주로 넘어가요. 점을 누르기만 하면 날짜를 고르는 창이 나오고, 같은 과목이나 그날 남은 것을 한꺼번에 옮길 수도 있어요. 공부 탭에서도 눌러서 옮길 수 있어요. 잘못 옮겼으면 "되돌리기"를 눌러요.</li>
 <li><b>미룬 날</b>할 일을 다른 날로 옮기면 원래 날짜를 기억해서 "3일 미룸"이나 "1일 당김"이라고 보여 줘요. 여러 번 옮겨도 처음 날짜부터 세요.</li>
 <li><b>반으로 나누기</b>긴 강의는 점 여섯 개나 공부 탭의 "고치기"를 누르고 "반으로 나누기"를 누르면 "앞의 반"과 "끝의 반"으로 나뉘어요. 괄호에 적은 시간도 반씩 나뉘고, 따로 체크하거나 다른 날로 옮길 수 있어요. 나눈 것은 "반으로 또 나누기"로 더 잘게 나눌 수 있고, "다시 합치기"를 누르면 누른 쪽 날로 모여 하나가 돼요.</li>
@@ -461,7 +461,9 @@ const numOf=t=>{const u0=String(t||'').replace(TMR,''),P=pathOf(u0),u=P?u0.repla
   /* 책과 쪽 : 교재는 "6-153"(장-쪽), 문제집은 "변형문제 PDF 23쪽", 노랭이는 "p.31". 같은 책이면 쪽이 앞인 것부터 놓는다 */
   pgOf=t=>{const u=String(t||'').replace(TMR,'');let m=/(?:^|[^\d-])([1-9]\d?)-(\d{2,3})(?!\d)/.exec(u);if(m)return{k:'교재',v:[+m[1],+m[2]]};m=/(기본문제|변형문제|0\d-\d) PDF (\d+)/.exec(u);if(m)return{k:m[1],v:[+m[2]]};m=/노랭이.*?p\.(\d+)/.exec(u);return m&&{k:'노랭이',v:[+m[1]]}},
   sortBy=(L,f)=>{const G={};L.forEach((x,i)=>{const q=f(x.t);if(q)(G[(x.s||'')+'|'+q.k]??=[]).push({i,x,v:q.v})});const o=[...L];for(const g of Object.values(G)){if(g.length<2)continue;const at=g.map(y=>y.i);[...g].sort((a,b)=>numCmp(a.v,b.v)||a.i-b.i).forEach((y,j)=>o[at[j]]=y.x)}return o},
-  inOrder=L=>sortBy(sortBy(L,numOf),pgOf);
+  /* 같은 묶음의 "개념 보기"는 "다시 풀기"보다 먼저 */
+  preOf=t=>{const m=/^(.*?)\s*(개념 보기|다시 풀기)/.exec(String(t||''));return m&&{k:m[1],v:[m[2]==='개념 보기'?0:1]}},
+  inOrder=L=>sortBy(sortBy(sortBy(L,numOf),pgOf),preOf);
 /* 되돌리기로 비운 날(null)은 없는 날로 본다 */
 /* 하루 시간표 글(10:30 기상 · 11:30~13:30 공부 …, 18:30 집 · 저녁)은 쓰지 않는다. 시각이 나오는 곳부터 끝까지 지우고, 공휴일 이름만 남으면 그것도 지운다. 시험, 접수, 병원처럼 약속한 시각은 남긴다 */
 const noTT=m=>{const t=String(m||''),i=/시험|접수|면접|발표|병원|예약|마감|제출|신청|약속/.test(t)&&!/기상|저녁|점심|쉬기/.test(t)?-1:t.search(/\d{1,2}:\d{2}/);if(i<0)return t;const r=t.slice(0,i).replace(/[\s·:—,-]+$/,'').trim();return/^(신정|설날?( 연휴)?|삼일절|어린이날|부처님 ?오신 ?날|현충일|제헌절|광복절|추석( 연휴)?|개천절|한글날|성탄절|크리스마스|노동절|근로자의 날|대체 ?(공휴일|휴일)|주말|토요일|일요일|평일|방학|근무|휴일|공휴일)$/.test(r)?'':r};
@@ -532,7 +534,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='1월 1일 오후 1시';let fresh=false;
+const VER='1월 1일 오후 1시 30분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1325,7 +1327,8 @@ const FIXLOG=[
   ["h19", "2026-12-31", "web", "시험까지 남은 날을 한 줄에 4개씩, 두 줄로 놓았다", "한 줄에 3개씩이라 빅분기가 아래로 밀려서 보기 불편해서", "시험이 8개인데 칸 높이가 두 줄만큼이라 빅분기 2개는 넘겨야 보였다", "한 줄을 똑같은 폭 4칸으로 나누고, 시험 이름과 날짜를 두 줄로 나눠 적었다. 높이 제한을 없애 8개가 한 번에 보인다. 폰에서는 2개씩 놓인다", "index.html (#ex 모양)", "N"],
   ["h20", "2026-12-31", "web", "공부 탭의 전체 공부 시간 칸을 없앴다", "필요 없는 칸이라 화면을 짧게 하려고", "접힌 채로 29년 2월까지 더한 시간 한 줄만 보였다", "칸과 계산하는 코드, 사용법 글을 같이 지웠다. 하루 공부 시간은 공부 탭 맨 위와 이번 주 탭에 그대로 있다", "index.html (공부 탭)", "N"],
   ["h21", "2026-12-31", "web", "27년 2월까지 학교 근로 날의 교통비를 갈 때 1,550원, 집에 올 때 1,650원으로 계산하게 했다", "집에 올 때는 버스를 타서 요금이 달라서", "갈 때와 올 때를 똑같이 1,550원으로 봐서 하루에 100원씩 적게 빠졌다", "하루 교통비를 구하는 dayFare 함수를 따로 만들고, 근무 달력에 표시한 날만 3,200원으로 계산한다. 3월부터는 전처럼 3,100원이다", "index.html (dayFare 함수)", "N"],
-  ["h22", "2027-01-01", "web", "같은 날 할 일을 책 쪽수가 앞인 것부터 놓게 했다", "앞쪽부터 차례로 보려고", "Java 6-172쪽이 6-153쪽보다 위에 나왔다. 이름이 같고 번호만 다른 할 일만 차례를 맞추고 있었다", "할 일 글에서 책과 쪽을 찾는 pgOf 함수를 만들고, 같은 과목과 같은 책이면 쪽이 앞인 것부터 놓는다. 저장한 기록은 바꾸지 않고 보일 때만 차례를 맞춘다", "index.html (inOrder 함수)", "N"]];
+  ["h22", "2027-01-01", "web", "같은 날 할 일을 책 쪽수가 앞인 것부터 놓게 했다", "앞쪽부터 차례로 보려고", "Java 6-172쪽이 6-153쪽보다 위에 나왔다. 이름이 같고 번호만 다른 할 일만 차례를 맞추고 있었다", "할 일 글에서 책과 쪽을 찾는 pgOf 함수를 만들고, 같은 과목과 같은 책이면 쪽이 앞인 것부터 놓는다. 저장한 기록은 바꾸지 않고 보일 때만 차례를 맞춘다", "index.html (inOrder 함수)", "N"],
+  ["h23", "2027-01-01", "web", "개념 보기를 다시 풀기보다 먼저 놓게 했다", "개념을 본 다음에 문제를 풀려고", "1월 28일에 SQL 오답 다시 풀기가 개념 보기보다 위에 나왔다", "이름이 같은 묶음에서 개념 보기를 앞에 놓는 preOf 함수를 더했다. 저장한 기록은 바꾸지 않는다", "index.html (inOrder 함수)", "N"]];
 async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));
   /* 12월 31일 3시 화면이 넣은 글 두 개를 바로잡는다. 직접 고친 것은 그대로 둔다 */
   const W={};for(const[k,f,a]of[['h7','w','프로젝트 탭이 안 나오던 오류를 고쳤다'],['h3','b','29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다']])if(r[k]?.[f]===a){const x=FIXLOG.find(x=>x[0]===k);W[k]=k==='h7'?{w:x[3],b:x[5]}:{b:x[5]}}
