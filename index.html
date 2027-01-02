@@ -399,7 +399,7 @@ dialog .c{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink
 <li><b>이번 주</b>다른 탭에 적은 할 일, 돈, 일정을 한 주씩 모아 보여 줘요. 같은 과목에서 같은 책이면 쪽수가 앞인 것부터, 개념 보기는 다시 풀기보다 먼저 나와요. 할 일은 여기서도 체크할 수 있고, 과목 단추를 누르면 그 과목만 보여요. ‹ 를 눌러 지난주로 가면 그 주에 끝낸 할 일과 공부 시간이 나와요.</li>
 <li><b>할 일 옮기기</b>이번 주 탭에서 할 일 옆의 점 여섯 개를 끌어 다른 날에 놓으면 옮겨져요. ‹ › 위에 잠깐 두면 다른 주로 넘어가요. 점을 누르기만 하면 날짜를 고르는 창이 나오고, 같은 과목이나 그날 남은 것을 한꺼번에 옮길 수도 있어요. 공부 탭에서도 눌러서 옮길 수 있어요. 잘못 옮겼으면 "되돌리기"를 눌러요.</li>
 <li><b>미룬 날</b>할 일을 다른 날로 옮기면 원래 날짜를 기억해서 "3일 미룸"이나 "1일 당김"이라고 보여 줘요. 여러 번 옮겨도 처음 날짜부터 세요.</li>
-<li><b>반으로 나누기</b>긴 강의는 점 여섯 개나 공부 탭의 "고치기"를 누르고 "반으로 나누기"를 누르면 "앞의 반"과 "끝의 반"으로 나뉘어요. 괄호에 적은 시간도 반씩 나뉘고, 따로 체크하거나 다른 날로 옮길 수 있어요. 나눈 것은 "반으로 또 나누기"로 더 잘게 나눌 수 있고, "다시 합치기"를 누르면 누른 쪽 날로 모여 하나가 돼요.</li>
+<li><b>나누기와 합치기</b>점 여섯 개나 공부 탭의 "고치기"를 누르고 "나누기"를 누르면 먼저 할 것과 나중에 할 것의 번호, 쪽, 시간을 직접 정할 수 있어요. 먼저 할 것을 바꾸면 나중에 할 것은 남은 것으로 맞춰지고, 그것도 고칠 수 있어요. 나눈 것은 따로 체크하거나 다른 날로 옮기고, "다시 합치기"로 하나로 되돌려요. 같은 날에 같은 문제집을 번호만 나눠 적은 할 일은 저절로 하나로 합쳐져요. 직접 나누거나 옮긴 것은 합치지 않아요.</li>
 <li><b>한 달 달력</b>이번 주 탭에서 "달"을 누르면 한 달이 한눈에 나와요. 날짜를 누르면 그날 할 일이 나오고, 거기서 점 여섯 개를 끌어 달력의 다른 날에 놓으면 옮겨져요. 컴퓨터에서는 달력 안의 과목을 바로 끌 수 있고, 그날 그 과목의 남은 할 일이 모두 옮겨져요. ‹ › 위에 잠깐 두면 다른 달로 넘어가요.</li>
 <li><b>추가</b>목록 제목 옆의 "+ 추가"를 눌러요. 지출과 수입은 돈 탭 맨 위에 바로 적어도 돼요.</li>
 <li><b>지출과 수입 나눠 보기</b>돈 탭의 "들어오고 나갈 돈"에는 아직 안 지난 것만 남아요. 지난 것은 바로 아래 "지난 기록"에 날짜별로 모여서, 언제 쓰고 들어왔는지 볼 수 있어요. 지출은 빨간색, 수입은 초록색이에요.</li>
@@ -463,7 +463,7 @@ const numOf=t=>{const u0=String(t||'').replace(TMR,''),P=pathOf(u0),u=P?u0.repla
     return{k:u.slice(0,m.index).trim()+'|'+w,v:[+m[0],P?.[0]||0,...(r.match(/\d+/g)||[]).map(Number),...(P||[]).slice(1)]}},
   numCmp=(a,b)=>{for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length},
   /* 책과 쪽 : 교재는 "6-153"(장-쪽), 문제집은 "변형문제 PDF 23쪽", 노랭이는 "p.31". 같은 책이면 쪽이 앞인 것부터 놓는다 */
-  pgOf=t=>{const u=String(t||'').replace(TMR,'');let m=/(?:^|[^\d-])([1-9]\d?)-(\d{2,3})(?!\d)/.exec(u);if(m)return{k:'교재',v:[+m[1],+m[2]]};m=/(기본문제|변형문제|이론문제|0\d-\d) PDF (\d+)/.exec(u);if(m)return{k:m[1],v:[+m[2]]};m=/노랭이.*?p\.(\d+)/.exec(u);return m&&{k:'노랭이',v:[+m[1]]}},
+  pgOf=t=>{const u=String(t||'').replace(TMR,'');let m=/(?:^|[^\d-])([1-9]\d?)-(\d{2,3})(?!\d)/.exec(u);if(m)return{k:'교재',v:[+m[1],+m[2]]};m=/(기본문제|변형문제|이론문제|통합본 문제|0\d-\d) PDF (\d+)/.exec(u);if(m)return{k:m[1],v:[+m[2]]};m=/노랭이.*?p\.(\d+)/.exec(u);return m&&{k:'노랭이',v:[+m[1]]}},
   sortBy=(L,f)=>{const G={};L.forEach((x,i)=>{const q=f(x.t);if(q)(G[(x.s||'')+'|'+q.k]??=[]).push({i,x,v:q.v})});const o=[...L];for(const g of Object.values(G)){if(g.length<2)continue;const at=g.map(y=>y.i);[...g].sort((a,b)=>numCmp(a.v,b.v)||a.i-b.i).forEach((y,j)=>o[at[j]]=y.x)}return o},
   /* 같은 묶음의 "개념 보기"는 "다시 풀기"보다 먼저 */
   preOf=t=>{const m=/^(.*?)\s*(개념 보기|다시 풀기)/.exec(String(t||''));return m&&{k:m[1],v:[m[2]==='개념 보기'?0:1]}},
@@ -538,7 +538,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='1월 3일 오전 12시 30분';let fresh=false;
+const VER='1월 3일 오전 1시';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1131,11 +1131,48 @@ const TNUM=/\d+(?:\.\d+)?\s*(?:h|시간)(?:\s*\d+\s*분)?|\d+\s*분/,
   putLab=(t,l)=>{const u=t.replace(HF,'').replace(/\s+/g,' ').trim(),m=[...u.matchAll(TMR)][0],at=m?m.index:u.length;return`${u.slice(0,at).trimEnd()}${l?' '+l:''} ${u.slice(at)}`.trim()},
   kids=t=>{const p=pathOf(t);return p?[[...p,1],[...p,2]]:[[0],[1]]},
   halfOf=(t,w)=>putLab(t.replace(TMR,m=>{const n=mins(m),f=Math.ceil(n/2);return m.replace(TNUM,hm(w?n-f:f))}),labOf(kids(t)[w])),
-  canHalf=x=>{const n=x?mins(x.t):0;return x?.d==='N'&&(!n||n>=10)},
-  halfBtn=x=>{if(!canHalf(x))return'';const[a,b]=[0,1].map(w=>halfOf(x.t,w)),[p,q]=kids(x.t).map(labOf);return`<div><button type="button" id="hfb">${pathOf(x.t)?'반으로 또 나누기':'반으로 나누기'}</button><p class="s" style="margin-top:4px">"${p}"${mins(a)?` ${hm(mins(a))}`:''}, "${q}"${mins(b)?` ${hm(mins(b))}으로`:' 두 개로'} 나눠요.</p></div>`};
-const halfOn=(d,k)=>{const b=$('hfb');if(b)b.onclick=async()=>{const T=S.days?.i?.[d]?.t||{},x=T[k];if(!canHalf(x))return;b.disabled=true;$('dl').close();
-  const p={i:{[d]:{t:{[k]:{t:halfOf(x.t,0)},[T[k+'b']?newId():k+'b']:{...x,t:halfOf(x.t,1)}}}}},bk=[['days',old(S.days,p)]];
-  try{await put('days',p);bar1('반으로 나눴어요. 뒤쪽 것은 다른 날로 옮길 수 있어요.',bk)}catch{bar1('나누지 못했어요. 다시 해 주세요.')}}};
+  canHalf=x=>!!x&&x.d==='N',
+  halfBtn=x=>canHalf(x)?`<div><button type="button" id="hfb">${x.g||pathOf(x.t)?'또 나누기':'나누기'}</button><p class="s" style="margin-top:4px">${rgOf(x.t)?'번호와 쪽, 시간을':'할 일과 시간을'} 직접 정해서 둘로 나눠요.</p></div>`:'';
+/* 번호와 쪽 읽기 : "1~12번, 19~21번", "11·13·15번", "2~3쪽, 6쪽", "p.31~49", "6-153~6-171"을 수의 묶음으로 바꾼다. 한 할 일에 같은 종류가 두 번 나오면(문제집이 둘인 것) 읽지 않는다.
+   u는 종류마다 {k 칸 이름, a 수들, f 글로 바꾸는 법}, tx는 수를 뺀 글, n은 "15문제"의 수 */
+const rgRuns=a=>{const o=[];for(const n of[...new Set(a)].sort((x,y)=>x-y)){const l=o.at(-1);if(l&&l[1]+1===n)l[1]=n;else o.push([n,n])}return o},rTx=([x,y])=>x===y?`${x}`:`${x}~${y}`,
+  numIn=t=>{const q=String(t||'').replace(/번|쪽|\s*[-–∼〜]\s*/g,m=>/번|쪽/.test(m)?'':'~').trim(),o=[];if(!q)return null;for(const w of q.split(/[\s,·.]+/).filter(Boolean)){const m=/^(\d{1,4})(?:~(\d{1,4}))?$/.exec(w);if(!m||!+m[1])return null;const a=+m[1],b=+(m[2]||a);if(b<a||b-a>400)return null;for(let i=a;i<=b;i++)o.push(i)}return[...new Set(o)].sort((x,y)=>x-y)},
+  RU=[['번','번호','번'],['쪽','쪽','쪽']].map(([c,k])=>({c,k,re:new RegExp(`(^|[^\\d.~-])((?:\\d+(?:~\\d+)?${c}?\\s*[,·]\\s*)*\\d+(?:~\\d+)?${c})(?![가-힣])`,'g'),v:m=>numIn(m[2]),f:()=>a=>{const r=rgRuns(a);return c==='번'&&r.length>1&&(r.length>2||r.every(q=>q[0]===q[1]))?r.map(rTx).join('·')+c:r.map(q=>rTx(q)+c).join(', ')}}))
+    .concat([{c:'p',k:'쪽',re:/(^|[^A-Za-z])p\.\s?(\d+)(?:~(\d+))?/g,v:m=>numIn(m[3]?`${m[2]}~${m[3]}`:m[2]),f:()=>a=>rgRuns(a).map(q=>'p.'+rTx(q)).join(', ')},
+      {c:'b',k:'교재 쪽',re:/(^|[^\d-])([1-9]\d?)-(\d{2,3})~(?:\2-)?(\d{2,3})(?!\d)/g,v:m=>numIn(`${m[3]}~${m[4]}`),f:m=>a=>rgRuns(a).map(q=>q[0]===q[1]?`${m[2]}-${q[0]}`:`${m[2]}-${q[0]}~${m[2]}-${q[1]}`).join(', '),p:m=>m[2]}]),
+  rgOf=t=>{let x=String(t||'');if(pathOf(x))return null;const T=[...x.matchAll(TMR)];if(T.length>1)return null;x=x.replace(TMR,'\u0001');const u=[];
+    for(const r of RU){const M=[...x.matchAll(r.re)];if(!M.length)continue;if(M.length>1)return null;const a=r.v(M[0]);if(!a)return null;u.push({c:r.c,k:r.k,a,f:r.f(M[0]),p:r.p?.(M[0])||''});x=x.replace(r.re,(m,h)=>h+`\u0002${r.c}\u0003`)}
+    if(!u.length)return null;const C=[...x.matchAll(/(\d+)문제/g)];if(C.length>1)return null;const n=C[0]?+C[0][1]:0;if(n)x=x.replace(/\d+문제/,'\u0004문제');return{u,n,tx:x,tm:T[0]?.[0]||''}},
+  /* 수를 바꿔 다시 글로 : A는 종류마다 새 수들(비우면 그 부분을 뺀다), n은 문제 수, m은 시간(분) */
+  rgTx=(R,A,n,m)=>{let x=R.tx;R.u.forEach((q,i)=>{x=x.replace(`\u0002${q.c}\u0003`,A[i].length?q.f(A[i]):'')});x=n?x.replace('\u0004',n):x.replace(/\s*\(\u0004문제\)|\u0004문제/,'');const w=m?R.tm?R.tm.replace(TNUM,hm(m)):`(${hm(m)})`:'';x=x.includes('\u0001')?x.replace('\u0001',w):`${x} ${w}`;return x.replace(/\s+/g,' ').replace(/\s*·\s*(?:[^·()]*PDF\s*)?(?=\(|$)/,m=>/PDF\s*$/.test(m)?' ':m).trim()},
+  /* 같은 것인지 : 과목과 글이 같고 번호·쪽·시간만 다르다. "먼저 풀기"와 "더 풀기"는 같은 말로 본다 */
+  NW=/(먼저|더|이어서|마저|나머지)\s+(?=풀기)/,rgKey=R=>R.tx.replace(NW,'').replace(/\u0001/g,'').replace(/\s+/g,' ').trim()+'|'+R.u.map(q=>q.p).join(),
+  rgSum=L=>{const R=L.map(x=>rgOf(x.t));if(R.some(r=>!r)||new Set(R.map(rgKey)).size>1)return'';const B={...R[0],tx:R[0].tx.replace(NW,''),tm:R.find(r=>r.tm)?.tm||''},A=B.u.map((q,i)=>R.flatMap(r=>r.u[i].a)),q=B.u.findIndex(u=>u.c==='번'),all=q<0?0:new Set(A[q]).size,sum=R.reduce((s,r)=>s+r.n,0);
+    return rgTx(B,A,R.every((r,i)=>q>=0&&r.n===r.u[q].a.length)?all:sum,L.reduce((s,x)=>s+mins(x.t),0))};
+/* 나누기 창 : 앞쪽 칸을 바꾸면 뒤쪽 칸은 남은 것으로 저절로 바뀐다. 뒤쪽을 직접 고치면 그대로 둔다. 번호가 없는 할 일은 글과 시간을 고친다.
+   나눈 조각에는 같은 표시(g)와 나누기 전의 글(w)을 적어 두고, 다시 합칠 때 쓴다 */
+function splitDlg(d,k){const x=S.days?.i?.[d]?.t?.[k];if(!canHalf(x))return;const R=rgOf(x.t),M=mins(x.t),P=[['a','먼저 할 것'],['b','나중에 할 것']],F=R&&R.u.some(q=>q.a.length>1)?R.u:null,tm=i=>inp('sm'+i,'시간(분)','','inputmode="numeric" autocomplete="off"'),
+    plus=!F&&!pathOf(x.t)?x.t.replace(TMR,'').split(' + ').map(t=>t.trim()).filter(Boolean):[],half=w=>halfOf(x.t,w).replace(TMR,'').replace(/\s+/g,' ').trim();
+  openDlg('나누기',`<p><b>${esc(x.t)}</b></p>`+P.map(([i,n])=>`<fieldset style="border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0;min-width:0;display:grid;gap:8px"><legend style="padding:0 6px;font-weight:700">${n}</legend>${F?`<div style="display:grid;grid-template-columns:repeat(${F.length+1},minmax(0,1fr));gap:8px">${F.map((q,j)=>inp(`s${i}${j}`,q.k,'','inputmode="text" autocomplete="off"')).join('')}${tm(i)}</div>`:area('st'+i,'할 일','','rows="2" maxlength="400"')+tm(i)}<p class="s" id="sp${i}"></p></fieldset>`).join('')+(F?'<p class="s">1~15처럼 적고, 떨어진 것은 1~5, 8처럼 쉼표로 이어요. 먼저 할 것을 바꾸면 나중에 할 것은 남은 것으로 맞춰져요.</p>':'')+'<p class="s" id="spn" style="color:var(--red)"></p>',async()=>{const r=make();if(typeof r==='string')return r;const T=S.days?.i?.[d]?.t||{},y=T[k];if(!canHalf(y)||y.t!==x.t)return'그사이에 바뀌었어요. 창을 닫고 다시 눌러 주세요.';
+      const g=y.g||newId(),w=y.w||y.t,p={i:{[d]:{t:{[k]:{t:r[0],g,w},[T[k+'b']?newId():k+'b']:{...y,t:r[1],g,w}}}}},bk=[['days',old(S.days,p)]];await put('days',p);bar1('둘로 나눴어요. 점 여섯 개를 누르면 다른 날로 옮길 수 있어요.',bk)});
+  const hand={},tx=a=>rgRuns(a).map(rTx).join(', '),V=(i,j)=>numIn($(`s${i}${j}`).value),min=i=>{const v=$('sm'+i).value.trim();return v===''?0:/^\d{1,4}$/.test(v)?+v:NaN},q0=F?F.findIndex(q=>q.c==='번'):-1,
+    setM=m=>{if(!M||hand.sma)return;$('sma').value=m;if(!hand.smb)$('smb').value=M-m},
+    /* 번호를 바꾸면 쪽과 시간도 그만큼 어림해서 맞춘다. 쪽은 걸친 쪽을 양쪽에 다 적는다 */
+    fit=f=>{F.forEach((q,j)=>{if(j===q0||hand[`sa${j}`])return;const m=q.a.length,c=f*m,L=q0<0?Math.round(c)||1:Math.max(1,Math.ceil(c-1e-9)),B=q0<0?L:Math.min(m-1,Math.floor(c+1e-9));$(`sa${j}`).value=tx(q.a.slice(0,L));if(!hand[`sb${j}`])$(`sb${j}`).value=tx(q.a.slice(B))});
+      const r=M>=20?5:1;setM(Math.min(M-1,Math.max(1,Math.round(M*f/r)*r)))},
+    rest=j=>{const a=V('a',j);if(!a||hand[`sb${j}`])return;$(`sb${j}`).value=tx(F[j].a.filter(n=>!a.includes(n)))};
+  function make(){const m=[min('a'),min('b')];if(m.some(n=>n!==n))return'시간은 30처럼 분으로 적어 주세요.';
+    if(!F){const t=P.map(([i])=>$('st'+i).value.replace(/\s+/g,' ').trim());if(t.some(v=>!v))return'할 일을 둘 다 적어 주세요.';return t.map((v,i)=>m[i]?`${v.replace(TMR,'').trim()} (${hm(m[i])})`:v)}
+    const o=[];for(const[h,[i,n]]of P.entries()){const A=[];for(let j=0;j<F.length;j++){const v=$(`s${i}${j}`).value.trim(),a=v?numIn(v):[];if(!a)return`${n}의 ${F[j].k}는 1~15처럼 적어 주세요.`;if(!a.length)return`${n}의 ${F[j].k}를 적어 주세요.`.replace('쪽를','쪽을');A.push(a)}
+      const c=q0>=0?A[q0].length:0,T0=q0>=0?F[q0].a.length:0,N=!R.n?0:R.n===T0?c:(()=>{const a=V('a',Math.max(q0,0))?.length||0,f=Math.min(R.n-1,Math.max(1,Math.round(R.n*a/(F[Math.max(q0,0)].a.length||1))));return R.n<2?R.n:h?R.n-f:f})();o.push(rgTx(R,A,N,m[h]))}return o}
+  const show=()=>{const r=make(),ok=typeof r!=='string';P.forEach(([i],j)=>$('sp'+i).textContent=ok?r[j]:'');let w=[];if(ok&&F){F.forEach((q,j)=>{const a=V('a',j),b=V('b',j),no=q.a.filter(n=>!a.includes(n)&&!b.includes(n)),two=j===q0?a.filter(n=>b.includes(n)):[],ex=[...a,...b].filter(n=>!q.a.includes(n));if(no.length)w.push(`빠진 ${q.k}: ${tx(no)}`);if(two.length)w.push(`양쪽에 다 있는 ${q.k}: ${tx(two)}`);if(ex.length)w.push(`원래 없던 ${q.k}: ${tx(ex)}`)})}$('spn').textContent=w.join(' · ')};
+  if(F){if(q0>=0){const a=F[q0].a,h=Math.ceil(a.length/2);if(a.length>1){$(`sa${q0}`).value=tx(a.slice(0,h));rest(q0);fit(h/a.length)}else{$(`sa${q0}`).value=$(`sb${q0}`).value=tx(a);hand.one=1;F.forEach((q,j)=>{if(j!==q0){const h=Math.ceil(q.a.length/2);$(`sa${j}`).value=tx(q.a.slice(0,h));$(`sb${j}`).value=tx(q.a.slice(q.a.length>1?h:0))}});setM(Math.ceil(M/2))}}else fit(Math.ceil(F[0].a.length/2)/F[0].a.length)}
+  else{$('sta').value=plus.length>1?plus[0]:half(0);$('stb').value=plus.length>1?plus.slice(1).join(' + '):half(1);setM(Math.ceil(M/2))}
+  show();$('dbody').oninput=e=>{const i=e.target.id;if(!/^s[abmt]/.test(i))return;hand[i]=1;const j=+i.slice(2);
+    if(F&&/^sa\d/.test(i)){rest(j);const a=V('a',j);if(a&&(j===q0||q0<0)){const n=a.filter(n=>F[j].a.includes(n)).length,f=n/F[j].a.length;if(f>0&&f<1){if(j===q0)fit(f);else{const r=M>=20?5:1;setM(Math.min(M-1,Math.max(1,Math.round(M*f/r)*r)))}}}}
+    if(i==='sma'&&M&&!hand.smb){const a=min('a');if(a>=0&&a<=M)$('smb').value=M-a}show()};
+  $('dl').addEventListener('close',()=>{$('dbody').oninput=null},{once:true})}
+const halfOn=(d,k)=>{const b=$('hfb');if(b)b.onclick=()=>{$('dl').close();splitDlg(d,k)}};
 /* 다시 합치기 : 이름이 같은 조각들을 찾아 하나로 되돌린다. 바로 앞 단계로 합치는 것과, 조각이 셋 이상일 때 처음 하나로 모두 합치는 것이 있다. 나눈 시간은 더하고, 지금 연 할 일이 있는 날에 둔다.
    이미 끝낸 조각은 합치면 끝낸 기록이 사라지므로 합치지 않는다 */
 const baseOf=t=>t.replace(HF,'').replace(TMR,m=>m.replace(TNUM,'#')).replace(/\s+/g,' ').trim(),under=(p,q)=>q.every((v,i)=>p[i]===v),
@@ -1148,12 +1185,19 @@ const baseOf=t=>t.replace(HF,'').replace(TMR,m=>m.replace(TNUM,'#')).replace(/\s
   fills=(L,q)=>L.some(e=>e.p.length===q.length&&under(e.p,q))||(q.length?[1,2]:[0,1]).every(v=>L.some(e=>under(e.p,[...q,v]))&&fills(L.filter(e=>under(e.p,[...q,v])),[...q,v])),
   joins=(d,k)=>{const R=partsOf(d,k);if(!R)return[];const up=R.p.slice(0,-1),mk=q=>{const L=R.L.filter(e=>under(e.p,q)&&e.p.length>q.length);return{q,L,ok:L.length>1&&fills(L,q),done:L.some(e=>e.x.d!=='N')}},a=mk(up),z=up.length?mk([]):null;return[a,...(z?[z]:[])].filter(x=>x.ok)},
   joinText=o=>putLab([...o.L[0].x.t.matchAll(TMR)].length?(()=>{let n=0;return o.L[0].x.t.replace(TMR,m=>{const i=n++,t=o.L.reduce((s,e)=>s+mins([...e.x.t.matchAll(TMR)][i]?.[0]||''),0);return m.replace(TNUM,hm(t))})})():o.L[0].x.t,labOf(o.q)),
-  joinBtn=(d,k)=>S.days?.i?.[d]?.t?.[k]?.d!=='N'?'':joins(d,k).map((o,i)=>{const me=o.L.find(e=>e.d===d&&e.k===k),r=o.L.filter(e=>e!==me),n=mins(joinText(o)),to=o.q.length?`"${labOf(o.q)}" 하나로`:'나누기 전처럼 하나로',w=r.map(e=>`"${labOf(e.p)}"${e.d===d?'':` ${md(e.d)}(${wd(e.d)})`}`).join(', ');
-    return o.done?`<p class="s">${o.L.length>2?`${o.L.length}개 모두 합치기`:'다시 합치기'}는 안 돼요. 이미 끝낸 것(${o.L.filter(e=>e.x.d!=='N').map(e=>`"${labOf(e.p)}"`).join(', ')})의 기록이 지워지기 때문이에요.</p>`:`<div><button type="button" class="jnb" data-j="${i}">${o.L.length>2?`${o.L.length}개 모두 합치기`:'다시 합치기'}</button><p class="s" style="margin-top:4px">${w}까지 합쳐 ${md(d)}에 ${to} 둬요.${n?` 모두 ${hm(n)}이에요.`:''}</p></div>`}).join('');
-const joinOn=(d,k)=>document.querySelectorAll('#dbody .jnb').forEach(b=>b.onclick=async()=>{const o=joins(d,k)[+b.dataset.j];if(!o||o.done)return;$('dl').close();
+  /* 직접 나눈 조각(g가 같은 것)은 어느 날에 있든, 나누지 않은 것은 같은 날의 같은 할 일만 합친다. 끝낸 조각은 빼고 남은 것만 합친다 */
+  gSet=(d,k)=>{const D=liveDays(),x=D[d]?.t?.[k],R=x&&rgOf(x.t);if(!x||x.d!=='N')return null;const key=R&&rgKey(R),A=[];for(const e of Object.keys(D).sort())for(const[q,y]of Object.entries(D[e].t||{}))if(y&&y.s===x.s&&(x.g&&y.g===x.g||e===d&&(q===k||key&&!pathOf(y.t)&&rgOf(y.t)&&rgKey(rgOf(y.t))===key)))A.push({d:e,k:q,x:y});
+    const L=A.filter(e=>e.x.d==='N'),done=A.length-L.length;if(L.length<2)return done&&x.g?{L,done,t:''}:null;let t=rgSum(L.map(e=>e.x));const w=x.w&&!done&&L.every(e=>e.x.g===x.g)?x.w:'';if(w){const n=L.reduce((s,e)=>s+mins(e.x.t),0),W=mins(w)?w.replace(TMR,m=>m.replace(TNUM,hm(n||mins(w)))):w;const q=rgOf(t),z=rgOf(W);t=!t||q&&z&&q.n===z.n&&JSON.stringify(q.u.map(v=>[...v.a].sort((a,b)=>a-b)))===JSON.stringify(z.u.map(v=>v.a))?W:t}return{L,done,t,same:L.every(e=>!x.g||e.x.g===x.g)}},
+  gBtn=(d,k)=>{const o=gSet(d,k);if(!o)return null;if(!o.t)return o.done?'<p class="s">나눈 것 가운데 끝낸 것이 있어서 다시 합치지 않아요. 끝낸 기록이 지워지기 때문이에요.</p>':'';const r=o.L.filter(e=>e.d!==d).map(e=>`${md(e.d)}(${wd(e.d)})`);
+    return`<div><button type="button" id="jgb">${o.L.length>2?`${o.L.length}개 모두 합치기`:'다시 합치기'}</button><p class="s" style="margin-top:4px">${r.length?`${[...new Set(r)].join(', ')}에 있는 것까지 `:''}"${esc(o.t)}" 하나로 만들어요.${o.done?` 끝낸 ${o.done}개는 그대로 둬요.`:''}</p></div>`},
+  joinBtn=(d,k)=>gBtn(d,k)??(S.days?.i?.[d]?.t?.[k]?.d!=='N'?'':joins(d,k).map((o,i)=>{const me=o.L.find(e=>e.d===d&&e.k===k),r=o.L.filter(e=>e!==me),n=mins(joinText(o)),to=o.q.length?`"${labOf(o.q)}" 하나로`:'나누기 전처럼 하나로',w=r.map(e=>`"${labOf(e.p)}"${e.d===d?'':` ${md(e.d)}(${wd(e.d)})`}`).join(', ');
+    return o.done?`<p class="s">${o.L.length>2?`${o.L.length}개 모두 합치기`:'다시 합치기'}는 안 돼요. 이미 끝낸 것(${o.L.filter(e=>e.x.d!=='N').map(e=>`"${labOf(e.p)}"`).join(', ')})의 기록이 지워지기 때문이에요.</p>`:`<div><button type="button" class="jnb" data-j="${i}">${o.L.length>2?`${o.L.length}개 모두 합치기`:'다시 합치기'}</button><p class="s" style="margin-top:4px">${w}까지 합쳐 ${md(d)}에 ${to} 둬요.${n?` 모두 ${hm(n)}이에요.`:''}</p></div>`}).join(''));
+const joinOn=(d,k)=>{const G=$('jgb');if(G)G.onclick=async()=>{const o=gSet(d,k);if(!o?.t)return;$('dl').close();const keep=o.L.find(e=>e.d===d),p={i:{}};for(const e of o.L)(p.i[e.d]??={t:{}}).t[e.k]=e===keep?{t:o.t,...(o.done?{}:{g:null,w:null})}:null;const bk=[['days',old(S.days,p)]];
+    try{await put('days',p);bar1(`${o.L.length}개를 하나로 합쳤어요.`,bk)}catch{bar1('합치지 못했어요. 다시 해 주세요.')}};
+  document.querySelectorAll('#dbody .jnb').forEach(b=>b.onclick=async()=>{const o=joins(d,k)[+b.dataset.j];if(!o||o.done)return;$('dl').close();
   /* 그날 있는 조각 가운데 맨 앞 칸을 써서 차례가 그대로다 */
   const keep=o.L.find(e=>e.d===d),p={i:{}};for(const e of o.L)(p.i[e.d]??={t:{}}).t[e.k]=e===keep?{t:joinText(o)}:null;const bk=[['days',old(S.days,p)]];
-  try{await put('days',p);bar1(`${o.L.length}개를 하나로 합쳤어요.`,bk)}catch{bar1('합치지 못했어요. 다시 해 주세요.')}});
+  try{await put('days',p);bar1(`${o.L.length}개를 하나로 합쳤어요.`,bk)}catch{bar1('합치지 못했어요. 다시 해 주세요.')}})};
 window.mvb=(x,d)=>x.d!=='N'?'':`<button type="button" class="mv" data-mv="${d}/${esc(x.k)}" aria-label="${esc(cutTo(x.t))} 다른 날로 옮기기"><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true">${[3,9,15].map(y=>`<circle cx="3" cy="${y}" r="1.7"/><circle cx="9" cy="${y}" r="1.7"/>`).join('')}</svg></button>`;
 const leftOf=d=>tasks(d).filter(x=>x.d==='N'),mvAt=r=>{const i=r.indexOf('/');return[r.slice(0,i),r.slice(i+1)]};
 /* 미룬 날 : 처음 옮길 때 원래 날짜를 o에 적어 두고, 다시 옮겨도 그대로 둔다. 원래 날로 돌아오면 지운다. 다른 날에 있으면 며칠 미뤘는지(당겼는지) 보여 준다 */
@@ -1344,7 +1388,9 @@ const FIXLOG=[
   ["h30", "2027-01-02", "web", "정처기 변형문제 할 일을 과목마다 20문제로 줄이고, C 따라 하기를 앞에 넣었다", "변형문제가 너무 어려워서 손을 못 댔다", "실기는 답을 직접 써야 하는데 처음부터 함정이 많은 문제 310개를 풀게 되어 있었다", "쉬운 것부터 과목마다 20문제씩 100문제만 남기고, C 변형문제는 C 따라 하기 7단계를 마친 뒤에 푼다. 아직 안 한 할 일의 글만 바꾸고 새 PDF의 쪽을 적었다", "index.html (vtAuto 함수)", "N"],
   ["h31", "2027-01-02", "web", "대출 이자율이 바뀐 날 앞뒤를 따로 계산하게 했다", "비상금대출 이자율이 1월 2일에 11.205%에서 10.996%로 내려서", "이자율을 하나만 적을 수 있어서, 고치면 이미 지난 날의 이자까지 새 이자율로 계산됐다", "바뀐 날과 전의 이자율을 같이 저장하고, 하루하루 그날의 이자율로 더한다", "index.html (rateOn, rtAuto 함수)", "N"],
   ["h32", "2027-01-03", "web", "카카오비상금 이자가 빠지는 날을 26일에서 15일로 바로잡았다", "실제로는 15일에 빠져서", "이자 내는 날이 26일로 적혀 있어서 달마다 날짜와 금액이 어긋났다", "이자 내는 날을 15일로 바꾸고, 날을 안 적었을 때 쓰는 값도 15일로 바꿨다", "index.html (rdAuto 함수)", "N"],
-  ["h33", "2027-01-03", "web", "정처기 이론문제와 기본문제의 번호와 쪽을 계획에 적었다", "이론문제가 너무 어렵고, 월요일에 C의 어려운 문제가 몰려 있어서", "이론은 몇 번을 풀지 안 적혀 있었고, C 기본문제는 번호 순서대로라 이중 포인터와 트리가 먼저 나왔다", "이론문제는 부마다 20문제로 줄인 새 PDF의 쪽을 적고, C 기본문제는 쉬운 것부터 풀고 어려운 것은 C 따라 하기 뒤로 보냈다", "index.html (thAuto 함수)", "N"]];
+  ["h33", "2027-01-03", "web", "정처기 이론문제와 기본문제의 번호와 쪽을 계획에 적었다", "이론문제가 너무 어렵고, 월요일에 C의 어려운 문제가 몰려 있어서", "이론은 몇 번을 풀지 안 적혀 있었고, C 기본문제는 번호 순서대로라 이중 포인터와 트리가 먼저 나왔다", "이론문제는 부마다 20문제로 줄인 새 PDF의 쪽을 적고, C 기본문제는 쉬운 것부터 풀고 어려운 것은 C 따라 하기 뒤로 보냈다", "index.html (thAuto 함수)", "N"],
+  ["h34", "2027-01-03", "web", "같은 날에 둘로 나뉜 같은 문제집 할 일을 하나로 합치게 했다", "어차피 같은 것이라 나눌 필요가 없고, 나누는 것은 직접 하려고", "통합본 Java가 먼저 풀기와 더 풀기로 나뉘어 같은 날에 두 칸으로 나왔다", "과목과 글이 같고 번호와 쪽만 다르면 번호, 쪽, 문제 수, 시간을 더해 하나로 만든다. 직접 나누거나 옮긴 것, 끝낸 것, 지난 날은 건드리지 않는다", "index.html (mgAuto, rgOf, rgSum 함수)", "N"],
+  ["h35", "2027-01-03", "web", "할 일을 나눌 때 번호와 쪽, 시간을 직접 정하게 했다", "시간만 반으로 나뉘고 어디까지 할지는 정할 수 없어서", "앞의 반과 끝의 반으로만 나뉘었다", "나누기 창에서 먼저 할 것을 적으면 나중에 할 것은 남은 것으로 맞춘다. 빠지거나 겹친 번호는 알려 준다. 번호가 없는 할 일은 글과 시간을 고친다", "index.html (splitDlg, gSet 함수)", "N"]];
 async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));
   /* 12월 31일 3시 화면이 넣은 글 두 개를 바로잡는다. 직접 고친 것은 그대로 둔다 */
   const W={};for(const[k,f,a]of[['h7','w','프로젝트 탭이 안 나오던 오류를 고쳤다'],['h3','b','29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다']])if(r[k]?.[f]===a){const x=FIXLOG.find(x=>x[0]===k);W[k]=k==='h7'?{w:x[3],b:x[5]}:{b:x[5]}}
@@ -1502,6 +1548,11 @@ async function thAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i|
     for(const x of Object.keys(D).sort().flatMap(d=>tasks(d))){if(x.d==='Y'||!/^정처기/.test(x.s||'')||!x.t)continue;const q=TH.find(q=>q[0].test(x.t));if(!q||q[1]===x.t)continue;c++;if(/^C 기본/.test(x.t))cb++;set(x.date,x.k,{t:q[1]})}
     if(cb)TL.forEach(([d,t],n)=>{if(d>=now&&D[d]&&!tasks(d).some(x=>x.t===t)){c++;set(d,id+'t'+n,{s:'정처기 실기',t,d:'N'})}});
     if(c){const bk=['days',old(was,{i})];await put('days',{i});nwB.push(bk);nwT.push(`정처기 이론문제와 기본문제 할 일 ${c}개를 고쳤어요.`);bar1(nwT.join(' '),[...nwB])}await put('plan',{th:1})}catch(e){console.error(e)}fixing=false}
+/* 같은 날에 같은 과목, 같은 글이고 번호와 쪽만 다른 할 일은 하나로 합친다. 직접 나눈 것(g), 직접 옮긴 것(o), 끝낸 것, 지난 날은 건드리지 않는다. 되돌리면 나눈 것으로 표시해서 다시 합치지 않는다 */
+async function mgAuto(){if(fixing||!fresh||!db||VIEW||!S.days?.i||document.querySelector('dialog[open]'))return;const D=liveDays(),now=today(),i={},B={};let c=0,one='';
+  for(const d of Object.keys(D)){if(d<now)continue;const G={};for(const x of tasks(d)){if(x.d!=='N'||x.g||x.o)continue;const R=rgOf(x.t);if(R&&R.u.some(q=>q.c==='번'||q.c==='쪽'))(G[x.s+'|'+rgKey(R)]??=[]).push(x)}
+    for(const L of Object.values(G)){if(L.length<2)continue;const t=rgSum(L);if(!t)continue;const g=newId();L.forEach((x,n)=>{((i[d]??={t:{}}).t)[x.k]=n?null:{t};const{k,date,...y}=x;((B[d]??={t:{}}).t)[x.k]={...y,g,w:t}});c+=L.length;one||=t}}
+  if(!c)return;fixing=true;try{await put('days',{i});nwB.unshift(['days',{i:B}]);nwT.push(`같은 문제집을 나눠 적은 할 일 ${c}개를 ${Object.values(i).flatMap(v=>Object.values(v.t)).filter(Boolean).length}개로 합쳤어요.`);bar1(nwT.join(' '),[...nwB]);nwB=[];nwT=[]}catch(e){console.error(e)}fixing=false}
 async function hpAuto(){const P=S.plan,A=S.asset?.set;if(fixing||!fresh||!db||VIEW||!P||!A||P.hp||typeof hpNew!=='function')return;fixing=true;
   try{const n=hpNew();if(n){const was={};for(const k in n)was[k]=A[k];await put('asset',{set:n});bar1(`집값을 물가에 맞춰 ${won(n['분양가'])}으로 다시 잡았어요.`,[['asset',{set:was}]])}await put('plan',{hp:1})}catch(e){console.error(e)}fixing=false}
 async function wsAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i||!P||P.ws||P.fix!=='1229d'||!(P.pv>=6)||today()>'2027-01-22')return;fixing=true;
@@ -1509,7 +1560,7 @@ async function wsAuto(){const P=S.plan;if(fixing||!fresh||!db||VIEW||!S.days?.i|
     for(const d of['11','12','13','14','15','18','19','20','21','22'].map(x=>'2027-01-'+x)){if(d<today())continue;const T=tasks(d),add=t=>{(i[d]??={...(D[d]?{}:{s:'근무',y:'',m:''}),t:{}}).t[id+'w'+p2(c++)]={s:'프로젝트·기타',t,d:'N'}};
       WS.forEach(([n,h])=>{if(!T.some(x=>x.t.includes(n)))add(`계절학기 ${n} 수업 (${h})`)});if(WE[d]&&!T.some(x=>x.t===WE[d]))add(WE[d])}
     if(c)await put('days',{i});await put('plan',{ws:1});if(c)bar1('1월 11~22일에 계절학기 두 과목을 넣었어요.',[['days',old(was,{i})]])}catch(e){console.error(e)}fixing=false}
-views.push(()=>{if(fresh&&!fixing)setTimeout(async()=>{await lecAuto();await wsAuto();await hpAuto();await cbAuto();await tmAuto();await smAuto();await jcAuto();await lagAuto();await recAuto();await nbAuto();await ovAuto();await clAuto();await pgAuto();await moAuto();await cnAuto();await ppAuto();await rtAuto();await vtAuto();await rdAuto();await thAuto()},0)});
+views.push(()=>{if(fresh&&!fixing)setTimeout(async()=>{await lecAuto();await wsAuto();await hpAuto();await cbAuto();await tmAuto();await smAuto();await jcAuto();await lagAuto();await recAuto();await nbAuto();await ovAuto();await clAuto();await pgAuto();await moAuto();await cnAuto();await ppAuto();await rtAuto();await vtAuto();await rdAuto();await thAuto();await mgAuto()},0)});
 $('odb').onclick=()=>{if(!db||!ready||VIEW)return;const L=odPlan(),b=L.filter(x=>x.n).length,X=odOld();if(!L.length)return;const ck=(id,t,l)=>`<label class="c" style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink)"><input type="checkbox" id="${id}" checked aria-label="${esc(l)}" style="width:24px;min-height:24px;height:24px;flex:none"><span>${esc(t)}</span></label>`;
   openDlg('SQL 오답·변형문제 넣기',`<p class="s">하루에 한 묶음씩, 오답을 다시 풀고 며칠 뒤에 같은 단원 변형문제를 풀어요. SQLD 시험 전까지 ${b?`할 일이 없는 날이 ${L.length-b}일뿐이라, 나머지 ${b}일은 공부 시간이 적은 날로 골랐어요.`:'할 일이 없는 날에만 골랐어요.'} 날짜는 바꿀 수 있고, 뺄 것은 체크를 풀어요.</p>`+(X.length?ck('oxx',`예전 번호로 넣은 오답 할 일 ${X.length}개는 빼기 (문제 번호가 바뀌었어요)`,'예전 번호로 넣은 것 빼기'):'')+L.map((x,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><label>${esc(x.nm)}${x.n?` · 그날 할 일 ${x.n}개${x.m?' '+hm(x.m):''}`:''}<input type="date" id="od${i}" value="${x.d}"></label>${x.c?ck('oc'+i,x.c,x.nm+' 개념 보기 넣기'):''}${x.q?ck('oq'+i,x.q,x.nm+' 다시 풀기 넣기'):''}</div>`).join(''),
   async()=>{const i={},k0=newId();let c=0;for(let j=0;j<L.length;j++){const w=[['oc','1',L[j].c],['oq','2',L[j].q]].filter(z=>z[2]&&$(z[0]+j).checked);if(!w.length)continue;const d=$('od'+j).value;if(!d)return'날짜를 적어 주세요.';if(d<today())return'오늘보다 앞날에는 넣을 수 없어요.';
