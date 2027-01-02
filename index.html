@@ -69,6 +69,8 @@ button.mv{width:26px;min-height:28px;height:28px;border:0;background:none;paddin
 @media(pointer:coarse){button.mv{width:44px;min-height:44px;height:44px;margin:-8px -8px -8px 0}}.view :is(.mv,#wkmv){display:none!important}
 /* 이번 주 할 일 : 옮기기 단추는 첫 줄 오른쪽에만 두고, 글은 아래 줄부터 칸 전체 너비를 쓴다 */
 :is(#wkg,#mod) li:has(.mv){position:relative}:is(#wkg,#mod) li .mv{position:absolute;right:0;top:4px;width:22px;min-height:24px;height:24px;margin:0}:is(#wkg,#mod) li:has(.mv) .tx::before{content:"";float:right;width:24px;height:20px}@media(pointer:coarse){:is(#wkg,#mod) li .mv{right:-6px;top:-3px;width:44px;min-height:32px;height:32px}:is(#wkg,#mod) li:has(.mv) .tx::before{width:36px}}.view .tx::before{display:none}
+/* 공부 탭 할 일 : 옮기기·고치기·지우기를 과목 줄 오른쪽으로 내려서, 글이 줄 전체 너비를 쓴다 */
+:is(#sl,#sll,#sdl) li{position:relative;align-items:flex-start;--aw:152px;--ah:24px}:is(#sl,#sll,#sdl) li>input{margin-top:1px}:is(#sl,#sll,#sdl) .ac{position:absolute;right:0;bottom:5px;flex-direction:row}:is(#sl,#sll,#sdl) .ac button.t{min-height:var(--ah);height:var(--ah)}:is(#sl,#sll,#sdl) .mv{position:absolute;right:122px;bottom:5px;min-height:var(--ah);height:var(--ah);margin:0}:is(#sl,#sll,#sdl) .tx :is(.s,.lag){max-width:calc(100% - var(--aw))}:is(#sl,#sll,#sdl) .tx .s:last-child{display:flex;align-items:center;min-height:var(--ah)}@media(pointer:coarse){:is(#sl,#sll,#sdl) li{--aw:170px;--ah:38px}}.view :is(#sl,#sll,#sdl) li{--aw:0px;--ah:0px}
 #wkv .seg{display:flex;margin-left:auto}#wkv .seg button{width:auto;padding:0 16px;font-size:15px;border-radius:0}#wkv .seg button:first-child{border-radius:6px 0 0 6px;border-right:0}#wkv .seg button:last-child{border-radius:0 6px 6px 0}#wkv .seg [aria-pressed=true]{background:var(--on);color:var(--onink)}
 #mo{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 340px}#mog{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-content:start;border-right:1.5px solid var(--ink)}#mog>b{padding:8px;font-size:14px;font-weight:500;color:var(--soft);border-bottom:1px solid var(--line)}
 #mog .mc{position:relative;min-height:118px;padding:6px 8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}#mog .mc:nth-child(7n){border-right:0}#mog .td{background:var(--mint)}#mog .sel{box-shadow:inset 0 0 0 2px var(--ink)}#mog .out>*{opacity:.5}
@@ -536,7 +538,7 @@ function boot(d){if(d?.v)keep().forEach(e=>{if(e.id in d.v)e.type==='radio'?e.ch
 /* 화면 버전 : 새 파일이 올라왔는데 브라우저가 예전 화면을 보여 주면, 새 화면을 한 번 다시 불러온다 */
 /* 예전에 적은 글 속의 사이트 이름을 새 이름으로 보여 준다 */
 const msT=t=>String(t||'').replace(/첫 프로젝트의/g,'미래 계획서의');
-const VER='1월 2일 오후 7시 50분';let fresh=false;
+const VER='1월 2일 오후 10시 10분';let fresh=false;
 (async()=>{try{if(!/^https?:$/.test(location.protocol))return;const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;const k='ver:'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');await fetch(location.pathname,{cache:'reload'});location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}})();
 async function connect(){
   $('ver').textContent='화면 버전 '+VER;
@@ -1335,7 +1337,8 @@ const FIXLOG=[
   ["h25", "2027-01-01", "web", "졸업 탭에 학기마다 성적을 적을 수 있는 날을 적었다", "언제부터 적는지 한눈에 보려고", "학기 창을 열어도 성적 칸이 없어서 없어진 것처럼 보였다", "끝나는 날의 다음 날을 구하는 openDay 함수를 만들어 학기별 성적 위에 한 줄로 보이고, 학기 창의 안내글에도 같은 날짜를 적는다", "index.html (졸업 탭 openDay 함수)", "N"],
   ["h26", "2027-01-02", "web", "이번 주 탭의 할 일이 칸 너비를 다 쓰게 했다", "안 한 할 일이 너무 길어져서", "옮기기 단추가 오른쪽 한 줄을 통째로 차지해서, 같은 글도 체크하기 전에는 줄이 더 많았다", "단추를 첫 줄 오른쪽에 띄우고 그 줄만 자리를 비운다. 글은 아래 줄부터 칸 전체 너비를 쓴다. 옮기는 방법은 그대로다", "index.html (#wkg li .mv)", "N"],
   ["h27", "2027-01-02", "web", "12월 28~30일에 배운 SQLD 개념을 다음 주에 정리하는 할 일 4개를 넣었다", "중요한 개념인데 다시 볼 날이 1월 말에야 있어서", "노랭이를 푸는 평일은 하루 3시간이 차 있어서 20분씩만 들어갔다", "3시간을 넘지 않는 화요일과 수요일에 20분씩, 주말에 30분씩 나누고 볼 쪽을 적었다. 같은 할 일이 있으면 또 넣지 않는다", "index.html (cnAuto 함수)", "N"],
-  ["h28", "2027-01-02", "web", "SQLD 개념 할 일에 개념정리 PDF의 쪽 번호를 적었다", "몇 쪽을 봐야 하는지 바로 알려고", "\"이번 주 단원 훑어보기\"처럼 단원이나 말로만 적혀 있어서 차례를 다시 찾아야 했다", "개념정리 PDF 121쪽의 차례로 단원마다 쪽을 정하고, 아직 안 한 할 일의 글만 바꾼다. 노랭이는 틀린 번호마다 볼 쪽이 적힌 121쪽을 보게 했다", "index.html (ppAuto 함수)", "N"]];
+  ["h28", "2027-01-02", "web", "SQLD 개념 할 일에 개념정리 PDF의 쪽 번호를 적었다", "몇 쪽을 봐야 하는지 바로 알려고", "\"이번 주 단원 훑어보기\"처럼 단원이나 말로만 적혀 있어서 차례를 다시 찾아야 했다", "개념정리 PDF 121쪽의 차례로 단원마다 쪽을 정하고, 아직 안 한 할 일의 글만 바꾼다. 노랭이는 틀린 번호마다 볼 쪽이 적힌 121쪽을 보게 했다", "index.html (ppAuto 함수)", "N"],
+  ["h29", "2027-01-02", "web", "공부 탭의 할 일 글이 줄 전체 너비를 쓰게 했다", "공부 탭도 글 칸이 좁아서", "옮기기, 고치기, 지우기가 글 오른쪽에 있어서 글 칸이 절반 조금 넘게만 남았다", "단추 세 개를 과목이 적힌 아랫줄 오른쪽으로 내리고, 과목 글자가 단추와 겹치지 않게 너비를 막았다", "index.html (#sl, #sll, #sdl)", "N"]];
 async function recAuto(){const r=S.proj?.r;if(fixing||!fresh||!db||VIEW||!S.proj?.p||!r)return;const N=FIXLOG.filter(x=>!(x[0]in r));
   /* 12월 31일 3시 화면이 넣은 글 두 개를 바로잡는다. 직접 고친 것은 그대로 둔다 */
   const W={};for(const[k,f,a]of[['h7','w','프로젝트 탭이 안 나오던 오류를 고쳤다'],['h3','b','29년 3월부터의 지출과 수입도 학교 돈 화면에 같이 들어갔다']])if(r[k]?.[f]===a){const x=FIXLOG.find(x=>x[0]===k);W[k]=k==='h7'?{w:x[3],b:x[5]}:{b:x[5]}}
